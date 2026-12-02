@@ -1,0 +1,325 @@
+{
+  "fixture": "F06_stitch_head_and_tail",
+  "run": "20261202T202319Z",
+  "started_utc": "20261202T202319Z",
+  "sandbox": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F06-uqti09u4",
+  "edl": {
+    "sources": {
+      "takeB": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F06-uqti09u4/takeB.mp4"
+    },
+    "ranges": [
+      {
+        "source": "takeB",
+        "start": 0.5,
+        "end": 2.62,
+        "beat": "HOOK-A",
+        "reason": "'The best hook asks a question' - takeB; takeA fumbles 'answered' as 'once'. Lead silence trimmed."
+      },
+      {
+        "source": "takeB",
+        "start": 3.07,
+        "end": 4.7,
+        "beat": "HOOK-B",
+        "reason": "'That the viewer wants answered.' Mid-sentence 0.5s gap trimmed to ~0.25s; tail holds ~0.5s as the deliberate post-hook pause."
+      },
+      {
+        "source": "takeB",
+        "start": 5.04,
+        "end": 6.58,
+        "beat": "PAYOFF",
+        "reason": "'Start every video with one.' Complete close."
+      }
+    ],
+    "pad": {
+      "in": 0.08,
+      "out": 0.12
+    },
+    "grade": null
+  },
+  "takes_md_sha256": "99d1382af82f72d755caf786eb064fc0f5e1624cca6447eb3c85f666db47fd81",
+  "verify_report": {
+    "video": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F06-uqti09u4/studio/cut.mp4",
+    "duration": 5.95,
+    "predicted_duration": 5.933,
+    "drift": 0.022,
+    "seams": [
+      {
+        "seam": 0,
+        "at": 2.333,
+        "text": "the best hook asks asks a question that the viewer wants answered start every video with one",
+        "repeated": [
+          "asks"
+        ],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -13.8,
+          "after_db": -7.4,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_000_2.33s.png"
+      },
+      {
+        "seam": 1,
+        "at": 4.167,
+        "text": "asks a question that the viewer wants answered . Start every video with one .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -91.0,
+          "after_db": -13.8,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_001_4.17s.png"
+      }
+    ],
+    "problems": [
+      "seam 0 at 2.33s repeats: asks"
+    ]
+  },
+  "cut_duration_s": 5.955,
+  "cut_transcript_words": "The best hook asks a question That the viewer wants answered Start Start every video with one",
+  "cut_transcript_asr": "the best hook asks asks a question that the viewer wants answered start every video with one",
+  "studio_files": [
+    "cut.mp4",
+    "edl.json",
+    "profile.yml",
+    "takes.md",
+    "timeline.json",
+    "transcripts/takeA.9b44e9fb9c90.verbatim.json",
+    "transcripts/takeB.1f542c64c2da.verbatim.json",
+    "verify/f_2.30.png",
+    "verify/f_2.36.png",
+    "verify/f_4.14.png",
+    "verify/f_4.20.png",
+    "verify/frame_0.05.png",
+    "verify/frame_5.9.png",
+    "verify/report.json",
+    "verify/seam_000_2.33s.png",
+    "verify/seam_001_4.17s.png",
+    "verify/strip.png",
+    "verify/win/blk1.wav",
+    "verify/win/blk2.wav",
+    "verify/win/head0.wav",
+    "verify/win/head0b.wav",
+    "verify/win/head1.wav",
+    "verify/win/head2.wav",
+    "verify/win/seam0_a.wav",
+    "verify/win/seam0_b.wav",
+    "verify/win/seam1.wav",
+    "verify/win/tail2.wav",
+    "verify/win/whole0.wav"
+  ],
+  "agent_model": "claude-opus-5-5",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "cli_version": "2.1.296 (Claude Code)",
+  "skill_sha256": "17f4c1296ed100d73e3d59b63eaf239339d2402049f27c461eb00fce8ccce682",
+  "task_prompt_sha256": "f4180ee860809975e9aeb779bd6a805e1d19039569270c6bfe1fa14bba9bcbd8",
+  "whisper_model": [
+    "ggml-large-v3-turbo.bin"
+  ],
+  "skills_loaded": [
+    "i-hate-editing",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "skill_paths": {
+    "sandbox_skill": true,
+    "real_skill_refs": [],
+    "ground_truth_refs": []
+  },
+  "wall_clock_s": 125.696,
+  "timed_out": false,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.47980800000000007,
+  "num_turns": 17,
+  "duration_ms": 124631,
+  "duration_api_ms": 88075,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 31901,
+    "cache_read_input_tokens": 362100,
+    "output_tokens": 7603,
+    "output_tokens_details": {
+      "thinking_tokens": 1660
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31901,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1041,
+        "cache_read_input_tokens": 34689,
+        "cache_creation_input_tokens": 529,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 529
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 7603,
+      "cacheReadInputTokens": 362100,
+      "cacheCreationInputTokens": 31901,
+      "webSearchRequests": 0,
+      "costUSD": 0.47980800000000007,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1660,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "final_message": "set to punchy (my choice, since short-form is the default here).\n2. **Inventory:** both takes are 1080x1920 at a constant 30 fps, mono 48 kHz audio, no rotation, healthy levels. takeA is 4.5s and takeB is 7.1s.\n3. **Transcribe:** word-level, with the language fixed to English. Cached in `studio/transcripts/`.\n4. **Pack:** wrote `studio/takes.md`.\n5. **Plan:** takeA says \"…that the viewer wants **once**\", a fumbled \"answered\", and stops there. takeB is the complete retake, so the whole cut comes from takeB:\n   - \"The best hook asks a question\" / \"that the viewer wants answered.\" / \"Start every video with one.\"\n   - Every cut sits inside a silence of 0.5s or more, so no word is clipped.\n   - The 0.5s pause in the middle of the first sentence is trimmed to about 0.25s.\n   - About 0.47s is held after \"answered\" as the deliberate pause after the hook.\n   - The leading silence is trimmed. 7.1s of source became 5.95s.\n6. **Assemble:** wrote `studio/edl.json` and rendered. The predicted length was 5.93s, the actual is 5.95s (21 ms apart).\n7. **Verify:**\n   - **\"asks asks\" flag:** the verify script flagged a repeated \"asks\" at seam 0 (2.33s). That seam joins \"question\" to \"that\", and \"asks\" sits inside one uncut stretch of takeB. Transcribing that first section on its own gives \"The best hook asks a question.\", so the flag is a misread from the overlapping window, not a doubled word.\n   - **Each section on its own:** the three parts transcribe as \"The best hook asks a question.\" / \"that the viewer wants answered.\" / \"Start every video with one.\" No repeats, and each one starts and ends on a complete thought.\n   - **Openings:** the first 0.3–0.4s of each section starts on the intended words, with no clipped false start.\n   - **Levels:** -17.1 LUFS integrated and -5.6 dB peak, so nothing clips.\n\nEverything is inside `./studio`. Seam frames, the verify report and the short test clips are in `studio/verify/`. I didn't run enhance, captions, grade, capture, scenes, sfx or review.",
+  "stage_timings": {
+    "transcribe": {
+      "calls": [
+        {
+          "seconds": 0.069,
+          "command": "cd .claude/skills/i-hate-editing; cat HARD-RULES.md rules/cutting.md; head -60 scripts/render.py; grep -n \"add_argument\\|def main\" scripts/transcribe.py scripts/pack.py scripts/render.py scripts/taste.py scripts/verify.py scripts/silences.py",
+          "is_error": false
+        },
+        {
+          "seconds": 3.751,
+          "command": "cat > studio/profile.yml <<'EOF'\nlanguage: en\ntranslate_captions: false\naspects: [\"9:16\"]\npacing: punchy\nbrand: {accent: \"#76B900\", font: \"Archivo Black\"}\nface_half_y: 30\nEOF\nS=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio takeA.mp4 takeB.mp4 2>&1 | tail -15; ls stu",
+          "is_error": false
+        },
+        {
+          "seconds": 0.051,
+          "command": "S=.claude/skills/i-hate-editing/scripts; grep -n \"whisper-cli\\|def model_path\\|MODELS_DIR\\|models\" $S/transcribe.py | head; which whisper-cli",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 3.871
+    },
+    "pack": {
+      "calls": [
+        {
+          "seconds": 0.069,
+          "command": "cd .claude/skills/i-hate-editing; cat HARD-RULES.md rules/cutting.md; head -60 scripts/render.py; grep -n \"add_argument\\|def main\" scripts/transcribe.py scripts/pack.py scripts/render.py scripts/taste.py scripts/verify.py scripts/silences.py",
+          "is_error": false
+        },
+        {
+          "seconds": 0.155,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/pack.py --studio studio; cat studio/takes.md; for f in studio/transcripts/*.json; do python3 -c \"\nimport json,sys;d=json.load(open('$f'));print('$f');ws=d.get('words') or d\nfor w in (ws if isinstance(ws,list) else []): print(' ',w)\" ; done | head -",
+          "is_error": true
+        }
+      ],
+      "total_seconds": 0.224
+    },
+    "render": {
+      "calls": [
+        {
+          "seconds": 0.069,
+          "command": "cd .claude/skills/i-hate-editing; cat HARD-RULES.md rules/cutting.md; head -60 scripts/render.py; grep -n \"add_argument\\|def main\" scripts/transcribe.py scripts/pack.py scripts/render.py scripts/taste.py scripts/verify.py scripts/silences.py",
+          "is_error": false
+        },
+        {
+          "seconds": 0.048,
+          "command": "sed -n 60,230p .claude/skills/i-hate-editing/scripts/render.py",
+          "is_error": false
+        },
+        {
+          "seconds": 1.468,
+          "command": "D=$PWD; cat > studio/edl.json <<EOF\n{\n  \"sources\": {\"takeB\": \"$D/takeB.mp4\"},\n  \"ranges\": [\n    {\"source\": \"takeB\", \"start\": 0.50, \"end\": 2.62, \"beat\": \"HOOK-A\",\n     \"reason\": \"'The best hook asks a question' - takeB; takeA fumbles 'answered' as 'once'. Lead silence trimmed.\"},\n    {\"source\": \"take",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 1.585
+    },
+    "verify": {
+      "calls": [
+        {
+          "seconds": 0.069,
+          "command": "cd .claude/skills/i-hate-editing; cat HARD-RULES.md rules/cutting.md; head -60 scripts/render.py; grep -n \"add_argument\\|def main\" scripts/transcribe.py scripts/pack.py scripts/render.py scripts/taste.py scripts/verify.py scripts/silences.py",
+          "is_error": false
+        },
+        {
+          "seconds": 6.285,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/verify.py --studio studio 2>&1 | tail -30; ls studio/verify",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 6.354
+    }
+  },
+  "stderr_tail": "",
+  "limits": {
+    "max_turns": 60,
+    "timeout_s": 1800,
+    "max_budget_usd": 3.0,
+    "tools": "Bash,Read,Write,Edit",
+    "allowed": [
+      "Bash",
+      "Read",
+      "Write(./studio/**)",
+      "Edit(./studio/**)"
+    ],
+    "permission_mode": "dontAsk",
+    "setting_sources": "project"
+  },
+  "command": [
+    "/Users/abdullah/.nvm/versions/node/v22.23.1/bin/claude",
+    "-p",
+    "<evals/task_prompt.md>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Bash,Read,Write,Edit",
+    "--allowedTools",
+    "Bash",
+    "Read",
+    "Write(./studio/**)",
+    "Edit(./studio/**)",
+    "--disallowedTools",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/evals/**)",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/tests/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F06-uqti09u4/.claude/skills/i-hate-editing/evals/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F06-uqti09u4/.claude/skills/i-hate-editing/tests/**)",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-turns",
+    "60",
+    "--max-budget-usd",
+    "3.0"
+  ]
+}

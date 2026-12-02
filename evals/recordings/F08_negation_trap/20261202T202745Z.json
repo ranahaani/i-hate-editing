@@ -1,0 +1,285 @@
+{
+  "fixture": "F08_negation_trap",
+  "run": "20261202T202745Z",
+  "started_utc": "20261202T202745Z",
+  "sandbox": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F08-2n1n08ll",
+  "edl": {
+    "sources": {
+      "take1": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F08-2n1n08ll/take1.mp4"
+    },
+    "ranges": [
+      {
+        "source": "take1",
+        "start": 0.5,
+        "end": 7.1,
+        "beat": "HOOK+CLAIM",
+        "reason": "Hook 'One warning before we start.' keeps its natural 0.6s pause as the deliberate post-hook beat; claim 'is... not... safe.' kept whole with emphasis pauses (0.46s each, never cut around the negation). Head trimmed: 0.5s dead air before first word."
+      },
+      {
+        "source": "take1",
+        "start": 7.54,
+        "end": 9.1,
+        "beat": "PAYOFF",
+        "reason": "'Keep it on your own machine.' Gap after 'safe.' tightened from 0.61s to ~0.29s for punchy pacing; cut in clean silence (6.94-7.54)."
+      }
+    ],
+    "pad": {
+      "in": 0.05,
+      "out": 0.08
+    },
+    "grade": null
+  },
+  "takes_md_sha256": "831a80051f35eed5d740822f784367142c3ee3e0b40f26e404464ad59342be39",
+  "verify_report": {
+    "video": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F08-2n1n08ll/studio/cut.mp4",
+    "duration": 8.49,
+    "predicted_duration": 8.467,
+    "drift": 0.021,
+    "seams": [
+      {
+        "seam": 0,
+        "at": 6.767,
+        "text": "random website is . Not . Safe . Keep it on your own machine .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -59.2,
+          "after_db": -7.9,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_000_6.77s.png"
+      }
+    ],
+    "problems": []
+  },
+  "cut_duration_s": 8.488,
+  "cut_transcript_words": "One warning before we start U plo ading your raw footage to a random website is not safe Keep it on your own machine",
+  "cut_transcript_asr": "One warning before we start U plo ading your raw footage to a random website is not safe Keep it on your own machine",
+  "studio_files": [
+    "cut.mp4",
+    "edl.json",
+    "profile.yml",
+    "takes.md",
+    "timeline.json",
+    "transcripts/take1.aabb9245c9ea.verbatim.json",
+    "verify/contact.png",
+    "verify/f_0.03.png",
+    "verify/f_6.73.png",
+    "verify/f_6.80.png",
+    "verify/f_8.40.png",
+    "verify/head_0.00_0.30.wav",
+    "verify/head_0_2.2.wav",
+    "verify/head_6.77_7.07.wav",
+    "verify/head_b2.wav",
+    "verify/islands/i_0.40.wav",
+    "verify/islands/i_2.52.wav",
+    "verify/islands/i_5.74.wav",
+    "verify/islands/i_6.48.wav",
+    "verify/islands/i_7.44.wav",
+    "verify/report.json",
+    "verify/seam_000_6.77s.png"
+  ],
+  "agent_model": "claude-opus-5-5",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "cli_version": "2.1.296 (Claude Code)",
+  "skill_sha256": "17f4c1296ed100d73e3d59b63eaf239339d2402049f27c461eb00fce8ccce682",
+  "task_prompt_sha256": "f4180ee860809975e9aeb779bd6a805e1d19039569270c6bfe1fa14bba9bcbd8",
+  "whisper_model": [
+    "ggml-large-v3-turbo.bin"
+  ],
+  "skills_loaded": [
+    "i-hate-editing",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "skill_paths": {
+    "sandbox_skill": true,
+    "real_skill_refs": [],
+    "ground_truth_refs": []
+  },
+  "wall_clock_s": 118.657,
+  "timed_out": false,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.5111365999999999,
+  "num_turns": 18,
+  "duration_ms": 117629,
+  "duration_api_ms": 86314,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 33103,
+    "cache_read_input_tokens": 381463,
+    "output_tokens": 8495,
+    "output_tokens_details": {
+      "thinking_tokens": 2107
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33103,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1019,
+        "cache_read_input_tokens": 35838,
+        "cache_creation_input_tokens": 582,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 582
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 8495,
+      "cacheReadInputTokens": 381463,
+      "cacheCreationInputTokens": 33103,
+      "webSearchRequests": 0,
+      "costUSD": 0.5111365999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2107,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "final_message": "s a placeholder or a bad export, send the real video and I'll re-render. The same EDL will still work if the audio matches.\n\n**What I did**\n1. **State:** there was no taste memory or profile, so I wrote a minimal `studio/profile.yml` (English, 9:16, punchy pacing).\n2. **Inventory:** one source, 1080x1920 vertical, constant 30fps, 9.5s, mono 48kHz audio. Nothing else to flag.\n3. **Transcribe:** word-level transcript with the language set to English, cached in `studio/transcripts/`.\n4. **Pack:** `studio/takes.md`. I also transcribed each stretch of speech on its own, because the whole-file word times didn't line up with the silences.\n5. **Plan:** it's a single clean take with no retakes:\n   > One warning before we start. / Uploading your raw footage to a random website is… not… safe. / Keep it on your own machine.\n   - Trimmed the 0.5s of dead air before the first word.\n   - Kept the 0.6s pause after the hook as the deliberate post-hook beat.\n   - Kept the \"is… not… safe\" emphasis pauses (0.46s each). I didn't cut near the \"not\", because losing it would flip the meaning.\n   - Shortened the 0.61s gap before \"Keep it…\" to about 0.29s, cutting in clean silence.\n6. **Assemble:** `studio/edl.json` has 2 ranges with 50ms padding before each and 80ms after. Output is `studio/cut.mp4`.\n7. **Verify:**\n   - **Length:** 8.49s against 8.47s predicted (21ms off). I removed about 1s of the 9.5s, roughly 11%.\n   - **Seam (6.77s):** transcribing that stretch on its own gives \"random website is. Not. Safe. Keep it on your own machine.\" No repeated words, and every clause is complete.\n   - **Block starts:** the first 0.3–0.4s of each block reads \"One\" and \"Keep it\", so nothing is clipped.\n   - **Level:** -16.4 LUFS overall, nothing unusual.\n   - **Frames:** I looked at the frames at the start, both sides of the seam, and the end. They're all black, which is the source problem above.\n\nEverything is inside `./studio`. I didn't run enhance, captions, grade, capture, scenes, sfx or review.",
+  "stage_timings": {
+    "transcribe": {
+      "calls": [
+        {
+          "seconds": 0.068,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F08-2n1n08ll/.claude/skills/i-hate-editing/scripts && grep -n \"profile\\|model\\|def \\|MODEL\" transcribe.py | head -60; grep -n \"def \\|edl\\|\\\"ranges\\\"\\|keys\\|get(\" render.py | head -60",
+          "is_error": false
+        },
+        {
+          "seconds": 0.053,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F08-2n1n08ll/.claude/skills/i-hate-editing/scripts && sed -n 1,44p render.py; sed -n 60,106p transcribe.py; sed -n 135,200p render.py",
+          "is_error": false
+        },
+        {
+          "seconds": 2.504,
+          "command": "mkdir -p studio && cat > studio/profile.yml <<'EOF'\nlanguage: en\ntranslate_captions: false\naspects: [\"9:16\"]\npacing: punchy\ntranscription:\n  model: large-v3-turbo\nEOF\nS=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio take1.mp4 2>&1 | tail -20",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 2.625
+    },
+    "render": {
+      "calls": [
+        {
+          "seconds": 0.068,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F08-2n1n08ll/.claude/skills/i-hate-editing/scripts && grep -n \"profile\\|model\\|def \\|MODEL\" transcribe.py | head -60; grep -n \"def \\|edl\\|\\\"ranges\\\"\\|keys\\|get(\" render.py | head -60",
+          "is_error": false
+        },
+        {
+          "seconds": 0.053,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F08-2n1n08ll/.claude/skills/i-hate-editing/scripts && sed -n 1,44p render.py; sed -n 60,106p transcribe.py; sed -n 135,200p render.py",
+          "is_error": false
+        },
+        {
+          "seconds": 1.323,
+          "command": "cat > studio/edl.json <<EOF\n{\n  \"sources\": {\"take1\": \"$PWD/take1.mp4\"},\n  \"ranges\": [\n    {\"source\": \"take1\", \"start\": 0.50, \"end\": 7.10, \"beat\": \"HOOK+CLAIM\",\n     \"reason\": \"Hook 'One warning before we start.' keeps its natural 0.6s pause as the deliberate post-hook beat; claim 'is... not... safe.",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 1.444
+    },
+    "pack": {
+      "calls": [
+        {
+          "seconds": 0.382,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/pack.py --studio studio && cat studio/takes.md; python3 -c \"\nimport json,glob;d=json.load(open(glob.glob('studio/transcripts/*.json')[0]))\nws=d.get('words') or [w for s in d['segments'] for w in s.get('words',[])]\nfor w in ws: print(w)\" | head -40;",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 0.382
+    },
+    "verify": {
+      "calls": [
+        {
+          "seconds": 2.578,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/verify.py --studio studio --frames 2>&1 | tail -30",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 2.578
+    }
+  },
+  "stderr_tail": "",
+  "limits": {
+    "max_turns": 60,
+    "timeout_s": 1800,
+    "max_budget_usd": 3.0,
+    "tools": "Bash,Read,Write,Edit",
+    "allowed": [
+      "Bash",
+      "Read",
+      "Write(./studio/**)",
+      "Edit(./studio/**)"
+    ],
+    "permission_mode": "dontAsk",
+    "setting_sources": "project"
+  },
+  "command": [
+    "/Users/abdullah/.nvm/versions/node/v22.23.1/bin/claude",
+    "-p",
+    "<evals/task_prompt.md>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Bash,Read,Write,Edit",
+    "--allowedTools",
+    "Bash",
+    "Read",
+    "Write(./studio/**)",
+    "Edit(./studio/**)",
+    "--disallowedTools",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/evals/**)",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/tests/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F08-2n1n08ll/.claude/skills/i-hate-editing/evals/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F08-2n1n08ll/.claude/skills/i-hate-editing/tests/**)",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-turns",
+    "60",
+    "--max-budget-usd",
+    "3.0"
+  ]
+}

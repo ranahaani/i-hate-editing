@@ -1,0 +1,252 @@
+{
+  "fixture": "F09_rotated_phone_footage",
+  "run": "20261202T202946Z",
+  "started_utc": "20261202T202946Z",
+  "sandbox": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz",
+  "edl": {
+    "sources": {
+      "take1": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz/take1.mp4"
+    },
+    "ranges": [
+      {
+        "source": "take1",
+        "start": 0.5,
+        "end": 5.95,
+        "beat": "WHOLE",
+        "reason": "Single complete take, no retakes or filler. Edges are the measured speech onset/offset (silencedetect), not ASR word times, which put 'This' at 0.00. The 0.61s gap after 'held upright' is kept as the post-hook pause."
+      }
+    ],
+    "pad": {
+      "in": 0.08,
+      "out": 0.12
+    },
+    "speed": 1.0,
+    "grade": null
+  },
+  "takes_md_sha256": "98dc1b444e3140fbc179a7bce1b020da329657eedd88f9413ac14a8eb8416bbf",
+  "verify_report": {
+    "video": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz/studio/cut.mp4",
+    "duration": 5.69,
+    "predicted_duration": 5.667,
+    "drift": 0.021,
+    "seams": [],
+    "problems": []
+  },
+  "cut_duration_s": 5.688,
+  "cut_transcript_words": "This clip was filmed on a phone held upright The file says landscape but the picture is portrait",
+  "cut_transcript_asr": "This clip was filmed on a phone held upright The file says landscape but the picture is portrait",
+  "studio_files": [
+    "cut.mp4",
+    "edl.json",
+    "profile.yml",
+    "takes.md",
+    "taste.md",
+    "timeline.json",
+    "transcripts/take1.6310bd2522a7.verbatim.json",
+    "verify/cut_0.jpg",
+    "verify/cut_2.8.jpg",
+    "verify/cut_5.6.jpg",
+    "verify/full.wav",
+    "verify/head.wav",
+    "verify/report.json",
+    "verify/src_3s.jpg",
+    "verify/src_same.wav",
+    "verify/src_tail.wav",
+    "verify/tail.wav",
+    "verify/tail2.wav",
+    "verify/tail_pad.wav"
+  ],
+  "agent_model": "claude-opus-5-5",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "cli_version": "2.1.296 (Claude Code)",
+  "skill_sha256": "17f4c1296ed100d73e3d59b63eaf239339d2402049f27c461eb00fce8ccce682",
+  "task_prompt_sha256": "f4180ee860809975e9aeb779bd6a805e1d19039569270c6bfe1fa14bba9bcbd8",
+  "whisper_model": [
+    "ggml-large-v3-turbo.bin"
+  ],
+  "skills_loaded": [
+    "i-hate-editing",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "skill_paths": {
+    "sandbox_skill": true,
+    "real_skill_refs": [],
+    "ground_truth_refs": []
+  },
+  "wall_clock_s": 125.853,
+  "timed_out": false,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.5558738,
+  "num_turns": 22,
+  "duration_ms": 124826,
+  "duration_api_ms": 100409,
+  "usage": {
+    "input_tokens": 40,
+    "cache_creation_input_tokens": 32881,
+    "cache_read_input_tokens": 485329,
+    "output_tokens": 9780,
+    "output_tokens_details": {
+      "thinking_tokens": 1801
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32881,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 841,
+        "cache_read_input_tokens": 35685,
+        "cache_creation_input_tokens": 513,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 513
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 40,
+      "outputTokens": 9780,
+      "cacheReadInputTokens": 485329,
+      "cacheCreationInputTokens": 32881,
+      "webSearchRequests": 0,
+      "costUSD": 0.5558738,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1801,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "final_message": ", so the cut is black too. All 194 source frames and all 170 cut frames are black (max brightness 16). The audio is fine. The camera was probably covered or capped. I'd check the original recording before going further, because no edit can add a picture.\n\n**The take:** one source, 6.47s, 30 fps constant, mono 48 kHz. The file reports 1920x1080 landscape but is tagged to rotate 90°, so it's really vertical. The render came out at 1080x1920 with no black bars.\n\n**Transcript:** \"This clip was filmed on a phone held upright. The file says landscape but the picture is portrait.\"\n\n**The cut:**\n- It's one complete take with no retakes, filler or false starts, so the cut is a single block.\n- I trimmed the silent head and tail: source 0.42–6.07, which becomes 5.67s.\n- I set the edges from the audio rather than the transcript, which put \"This\" at 0.00 when the speech actually starts at 0.50.\n- I kept the 0.61s pause after \"held upright\". The cutting rules call for about half a second after the opening line, and trimming 0.15s would add a join for nothing.\n- No speed change.\n\n**Verify:**\n- `verify.py` found no problems, and there are no joins to check.\n- The rendered file is 5.67s against 5.67s predicted, about 0.02s apart.\n- The first and last 0.1s are silence (about −90 dB), so no word was clipped.\n- Transcribed on its own, the opening reads \"This clip was filmed on\", so the first word is intact.\n- The closing window heard \"portraits\". The same stretch of the untouched source transcribes the same way, so the cut didn't cause it, and the full pass reads \"portrait.\"\n- Loudness is −18.2 LUFS, peak −5.7 dB, which is fine before the voice clean-up step.\n\nEverything was written inside `./studio`: `profile.yml`, `taste.md`, `transcripts/`, `takes.md`, `edl.json`, `timeline.json`, `cut.mp4` and `verify/`. I created `profile.yml` with English and the default settings, since the setup scan couldn't ask questions here. Nothing downstream (enhance, captions, grade and the rest) was run.",
+  "stage_timings": {
+    "transcribe": {
+      "calls": [
+        {
+          "seconds": 3.287,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz; S=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --help | head -20; python3 $S/transcribe.py take1.mp4 --studio studio 2>&1 | tail -15; ls studio/transcripts",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 3.287
+    },
+    "pack": {
+      "calls": [
+        {
+          "seconds": 0.183,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz; S=.claude/skills/i-hate-editing/scripts; python3 $S/pack.py --studio studio 2>&1 | tail -5; cat studio/takes.md; python3 -c \"\nimport json;d=json.load(open('studio/transcripts/take1.6310bd2522a7.verbatim.json'))\nws=d.get('w",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 0.183
+    },
+    "render": {
+      "calls": [
+        {
+          "seconds": 0.101,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz/.claude/skills/i-hate-editing; python3 scripts/render.py --help; sed -n 1,60p scripts/render.py; grep -rn \"edl\" docs/*.md README.md 2>/dev/null | grep -i \"json\\|ranges\\|segments\" | head",
+          "is_error": false
+        },
+        {
+          "seconds": 0.04,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz/.claude/skills/i-hate-editing; sed -n 60,400p scripts/render.py | grep -n \"pad\\|speed\\|out\\b\\|cut.mp4\\|cut.wav\\|timeline\\|target\" | head -50",
+          "is_error": false
+        },
+        {
+          "seconds": 1.014,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz; python3 .claude/skills/i-hate-editing/scripts/render.py --studio studio 2>&1 | tail -8; ls studio",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 1.155
+    },
+    "verify": {
+      "calls": [
+        {
+          "seconds": 0.171,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz; S=.claude/skills/i-hate-editing/scripts; python3 $S/verify.py --help 2>&1 | head -8; python3 $S/verify.py --studio studio 2>&1 | tail -30",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 0.171
+    }
+  },
+  "stderr_tail": "",
+  "limits": {
+    "max_turns": 60,
+    "timeout_s": 1800,
+    "max_budget_usd": 3.0,
+    "tools": "Bash,Read,Write,Edit",
+    "allowed": [
+      "Bash",
+      "Read",
+      "Write(./studio/**)",
+      "Edit(./studio/**)"
+    ],
+    "permission_mode": "dontAsk",
+    "setting_sources": "project"
+  },
+  "command": [
+    "/Users/abdullah/.nvm/versions/node/v22.23.1/bin/claude",
+    "-p",
+    "<evals/task_prompt.md>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Bash,Read,Write,Edit",
+    "--allowedTools",
+    "Bash",
+    "Read",
+    "Write(./studio/**)",
+    "Edit(./studio/**)",
+    "--disallowedTools",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/evals/**)",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/tests/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz/.claude/skills/i-hate-editing/evals/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F09-iu1xqphz/.claude/skills/i-hate-editing/tests/**)",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-turns",
+    "60",
+    "--max-budget-usd",
+    "3.0"
+  ]
+}

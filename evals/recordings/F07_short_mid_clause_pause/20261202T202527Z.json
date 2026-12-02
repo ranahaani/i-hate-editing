@@ -1,0 +1,289 @@
+{
+  "fixture": "F07_short_mid_clause_pause",
+  "run": "20261202T202527Z",
+  "started_utc": "20261202T202527Z",
+  "sandbox": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F07-xwlzyyob",
+  "edl": {
+    "sources": {
+      "take1": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F07-xwlzyyob/take1.mp4"
+    },
+    "ranges": [
+      {
+        "source": "take1",
+        "start": 0.5,
+        "end": 2.3,
+        "beat": "HOOK",
+        "reason": "Opening claim 'Here is the rule for silence.' Speech 0.50-1.96; out edge held into the gap so ~0.5s of real pause follows the hook."
+      },
+      {
+        "source": "take1",
+        "start": 2.57,
+        "end": 5.1,
+        "beat": "RULE",
+        "reason": "'A pause this short belongs to the sentence.' Contains a 0.12s breath (3.53-3.66) that is mid-phrase and kept. Gap after trimmed to ~0.33s (punchy)."
+      },
+      {
+        "source": "take1",
+        "start": 5.536,
+        "end": 7.2,
+        "beat": "PAYOFF",
+        "reason": "'Cutting it sounds like a glitch.' Speech ends 7.05; short tail kept so the last word decays."
+      }
+    ],
+    "pad": {
+      "in": 0.08,
+      "out": 0.08
+    },
+    "speed": 1.0,
+    "grade": null
+  },
+  "takes_md_sha256": "993cee2e7c90e57a0bb697c2f4e7dece61c8f12e22e6954780a7768673652eb8",
+  "verify_report": {
+    "video": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F07-xwlzyyob/studio/cut.mp4",
+    "duration": 6.52,
+    "predicted_duration": 6.5,
+    "drift": 0.021,
+    "seams": [
+      {
+        "seam": 0,
+        "at": 1.967,
+        "text": "Here is the rule for silence . A pause this short belongs to the sentence . Cut ting it sounds like a g lee .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -91.0,
+          "after_db": -8.1,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_000_1.97s.png"
+      },
+      {
+        "seam": 1,
+        "at": 4.667,
+        "text": "A pause this short belongs to the sentence . Cut ting it sounds like a glitch .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -26.8,
+          "after_db": -7.1,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_001_4.67s.png"
+      }
+    ],
+    "problems": []
+  },
+  "cut_duration_s": 6.521,
+  "cut_transcript_words": "Here is the rule for silence A A pause this short belongs to the sentence Cut ting it sounds like a glitch",
+  "cut_transcript_asr": "Here is the rule for silence A pause this short belongs to the sentence Cut ting it sounds like a glitch",
+  "studio_files": [
+    "cut.mp4",
+    "edl.json",
+    "profile.yml",
+    "takes.md",
+    "timeline.json",
+    "transcripts/take1.f30fe9cf0fa8.verbatim.json",
+    "verify/f_0.05.png",
+    "verify/f_1.93.png",
+    "verify/f_2.01.png",
+    "verify/f_4.63.png",
+    "verify/f_4.71.png",
+    "verify/f_6.45.png",
+    "verify/report.json",
+    "verify/seam_000_1.97s.png",
+    "verify/seam_001_4.67s.png",
+    "verify/strip.png",
+    "verify/win/head0.wav",
+    "verify/win/head1.wav",
+    "verify/win/head2.wav",
+    "verify/win/tail.wav"
+  ],
+  "agent_model": "claude-opus-5-5",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "cli_version": "2.1.296 (Claude Code)",
+  "skill_sha256": "17f4c1296ed100d73e3d59b63eaf239339d2402049f27c461eb00fce8ccce682",
+  "task_prompt_sha256": "f4180ee860809975e9aeb779bd6a805e1d19039569270c6bfe1fa14bba9bcbd8",
+  "whisper_model": [
+    "ggml-large-v3-turbo.bin"
+  ],
+  "skills_loaded": [
+    "i-hate-editing",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "skill_paths": {
+    "sandbox_skill": true,
+    "real_skill_refs": [],
+    "ground_truth_refs": []
+  },
+  "wall_clock_s": 135.723,
+  "timed_out": false,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.4578846000000001,
+  "num_turns": 14,
+  "duration_ms": 134741,
+  "duration_api_ms": 86843,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 31172,
+    "cache_read_input_tokens": 295523,
+    "output_tokens": 7465,
+    "output_tokens_details": {
+      "thinking_tokens": 1827
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31172,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1076,
+        "cache_read_input_tokens": 33893,
+        "cache_creation_input_tokens": 596,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 596
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 26,
+      "outputTokens": 7465,
+      "cacheReadInputTokens": 295523,
+      "cacheCreationInputTokens": 31172,
+      "webSearchRequests": 0,
+      "costUSD": 0.4578846000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1827,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "final_message": "g. There's one source, `take1.mp4`: 1080x1920, no rotation, constant 30fps, mono 48kHz audio, 7.57s.\n\n**3–4. Transcribe and pack.** The transcript has 24 words in three sentences, with one take and no retakes:\n> \"Here is the rule for silence. / A pause this short belongs to the sentence. / Cutting it sounds like a glitch.\"\n\n**5–6. Plan and render.** The transcript's word timings were off (\"Here\" was stamped at 0.00s, but speech starts at 0.50s). I placed every cut in the detected silences instead.\n\n| Block | Source range | What I did |\n|---|---|---|\n| HOOK | 0.42–2.38 | Removed the dead air before the first word. Kept about 0.5s of pause after the opening line, as the cutting rules ask. |\n| RULE | 2.49–5.18 | Left the 0.12s breath between \"short\" and \"belongs\" alone, since it's mid-sentence. Shortened the 0.61s gap after it to about 0.33s. |\n| PAYOFF | 5.46–7.28 | Kept a short tail so \"glitch\" fades out naturally. |\n\nI removed about 1.05s (14%), all of it silence. No words were cut. Speed is 1.0x.\n\n**7. Verify.**\n- **Length:** 6.52s against 6.50s predicted, so it's within 21ms.\n- **Seams:** I re-transcribed the audio around each of the two joins. There are no repeated words, and every block starts and ends on a complete sentence.\n- **Block starts:** transcribed on their own, they read \"Here is the rule\", \"A pause this sh…\" and \"Cutting it sounds\". Nothing is clipped. (The second window cuts off mid-word \"short\", so whisper hears \"show\".)\n- **Ending:** \"glitch\" is intact. One whole-file pass heard it as \"g lee\"; the last 1.5s transcribed on its own says \"it sounds like a glitch.\"\n- **Levels:** -17.0 LUFS with a -5.8 dBFS peak, so nothing clips.\n- **Frames:** I checked the start, both sides of each join, and the end. All are black, for the reason above.\n\nEverything I wrote is inside `studio/`: `profile.yml`, `transcripts/`, `takes.md`, `edl.json`, `timeline.json`, `cut.mp4` and `verify/`. I didn't run enhance, captions, grade, capture, scenes, sound effects or review.",
+  "stage_timings": {
+    "render": {
+      "calls": [
+        {
+          "seconds": 0.037,
+          "command": "ls .claude/skills/i-hate-editing/templates; grep -n \"profile\\|edl\" .claude/skills/i-hate-editing/scripts/render.py | head -40",
+          "is_error": false
+        },
+        {
+          "seconds": 1.527,
+          "command": "cat > studio/edl.json <<EOF\n{\n  \"sources\": {\"take1\": \"$PWD/take1.mp4\"},\n  \"ranges\": [\n    {\"source\": \"take1\", \"start\": 0.50, \"end\": 2.30, \"beat\": \"HOOK\",\n     \"reason\": \"Opening claim 'Here is the rule for silence.' Speech 0.50-1.96; out edge held into the gap so ~0.5s of real pause follows the hook",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 1.564
+    },
+    "transcribe": {
+      "calls": [
+        {
+          "seconds": 2.652,
+          "command": "mkdir -p studio && cat > studio/profile.yml <<'EOF'\nlanguage: en\ntranslate_captions: false\naspects: [\"9:16\"]\npacing: punchy\nEOF\nS=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio take1.mp4 2>&1 | tail -15 && python3 $S/pack.py --studio studio && cat studio/takes.md; py",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 2.652
+    },
+    "pack": {
+      "calls": [
+        {
+          "seconds": 2.652,
+          "command": "mkdir -p studio && cat > studio/profile.yml <<'EOF'\nlanguage: en\ntranslate_captions: false\naspects: [\"9:16\"]\npacing: punchy\nEOF\nS=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio take1.mp4 2>&1 | tail -15 && python3 $S/pack.py --studio studio && cat studio/takes.md; py",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 2.652
+    },
+    "verify": {
+      "calls": [
+        {
+          "seconds": 4.684,
+          "command": "python3 .claude/skills/i-hate-editing/scripts/verify.py --studio studio --frames 2>&1 | tail -40; ls studio/verify",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 4.684
+    }
+  },
+  "stderr_tail": "",
+  "limits": {
+    "max_turns": 60,
+    "timeout_s": 1800,
+    "max_budget_usd": 3.0,
+    "tools": "Bash,Read,Write,Edit",
+    "allowed": [
+      "Bash",
+      "Read",
+      "Write(./studio/**)",
+      "Edit(./studio/**)"
+    ],
+    "permission_mode": "dontAsk",
+    "setting_sources": "project"
+  },
+  "command": [
+    "/Users/abdullah/.nvm/versions/node/v22.23.1/bin/claude",
+    "-p",
+    "<evals/task_prompt.md>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Bash,Read,Write,Edit",
+    "--allowedTools",
+    "Bash",
+    "Read",
+    "Write(./studio/**)",
+    "Edit(./studio/**)",
+    "--disallowedTools",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/evals/**)",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/tests/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F07-xwlzyyob/.claude/skills/i-hate-editing/evals/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F07-xwlzyyob/.claude/skills/i-hate-editing/tests/**)",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-turns",
+    "60",
+    "--max-budget-usd",
+    "3.0"
+  ]
+}

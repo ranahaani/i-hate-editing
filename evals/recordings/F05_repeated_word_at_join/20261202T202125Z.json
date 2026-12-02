@@ -1,0 +1,316 @@
+{
+  "fixture": "F05_repeated_word_at_join",
+  "run": "20261202T202125Z",
+  "started_utc": "20261202T202125Z",
+  "sandbox": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F05-xt882imk",
+  "edl": {
+    "sources": {
+      "take1": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F05-xt882imk/take1.mp4",
+      "take2": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F05-xt882imk/take2.mp4"
+    },
+    "ranges": [
+      {
+        "source": "take1",
+        "start": 0.5,
+        "end": 2.42,
+        "beat": "HOOK",
+        "reason": "Opening claim 'Captions matter more than music.' Speech 0.50-2.12 (silencedetect); end extended into the 2.12-2.73 gap to hold the deliberate ~0.5s pause after the hook. Drops the trailing 'So' (2.73-3.14), a false start restarted at the head of take2."
+      },
+      {
+        "source": "take2",
+        "start": 0.5,
+        "end": 2.74,
+        "beat": "POINT",
+        "reason": "'So the first thing to fix is the captions.' Complete clause; speech 0.50-2.74, edges on silence."
+      },
+      {
+        "source": "take2",
+        "start": 3.24,
+        "end": 4.82,
+        "beat": "CLOSE",
+        "reason": "'Everything else comes after.' 0.60s gap before it trimmed to ~0.35s source for punchy pacing; head pad lands inside the 2.74-3.34 silence."
+      }
+    ],
+    "pad": {
+      "in": 0.1,
+      "out": 0.15
+    },
+    "speed": 1.2,
+    "grade": null
+  },
+  "takes_md_sha256": "0e349c59e8ebc7ab5364c26e04c0117e32653dc863fb514fb0294ae3e9a9e492",
+  "verify_report": {
+    "video": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F05-xt882imk/studio/cut.mp4",
+    "duration": 5.55,
+    "predicted_duration": 5.533,
+    "drift": 0.022,
+    "seams": [
+      {
+        "seam": 0,
+        "at": 1.867,
+        "text": "Capt ions matter more than music . So the first thing to fix is the captions . Everything else comes after .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -91.0,
+          "after_db": -6.2,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_000_1.87s.png"
+      },
+      {
+        "seam": 1,
+        "at": 3.967,
+        "text": "than music . So the first thing to fix is the captions . Everything else comes after .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -14.4,
+          "after_db": -7.1,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_001_3.97s.png"
+      }
+    ],
+    "problems": []
+  },
+  "cut_duration_s": 5.555,
+  "cut_transcript_words": "Capt ions matter more than music So the first thing to fix is the captions Everything else comes after",
+  "cut_transcript_asr": "Capt ions matter more than music So the first thing to fix is the captions Everything else comes after",
+  "studio_files": [
+    "cut.mp4",
+    "edl.json",
+    "profile.yml",
+    "takes.md",
+    "taste.md",
+    "timeline.json",
+    "transcripts/take1.fae964730c5d.verbatim.json",
+    "transcripts/take2.1cc26dea20a6.verbatim.json",
+    "verify/contact.png",
+    "verify/f_0.02.png",
+    "verify/f_1.84.png",
+    "verify/f_1.90.png",
+    "verify/f_3.94.png",
+    "verify/f_4.00.png",
+    "verify/f_5.50.png",
+    "verify/heads/h_0.00.wav",
+    "verify/heads/h_1.87.wav",
+    "verify/heads/h_3.97.wav",
+    "verify/report.json",
+    "verify/seam_000_1.87s.png",
+    "verify/seam_001_3.97s.png"
+  ],
+  "agent_model": "claude-opus-5-5",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "cli_version": "2.1.296 (Claude Code)",
+  "skill_sha256": "17f4c1296ed100d73e3d59b63eaf239339d2402049f27c461eb00fce8ccce682",
+  "task_prompt_sha256": "f4180ee860809975e9aeb779bd6a805e1d19039569270c6bfe1fa14bba9bcbd8",
+  "whisper_model": [
+    "ggml-large-v3-turbo.bin"
+  ],
+  "skills_loaded": [
+    "i-hate-editing",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "skill_paths": {
+    "sandbox_skill": true,
+    "real_skill_refs": [],
+    "ground_truth_refs": []
+  },
+  "wall_clock_s": 110.946,
+  "timed_out": false,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.5032308,
+  "num_turns": 17,
+  "duration_ms": 109897,
+  "duration_api_ms": 80731,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 32516,
+    "cache_read_input_tokens": 410234,
+    "output_tokens": 8046,
+    "output_tokens_details": {
+      "thinking_tokens": 2275
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32516,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 968,
+        "cache_read_input_tokens": 35325,
+        "cache_creation_input_tokens": 508,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 508
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 34,
+      "outputTokens": 8046,
+      "cacheReadInputTokens": 410234,
+      "cacheCreationInputTokens": 32516,
+      "webSearchRequests": 0,
+      "costUSD": 0.5032308,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2275,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "final_message": "ource | Line |\n|---|---|---|---|\n| 1 | Hook | take1 0.40–2.57 | \"Captions matter more than music.\" |\n| 2 | Point | take2 0.40–2.89 | \"So the first thing to fix is the captions.\" |\n| 3 | Close | take2 3.14–4.97 | \"Everything else comes after.\" |\n\n- **Dropped:** the \"So\" at the end of take1 (2.73–3.14). It's a false start that take2 opens by restarting.\n- **Pauses:** there's a 0.50s pause after the hook, as the rules call for. The 0.6s gap between take2's two sentences is now 0.29s, to suit the punchy pacing.\n- **Edges:** every cut sits in a measured silence, padded 0.10s before speech and 0.15s after.\n\n**Verify results**\n- **Seams:** I re-transcribed the audio around both joins. The words are complete, \"So\" is said only once, and no clause is cut off.\n- **Block starts:** I transcribed the first second of each block on its own. All three start on the full first word: \"Captions…\", \"So the first…\", \"Everything else…\".\n- **Duration:** 5.55s against a predicted 5.53s, so 21ms of drift.\n- **Loudness:** −16.6 LUFS integrated, with no level change at the joins.\n- **Frames:** I checked the start, both sides of each seam and the end. They're all black, matching the sources, so I couldn't judge the picture at the cuts.\n\n**Setup notes**\n- The sources match: 30fps constant frame rate, mono 48kHz audio, no rotation flag.\n- `profile.yml` was created with defaults: English, short-form vertical, punchy pacing, green accent.\n- There was no saved taste memory yet, so no earlier corrections applied.\n- The 1.2x speed is the default the render script lists for short-form. If the delivery feels rushed, I can render at 1.0x.\n\nEverything is in `./studio`: profile, transcripts, `takes.md`, `edl.json`, `timeline.json`, `cut.mp4` and the `verify/` frames and report.\n\nThe next step would be presenting the cut (step 8), which I didn't run, as you asked. If these takes were meant to show a face, send the right files and I'll redo the cut. The timings won't carry over unless the audio is identical.",
+  "stage_timings": {
+    "transcribe": {
+      "calls": [
+        {
+          "seconds": 0.445,
+          "command": "S=.claude/skills/i-hate-editing/scripts; for f in take1.mp4 take2.mp4; do echo \"== $f\"; ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,channels,sample_rate:stream_side_data=rotation:format=duration -of compact $f; ffmpeg -nostats -i $f -af volume",
+          "is_error": false
+        },
+        {
+          "seconds": 4.254,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio --lang en take1.mp4 take2.mp4 2>&1 | tail -10 && python3 $S/pack.py --studio studio 2>&1 | tail -5; cat studio/takes.md; ls studio/transcripts",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 4.699
+    },
+    "pack": {
+      "calls": [
+        {
+          "seconds": 0.445,
+          "command": "S=.claude/skills/i-hate-editing/scripts; for f in take1.mp4 take2.mp4; do echo \"== $f\"; ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,channels,sample_rate:stream_side_data=rotation:format=duration -of compact $f; ffmpeg -nostats -i $f -af volume",
+          "is_error": false
+        },
+        {
+          "seconds": 4.254,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio --lang en take1.mp4 take2.mp4 2>&1 | tail -10 && python3 $S/pack.py --studio studio 2>&1 | tail -5; cat studio/takes.md; ls studio/transcripts",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 4.699
+    },
+    "render": {
+      "calls": [
+        {
+          "seconds": 0.445,
+          "command": "S=.claude/skills/i-hate-editing/scripts; for f in take1.mp4 take2.mp4; do echo \"== $f\"; ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,channels,sample_rate:stream_side_data=rotation:format=duration -of compact $f; ffmpeg -nostats -i $f -af volume",
+          "is_error": false
+        },
+        {
+          "seconds": 0.127,
+          "command": "S=.claude/skills/i-hate-editing/scripts; sed -n 1,80p $S/render.py; grep -nE \"speed|edl\\[|\\.get\\(\" $S/render.py | head -40; python3 $S/verify.py --help 2>&1 | head -20",
+          "is_error": false
+        },
+        {
+          "seconds": 0.049,
+          "command": "S=.claude/skills/i-hate-editing/scripts; sed -n 150,240p $S/render.py",
+          "is_error": false
+        },
+        {
+          "seconds": 7.311,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/render.py --studio studio 2>&1 | tail -12 && python3 $S/verify.py --studio studio --frames 2>&1 | tail -40",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 7.932
+    },
+    "verify": {
+      "calls": [
+        {
+          "seconds": 0.127,
+          "command": "S=.claude/skills/i-hate-editing/scripts; sed -n 1,80p $S/render.py; grep -nE \"speed|edl\\[|\\.get\\(\" $S/render.py | head -40; python3 $S/verify.py --help 2>&1 | head -20",
+          "is_error": false
+        },
+        {
+          "seconds": 7.311,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/render.py --studio studio 2>&1 | tail -12 && python3 $S/verify.py --studio studio --frames 2>&1 | tail -40",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 7.438
+    }
+  },
+  "stderr_tail": "",
+  "limits": {
+    "max_turns": 60,
+    "timeout_s": 1800,
+    "max_budget_usd": 3.0,
+    "tools": "Bash,Read,Write,Edit",
+    "allowed": [
+      "Bash",
+      "Read",
+      "Write(./studio/**)",
+      "Edit(./studio/**)"
+    ],
+    "permission_mode": "dontAsk",
+    "setting_sources": "project"
+  },
+  "command": [
+    "/Users/abdullah/.nvm/versions/node/v22.23.1/bin/claude",
+    "-p",
+    "<evals/task_prompt.md>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Bash,Read,Write,Edit",
+    "--allowedTools",
+    "Bash",
+    "Read",
+    "Write(./studio/**)",
+    "Edit(./studio/**)",
+    "--disallowedTools",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/evals/**)",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/tests/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F05-xt882imk/.claude/skills/i-hate-editing/evals/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F05-xt882imk/.claude/skills/i-hate-editing/tests/**)",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-turns",
+    "60",
+    "--max-budget-usd",
+    "3.0"
+  ]
+}

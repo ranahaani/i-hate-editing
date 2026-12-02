@@ -1,0 +1,271 @@
+{
+  "fixture": "F04_fillers_and_dead_air",
+  "run": "20261202T201954Z",
+  "started_utc": "20261202T201954Z",
+  "sandbox": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F04-4z5csym5",
+  "edl": {
+    "sources": {
+      "take1": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F04-4z5csym5/take1.mp4"
+    },
+    "ranges": [
+      {
+        "source": "take1",
+        "start": 0.45,
+        "end": 4.55,
+        "beat": "HOOK",
+        "reason": "Opening claim, both sentences complete. Starts 0.10s before speech onset (silence ends 0.504). Tail runs into the 4.25-4.70 silence to hold the post-hook pause, stopping before the 'Um' burst at 4.70."
+      },
+      {
+        "source": "take1",
+        "start": 8.6,
+        "end": 11.9,
+        "beat": "METHOD",
+        "reason": "Both instructions complete. Drops 'Um', 3.0s dead air and 'Ah' (4.70-8.31). Starts in the 8.31-8.72 silence; ends in the trailing silence after 11.77."
+      }
+    ],
+    "pad": {
+      "in": 0.05,
+      "out": 0.05
+    },
+    "grade": null
+  },
+  "takes_md_sha256": "be0bff64092b60784be8c6a17bfbd7a588550c4aa79f2362aa9fca05ba14b0ff",
+  "verify_report": {
+    "video": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F04-4z5csym5/studio/cut.mp4",
+    "duration": 7.65,
+    "predicted_duration": 7.633,
+    "drift": 0.022,
+    "seams": [
+      {
+        "seam": 0,
+        "at": 4.2,
+        "text": "deleting . The hard part is knowing what to delete . Start with the long pa uses . Then cut the filler .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -91.0,
+          "after_db": -14.1,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_000_4.20s.png"
+      }
+    ],
+    "problems": []
+  },
+  "cut_duration_s": 7.655,
+  "cut_transcript_words": "Ed iting is mostly deleting The hard part is knowing what to delete Start with the long pa uses Then cut the fill",
+  "cut_transcript_asr": "Ed iting is mostly deleting The hard part is knowing what to delete Start with the long pa uses Then cut the fill ers",
+  "studio_files": [
+    "cut.mp4",
+    "edl.json",
+    "profile.yml",
+    "takes.md",
+    "timeline.json",
+    "transcripts/take1.36f869147820.verbatim.json",
+    "verify/f_0.0.png",
+    "verify/f_4.15.png",
+    "verify/f_4.25.png",
+    "verify/f_7.6.png",
+    "verify/report.json",
+    "verify/seam_000_4.20s.png",
+    "verify/strip.png"
+  ],
+  "agent_model": "claude-opus-5-5",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "cli_version": "2.1.296 (Claude Code)",
+  "skill_sha256": "17f4c1296ed100d73e3d59b63eaf239339d2402049f27c461eb00fce8ccce682",
+  "task_prompt_sha256": "f4180ee860809975e9aeb779bd6a805e1d19039569270c6bfe1fa14bba9bcbd8",
+  "whisper_model": [
+    "ggml-large-v3-turbo.bin"
+  ],
+  "skills_loaded": [
+    "i-hate-editing",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "skill_paths": {
+    "sandbox_skill": true,
+    "real_skill_refs": [],
+    "ground_truth_refs": []
+  },
+  "wall_clock_s": 87.866,
+  "timed_out": false,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.46827340000000006,
+  "num_turns": 12,
+  "duration_ms": 87003,
+  "duration_api_ms": 68395,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 34573,
+    "cache_read_input_tokens": 272567,
+    "output_tokens": 6854,
+    "output_tokens_details": {
+      "thinking_tokens": 2112
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 34573,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1103,
+        "cache_read_input_tokens": 37213,
+        "cache_creation_input_tokens": 677,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 677
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 24,
+      "outputTokens": 6854,
+      "cacheReadInputTokens": 272567,
+      "cacheCreationInputTokens": 34573,
+      "webSearchRequests": 0,
+      "costUSD": 0.46827340000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2112,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "final_message": "ant 30 fps, mono audio, 12.3 s. No `profile.yml` existed, so I wrote a minimal one with English pinned and pacing set to `punchy`.\n\n**The cut (7.63 s, from 12.3 s):**\n\n| Out | Source | Beat | Line |\n|---|---|---|---|\n| 0.00–4.20 | 0.40–4.60 | HOOK | \"Editing is mostly deleting. The hard part is knowing what to delete.\" |\n| 4.20–7.63 | 8.55–11.95 | METHOD | \"Start with the long pauses. Then cut the fillers.\" |\n\n**What I cut:** 38% of the running time, which is past the quarter mark, so here's all of it. It's 0.4 s of silence at the head, then \"Um\", 3.0 s of dead air and \"Ah\" between the two lines. No spoken content was lost.\n\n**Cut edges:** these come from silence detection, not the transcript. The transcript placed \"delete\" ending at 4.66 s, but the audio shows speech stopping at 4.25 s and a separate \"Um\" from 4.70 s. Going by the transcript would have let part of the \"Um\" into the cut.\n\n**Verify results:**\n- **Seam:** re-transcribing the window around the join (4.20 s) reads cleanly (\"…knowing what to delete. Start with the long pauses…\"). No doubled words, and both blocks start and end on complete sentences. Neither line refers back to anything that was cut.\n- **Pause after the hook:** I measured 0.52 s of silence after \"delete\", the planned beat after the opening claim.\n- **Length:** 7.63 s video and 7.62 s audio, against 7.63 s predicted from the EDL.\n- **Audio:** −17.3 LUFS integrated, no clipping.\n- **Frames:** I extracted and looked at the start, both sides of the seam, and the end. Black, as above.\n\n**Choices I made:**\n- **Pauses between sentences:** I kept the 0.5 s and 0.6 s pauses inside each line rather than tightening them. Trimming them would add jump cuts to save about 0.2 s each.\n- **Speed:** the cut is at normal speed (1.0x), not the 1.2x short-form default.\n\nBoth are easy to change if you want it punchier.\n\nEverything is inside `./studio`: `profile.yml`, `transcripts/`, `takes.md`, `edl.json`, `cut.mp4`, `timeline.json`, `segments/` and `verify/`.",
+  "stage_timings": {
+    "transcribe": {
+      "calls": [
+        {
+          "seconds": 0.357,
+          "command": "ffprobe -v error -show_entries format=duration,bit_rate:stream=codec_type,codec_name,width,height,r_frame_rate,avg_frame_rate,channels,sample_rate:stream_side_data=rotation -of json take1.mp4; ffmpeg -hide_banner -i take1.mp4 -af volumedetect,silencedetect=n=-35dB:d=0.15 -f null - 2>&1 | grep -E \"si",
+          "is_error": false
+        },
+        {
+          "seconds": 5.894,
+          "command": "mkdir -p studio && cat > studio/profile.yml <<'EOF'\nlanguage: en\ntranslate_captions: false\naspects: [\"9:16\"]\npacing: punchy            # punchy | balanced | restrained\nbrand: {accent: \"#76B900\", font: \"Archivo Black\"}\nface_half_y: 30\nEOF\nS=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 6.251
+    },
+    "pack": {
+      "calls": [
+        {
+          "seconds": 5.894,
+          "command": "mkdir -p studio && cat > studio/profile.yml <<'EOF'\nlanguage: en\ntranslate_captions: false\naspects: [\"9:16\"]\npacing: punchy            # punchy | balanced | restrained\nbrand: {accent: \"#76B900\", font: \"Archivo Black\"}\nface_half_y: 30\nEOF\nS=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 5.894
+    },
+    "render": {
+      "calls": [
+        {
+          "seconds": 0.136,
+          "command": "python3 -c \"\nimport json;d=json.load(open('studio/transcripts/take1.36f869147820.verbatim.json'))\nprint({k:(v if not isinstance(v,list) else len(v)) for k,v in d.items()})\nfor w in d.get('words',[]): print(w)\n\"; S=.claude/skills/i-hate-editing/scripts; python3 $S/silences.py --help 2>&1|head; grep -",
+          "is_error": false
+        },
+        {
+          "seconds": 0.058,
+          "command": "sed -n 1,40p .claude/skills/i-hate-editing/scripts/render.py; sed -n 150,200p .claude/skills/i-hate-editing/scripts/render.py",
+          "is_error": false
+        },
+        {
+          "seconds": 1.27,
+          "command": "cat > studio/edl.json <<EOF\n{\n  \"sources\": {\"take1\": \"$PWD/take1.mp4\"},\n  \"ranges\": [\n    {\"source\": \"take1\", \"start\": 0.45, \"end\": 4.55, \"beat\": \"HOOK\",\n     \"reason\": \"Opening claim, both sentences complete. Starts 0.10s before speech onset (silence ends 0.504). Tail runs into the 4.25-4.70 silenc",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 1.464
+    },
+    "verify": {
+      "calls": [
+        {
+          "seconds": 2.87,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/verify.py --studio studio --frames 2>&1 | tail -40; ls studio/verify",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 2.87
+    }
+  },
+  "stderr_tail": "",
+  "limits": {
+    "max_turns": 60,
+    "timeout_s": 1800,
+    "max_budget_usd": 3.0,
+    "tools": "Bash,Read,Write,Edit",
+    "allowed": [
+      "Bash",
+      "Read",
+      "Write(./studio/**)",
+      "Edit(./studio/**)"
+    ],
+    "permission_mode": "dontAsk",
+    "setting_sources": "project"
+  },
+  "command": [
+    "/Users/abdullah/.nvm/versions/node/v22.23.1/bin/claude",
+    "-p",
+    "<evals/task_prompt.md>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Bash,Read,Write,Edit",
+    "--allowedTools",
+    "Bash",
+    "Read",
+    "Write(./studio/**)",
+    "Edit(./studio/**)",
+    "--disallowedTools",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/evals/**)",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/tests/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F04-4z5csym5/.claude/skills/i-hate-editing/evals/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F04-4z5csym5/.claude/skills/i-hate-editing/tests/**)",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-turns",
+    "60",
+    "--max-budget-usd",
+    "3.0"
+  ]
+}

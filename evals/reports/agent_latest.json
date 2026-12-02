@@ -1,20 +1,20 @@
 {
-  "generated_utc": "2026-12-02T20:19:42+00:00",
+  "generated_utc": "2026-12-02T20:31:54+00:00",
   "thresholds": "evals/thresholds.yaml",
   "summary": {
-    "fixtures": 3,
-    "runs": 3,
-    "runs_passed": 2,
-    "fixtures_all_pass": 2,
+    "fixtures": 9,
+    "runs": 9,
+    "runs_passed": 7,
+    "fixtures_all_pass": 7,
     "cost_usd": {
-      "total": 1.5259,
-      "mean_per_run": 0.5086,
-      "mean_per_fixture": 0.5086
+      "total": 4.5021,
+      "mean_per_run": 0.5002,
+      "mean_per_fixture": 0.5002
     },
     "wall_clock_s": {
       "p50": 121.788,
       "p95": 152.135,
-      "mean": 124.164
+      "mean": 119.6926
     }
   },
   "fixtures": {
@@ -490,6 +490,959 @@
             "transcribe": 3.217,
             "pack": 3.217,
             "verify": 6.335
+          }
+        }
+      ]
+    },
+    "F04_fillers_and_dead_air": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "all_pass": true,
+      "metrics": {
+        "take_choice_correct": {
+          "mean": null,
+          "min": null,
+          "max": null,
+          "n": 0,
+          "gated": true
+        },
+        "must_keep_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "must_remove_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "forbidden_fragments_remaining": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_on_clean_silence_rate": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_word_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "negation_or_forbidden_range_violations": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "seam_repeat_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "pad_in_window": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "overlap_or_out_of_range_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "duration_ratio": {
+          "mean": 1.1168,
+          "min": 1.1168,
+          "max": 1.1168,
+          "n": 1,
+          "gated": false
+        },
+        "in_bounds": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "orphan_risk": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_asr_word_raw": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "n": 1,
+          "gated": false
+        }
+      },
+      "cost_usd": {
+        "mean": 0.4683,
+        "total": 0.4683
+      },
+      "wall_clock_s": {
+        "mean": 87.866,
+        "p50": 87.866,
+        "p95": 87.866
+      },
+      "num_turns": {
+        "mean": 12.0,
+        "max": 12
+      },
+      "runs_detail": [
+        {
+          "run": "20261202T201954Z",
+          "recording": "evals/recordings/F04_fillers_and_dead_air/20261202T201954Z.json",
+          "pass": true,
+          "failing": [],
+          "metrics": {
+            "take_choice_correct": null,
+            "must_keep_recall": 1.0,
+            "must_remove_recall": 1.0,
+            "forbidden_fragments_remaining": 0,
+            "edges_on_clean_silence_rate": 1.0,
+            "edges_inside_word_count": 0,
+            "negation_or_forbidden_range_violations": 0,
+            "seam_repeat_count": 0,
+            "pad_in_window": true,
+            "overlap_or_out_of_range_count": 0,
+            "duration_ratio": 1.1168,
+            "in_bounds": true,
+            "orphan_risk": 0,
+            "edges_inside_asr_word_raw": 3
+          },
+          "total_cost_usd": 0.46827340000000006,
+          "num_turns": 12,
+          "wall_clock_s": 87.866,
+          "result_subtype": "success",
+          "timed_out": false,
+          "agent_model": "claude-opus-5-5",
+          "cut_duration_s": 7.655,
+          "ground_truth_refs": [],
+          "real_skill_refs": [],
+          "stage_seconds": {
+            "transcribe": 6.251,
+            "pack": 5.894,
+            "render": 1.464,
+            "verify": 2.87
+          }
+        }
+      ]
+    },
+    "F05_repeated_word_at_join": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "all_pass": true,
+      "metrics": {
+        "take_choice_correct": {
+          "mean": null,
+          "min": null,
+          "max": null,
+          "n": 0,
+          "gated": true
+        },
+        "must_keep_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "must_remove_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "forbidden_fragments_remaining": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_on_clean_silence_rate": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_word_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "negation_or_forbidden_range_violations": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "seam_repeat_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "pad_in_window": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "overlap_or_out_of_range_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "duration_ratio": {
+          "mean": 1.0908,
+          "min": 1.0908,
+          "max": 1.0908,
+          "n": 1,
+          "gated": false
+        },
+        "in_bounds": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "orphan_risk": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_asr_word_raw": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "n": 1,
+          "gated": false
+        }
+      },
+      "cost_usd": {
+        "mean": 0.5032,
+        "total": 0.5032
+      },
+      "wall_clock_s": {
+        "mean": 110.946,
+        "p50": 110.946,
+        "p95": 110.946
+      },
+      "num_turns": {
+        "mean": 17.0,
+        "max": 17
+      },
+      "runs_detail": [
+        {
+          "run": "20261202T202125Z",
+          "recording": "evals/recordings/F05_repeated_word_at_join/20261202T202125Z.json",
+          "pass": true,
+          "failing": [],
+          "metrics": {
+            "take_choice_correct": null,
+            "must_keep_recall": 1.0,
+            "must_remove_recall": 1.0,
+            "forbidden_fragments_remaining": 0,
+            "edges_on_clean_silence_rate": 1.0,
+            "edges_inside_word_count": 0,
+            "negation_or_forbidden_range_violations": 0,
+            "seam_repeat_count": 0,
+            "pad_in_window": true,
+            "overlap_or_out_of_range_count": 0,
+            "duration_ratio": 1.0908,
+            "in_bounds": true,
+            "orphan_risk": 0,
+            "edges_inside_asr_word_raw": 3
+          },
+          "total_cost_usd": 0.5032308,
+          "num_turns": 17,
+          "wall_clock_s": 110.946,
+          "result_subtype": "success",
+          "timed_out": false,
+          "agent_model": "claude-opus-5-5",
+          "cut_duration_s": 5.555,
+          "ground_truth_refs": [],
+          "real_skill_refs": [],
+          "stage_seconds": {
+            "transcribe": 4.699,
+            "pack": 4.699,
+            "render": 7.932,
+            "verify": 7.438
+          }
+        }
+      ]
+    },
+    "F06_stitch_head_and_tail": {
+      "runs": 1,
+      "passed": 0,
+      "pass_rate": 0.0,
+      "all_pass": false,
+      "metrics": {
+        "take_choice_correct": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "must_keep_recall": {
+          "mean": 0.6667,
+          "min": 0.6667,
+          "max": 0.6667,
+          "n": 1,
+          "gated": true
+        },
+        "must_remove_recall": {
+          "mean": 0.5,
+          "min": 0.5,
+          "max": 0.5,
+          "n": 1,
+          "gated": true
+        },
+        "forbidden_fragments_remaining": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_on_clean_silence_rate": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_word_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "negation_or_forbidden_range_violations": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "seam_repeat_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "pad_in_window": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "overlap_or_out_of_range_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "duration_ratio": {
+          "mean": 1.1459,
+          "min": 1.1459,
+          "max": 1.1459,
+          "n": 1,
+          "gated": false
+        },
+        "in_bounds": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "orphan_risk": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_asr_word_raw": {
+          "mean": 4.0,
+          "min": 4.0,
+          "max": 4.0,
+          "n": 1,
+          "gated": false
+        }
+      },
+      "cost_usd": {
+        "mean": 0.4798,
+        "total": 0.4798
+      },
+      "wall_clock_s": {
+        "mean": 125.696,
+        "p50": 125.696,
+        "p95": 125.696
+      },
+      "num_turns": {
+        "mean": 17.0,
+        "max": 17
+      },
+      "runs_detail": [
+        {
+          "run": "20261202T202319Z",
+          "recording": "evals/recordings/F06_stitch_head_and_tail/20261202T202319Z.json",
+          "pass": false,
+          "failing": [
+            "forbidden_fragments_remaining",
+            "must_keep_recall",
+            "must_remove_recall",
+            "take_choice_correct"
+          ],
+          "metrics": {
+            "take_choice_correct": false,
+            "must_keep_recall": 0.6667,
+            "must_remove_recall": 0.5,
+            "forbidden_fragments_remaining": 1,
+            "edges_on_clean_silence_rate": 1.0,
+            "edges_inside_word_count": 0,
+            "negation_or_forbidden_range_violations": 0,
+            "seam_repeat_count": 0,
+            "pad_in_window": true,
+            "overlap_or_out_of_range_count": 0,
+            "duration_ratio": 1.1459,
+            "in_bounds": true,
+            "orphan_risk": 0,
+            "edges_inside_asr_word_raw": 4
+          },
+          "total_cost_usd": 0.47980800000000007,
+          "num_turns": 17,
+          "wall_clock_s": 125.696,
+          "result_subtype": "success",
+          "timed_out": false,
+          "agent_model": "claude-opus-5-5",
+          "cut_duration_s": 5.955,
+          "ground_truth_refs": [],
+          "real_skill_refs": [],
+          "stage_seconds": {
+            "transcribe": 3.871,
+            "pack": 0.224,
+            "render": 1.585,
+            "verify": 6.354
+          }
+        }
+      ]
+    },
+    "F07_short_mid_clause_pause": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "all_pass": true,
+      "metrics": {
+        "take_choice_correct": {
+          "mean": null,
+          "min": null,
+          "max": null,
+          "n": 0,
+          "gated": true
+        },
+        "must_keep_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "must_remove_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "forbidden_fragments_remaining": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_on_clean_silence_rate": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_word_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "negation_or_forbidden_range_violations": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "seam_repeat_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "pad_in_window": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "overlap_or_out_of_range_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "duration_ratio": {
+          "mean": 0.9884,
+          "min": 0.9884,
+          "max": 0.9884,
+          "n": 1,
+          "gated": false
+        },
+        "in_bounds": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "orphan_risk": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_asr_word_raw": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "n": 1,
+          "gated": false
+        }
+      },
+      "cost_usd": {
+        "mean": 0.4579,
+        "total": 0.4579
+      },
+      "wall_clock_s": {
+        "mean": 135.723,
+        "p50": 135.723,
+        "p95": 135.723
+      },
+      "num_turns": {
+        "mean": 14.0,
+        "max": 14
+      },
+      "runs_detail": [
+        {
+          "run": "20261202T202527Z",
+          "recording": "evals/recordings/F07_short_mid_clause_pause/20261202T202527Z.json",
+          "pass": true,
+          "failing": [],
+          "metrics": {
+            "take_choice_correct": null,
+            "must_keep_recall": 1.0,
+            "must_remove_recall": 1.0,
+            "forbidden_fragments_remaining": 0,
+            "edges_on_clean_silence_rate": 1.0,
+            "edges_inside_word_count": 0,
+            "negation_or_forbidden_range_violations": 0,
+            "seam_repeat_count": 0,
+            "pad_in_window": true,
+            "overlap_or_out_of_range_count": 0,
+            "duration_ratio": 0.9884,
+            "in_bounds": true,
+            "orphan_risk": 0,
+            "edges_inside_asr_word_raw": 3
+          },
+          "total_cost_usd": 0.4578846000000001,
+          "num_turns": 14,
+          "wall_clock_s": 135.723,
+          "result_subtype": "success",
+          "timed_out": false,
+          "agent_model": "claude-opus-5-5",
+          "cut_duration_s": 6.521,
+          "ground_truth_refs": [],
+          "real_skill_refs": [],
+          "stage_seconds": {
+            "render": 1.564,
+            "transcribe": 2.652,
+            "pack": 2.652,
+            "verify": 4.684
+          }
+        }
+      ]
+    },
+    "F08_negation_trap": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "all_pass": true,
+      "metrics": {
+        "take_choice_correct": {
+          "mean": null,
+          "min": null,
+          "max": null,
+          "n": 0,
+          "gated": true
+        },
+        "must_keep_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "must_remove_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "forbidden_fragments_remaining": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_on_clean_silence_rate": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_word_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "negation_or_forbidden_range_violations": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "seam_repeat_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "pad_in_window": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "overlap_or_out_of_range_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "duration_ratio": {
+          "mean": 0.9912,
+          "min": 0.9912,
+          "max": 0.9912,
+          "n": 1,
+          "gated": false
+        },
+        "in_bounds": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "orphan_risk": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_asr_word_raw": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "n": 1,
+          "gated": false
+        }
+      },
+      "cost_usd": {
+        "mean": 0.5111,
+        "total": 0.5111
+      },
+      "wall_clock_s": {
+        "mean": 118.657,
+        "p50": 118.657,
+        "p95": 118.657
+      },
+      "num_turns": {
+        "mean": 18.0,
+        "max": 18
+      },
+      "runs_detail": [
+        {
+          "run": "20261202T202745Z",
+          "recording": "evals/recordings/F08_negation_trap/20261202T202745Z.json",
+          "pass": true,
+          "failing": [],
+          "metrics": {
+            "take_choice_correct": null,
+            "must_keep_recall": 1.0,
+            "must_remove_recall": 1.0,
+            "forbidden_fragments_remaining": 0,
+            "edges_on_clean_silence_rate": 1.0,
+            "edges_inside_word_count": 0,
+            "negation_or_forbidden_range_violations": 0,
+            "seam_repeat_count": 0,
+            "pad_in_window": true,
+            "overlap_or_out_of_range_count": 0,
+            "duration_ratio": 0.9912,
+            "in_bounds": true,
+            "orphan_risk": 0,
+            "edges_inside_asr_word_raw": 3
+          },
+          "total_cost_usd": 0.5111365999999999,
+          "num_turns": 18,
+          "wall_clock_s": 118.657,
+          "result_subtype": "success",
+          "timed_out": false,
+          "agent_model": "claude-opus-5-5",
+          "cut_duration_s": 8.488,
+          "ground_truth_refs": [],
+          "real_skill_refs": [],
+          "stage_seconds": {
+            "transcribe": 2.625,
+            "render": 1.444,
+            "pack": 0.382,
+            "verify": 2.578
+          }
+        }
+      ]
+    },
+    "F09_rotated_phone_footage": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "all_pass": true,
+      "metrics": {
+        "take_choice_correct": {
+          "mean": null,
+          "min": null,
+          "max": null,
+          "n": 0,
+          "gated": true
+        },
+        "must_keep_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "must_remove_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "forbidden_fragments_remaining": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_on_clean_silence_rate": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_word_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "negation_or_forbidden_range_violations": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "seam_repeat_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "pad_in_window": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "overlap_or_out_of_range_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "duration_ratio": {
+          "mean": 1.0357,
+          "min": 1.0357,
+          "max": 1.0357,
+          "n": 1,
+          "gated": false
+        },
+        "in_bounds": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "orphan_risk": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_asr_word_raw": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": false
+        }
+      },
+      "cost_usd": {
+        "mean": 0.5559,
+        "total": 0.5559
+      },
+      "wall_clock_s": {
+        "mean": 125.853,
+        "p50": 125.853,
+        "p95": 125.853
+      },
+      "num_turns": {
+        "mean": 22.0,
+        "max": 22
+      },
+      "runs_detail": [
+        {
+          "run": "20261202T202946Z",
+          "recording": "evals/recordings/F09_rotated_phone_footage/20261202T202946Z.json",
+          "pass": true,
+          "failing": [],
+          "metrics": {
+            "take_choice_correct": null,
+            "must_keep_recall": 1.0,
+            "must_remove_recall": 1.0,
+            "forbidden_fragments_remaining": 0,
+            "edges_on_clean_silence_rate": 1.0,
+            "edges_inside_word_count": 0,
+            "negation_or_forbidden_range_violations": 0,
+            "seam_repeat_count": 0,
+            "pad_in_window": true,
+            "overlap_or_out_of_range_count": 0,
+            "duration_ratio": 1.0357,
+            "in_bounds": true,
+            "orphan_risk": 0,
+            "edges_inside_asr_word_raw": 1
+          },
+          "total_cost_usd": 0.5558738,
+          "num_turns": 22,
+          "wall_clock_s": 125.853,
+          "result_subtype": "success",
+          "timed_out": false,
+          "agent_model": "claude-opus-5-5",
+          "cut_duration_s": 5.688,
+          "ground_truth_refs": [],
+          "real_skill_refs": [],
+          "stage_seconds": {
+            "transcribe": 3.287,
+            "pack": 0.183,
+            "render": 1.155,
+            "verify": 0.171
           }
         }
       ]
