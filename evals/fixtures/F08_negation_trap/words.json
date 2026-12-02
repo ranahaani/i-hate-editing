@@ -1,0 +1,147 @@
+{
+ "generated_by": "scripts/transcribe.py --lang en --model large-v3-turbo",
+ "model": "ggml-large-v3-turbo.bin",
+ "language": "en",
+ "sources": {
+  "take1.mp4": {
+   "granularity": "word",
+   "words": [
+    {
+     "start": 0.0,
+     "end": 0.5,
+     "text": "One"
+    },
+    {
+     "start": 0.5,
+     "end": 0.86,
+     "text": "warning"
+    },
+    {
+     "start": 0.86,
+     "end": 1.38,
+     "text": "before"
+    },
+    {
+     "start": 1.38,
+     "end": 1.55,
+     "text": "we"
+    },
+    {
+     "start": 1.55,
+     "end": 2.0,
+     "text": "start"
+    },
+    {
+     "start": 2.0,
+     "end": 2.21,
+     "text": "."
+    },
+    {
+     "start": 2.21,
+     "end": 2.2800000000000002,
+     "text": "U"
+    },
+    {
+     "start": 2.2800000000000002,
+     "end": 2.62,
+     "text": "plo"
+    },
+    {
+     "start": 2.62,
+     "end": 2.84,
+     "text": "ading"
+    },
+    {
+     "start": 2.84,
+     "end": 3.12,
+     "text": "your"
+    },
+    {
+     "start": 3.12,
+     "end": 3.33,
+     "text": "raw"
+    },
+    {
+     "start": 3.33,
+     "end": 3.82,
+     "text": "footage"
+    },
+    {
+     "start": 3.82,
+     "end": 3.9699999999999998,
+     "text": "to"
+    },
+    {
+     "start": 3.9699999999999998,
+     "end": 4.03,
+     "text": "a"
+    },
+    {
+     "start": 4.03,
+     "end": 4.48,
+     "text": "random"
+    },
+    {
+     "start": 4.48,
+     "end": 5.16,
+     "text": "website"
+    },
+    {
+     "start": 5.16,
+     "end": 5.36,
+     "text": "is"
+    },
+    {
+     "start": 5.36,
+     "end": 6.12,
+     "text": "not"
+    },
+    {
+     "start": 6.12,
+     "end": 6.46,
+     "text": "safe"
+    },
+    {
+     "start": 6.46,
+     "end": 6.71,
+     "text": "."
+    },
+    {
+     "start": 6.71,
+     "end": 7.1,
+     "text": "Keep"
+    },
+    {
+     "start": 7.1,
+     "end": 7.22,
+     "text": "it"
+    },
+    {
+     "start": 7.22,
+     "end": 7.73,
+     "text": "on"
+    },
+    {
+     "start": 7.73,
+     "end": 7.98,
+     "text": "your"
+    },
+    {
+     "start": 7.98,
+     "end": 7.98,
+     "text": "own"
+    },
+    {
+     "start": 7.98,
+     "end": 8.57,
+     "text": "machine"
+    },
+    {
+     "start": 8.57,
+     "end": 8.86,
+     "text": "."
+    }
+   ]
+  }
+ }
+}

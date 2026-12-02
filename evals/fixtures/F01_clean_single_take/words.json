@@ -1,0 +1,162 @@
+{
+ "generated_by": "scripts/transcribe.py --lang en --model large-v3-turbo",
+ "model": "ggml-large-v3-turbo.bin",
+ "language": "en",
+ "sources": {
+  "take1.mp4": {
+   "granularity": "word",
+   "words": [
+    {
+     "start": 0.0,
+     "end": 0.5,
+     "text": "most"
+    },
+    {
+     "start": 0.5,
+     "end": 0.85,
+     "text": "people"
+    },
+    {
+     "start": 0.85,
+     "end": 1.09,
+     "text": "edit"
+    },
+    {
+     "start": 1.09,
+     "end": 1.48,
+     "text": "their"
+    },
+    {
+     "start": 1.48,
+     "end": 1.95,
+     "text": "videos"
+    },
+    {
+     "start": 1.95,
+     "end": 2.18,
+     "text": "far"
+    },
+    {
+     "start": 2.18,
+     "end": 2.41,
+     "text": "too"
+    },
+    {
+     "start": 2.41,
+     "end": 2.92,
+     "text": "slowly"
+    },
+    {
+     "start": 2.92,
+     "end": 3.46,
+     "text": "."
+    },
+    {
+     "start": 3.46,
+     "end": 3.61,
+     "text": "Here"
+    },
+    {
+     "start": 3.61,
+     "end": 3.64,
+     "text": "is"
+    },
+    {
+     "start": 3.64,
+     "end": 3.84,
+     "text": "the"
+    },
+    {
+     "start": 3.84,
+     "end": 4.07,
+     "text": "one"
+    },
+    {
+     "start": 4.07,
+     "end": 4.46,
+     "text": "habit"
+    },
+    {
+     "start": 4.46,
+     "end": 4.9,
+     "text": "that"
+    },
+    {
+     "start": 4.9,
+     "end": 5.17,
+     "text": "fixed"
+    },
+    {
+     "start": 5.17,
+     "end": 5.36,
+     "text": "it"
+    },
+    {
+     "start": 5.36,
+     "end": 5.52,
+     "text": "for"
+    },
+    {
+     "start": 5.52,
+     "end": 5.6899999999999995,
+     "text": "me"
+    },
+    {
+     "start": 5.6899999999999995,
+     "end": 5.7,
+     "text": "."
+    },
+    {
+     "start": 6.34,
+     "end": 6.34,
+     "text": "Record"
+    },
+    {
+     "start": 6.34,
+     "end": 6.75,
+     "text": "every"
+    },
+    {
+     "start": 6.75,
+     "end": 6.84,
+     "text": "line"
+    },
+    {
+     "start": 6.84,
+     "end": 7.19,
+     "text": "twice"
+    },
+    {
+     "start": 7.19,
+     "end": 7.38,
+     "text": "and"
+    },
+    {
+     "start": 7.38,
+     "end": 7.59,
+     "text": "keep"
+    },
+    {
+     "start": 7.59,
+     "end": 7.8,
+     "text": "the"
+    },
+    {
+     "start": 7.8,
+     "end": 8.22,
+     "text": "better"
+    },
+    {
+     "start": 8.22,
+     "end": 8.45,
+     "text": "one"
+    },
+    {
+     "start": 8.45,
+     "end": 8.7,
+     "text": "."
+    }
+   ]
+  }
+ }
+}

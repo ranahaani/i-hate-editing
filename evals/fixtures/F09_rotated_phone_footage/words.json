@@ -1,0 +1,112 @@
+{
+ "generated_by": "scripts/transcribe.py --lang en --model large-v3-turbo",
+ "model": "ggml-large-v3-turbo.bin",
+ "language": "en",
+ "sources": {
+  "take1.mp4": {
+   "granularity": "word",
+   "words": [
+    {
+     "start": 0.0,
+     "end": 0.5,
+     "text": "This"
+    },
+    {
+     "start": 0.5,
+     "end": 0.58,
+     "text": "clip"
+    },
+    {
+     "start": 0.58,
+     "end": 0.8,
+     "text": "was"
+    },
+    {
+     "start": 0.8,
+     "end": 1.24,
+     "text": "filmed"
+    },
+    {
+     "start": 1.24,
+     "end": 1.38,
+     "text": "on"
+    },
+    {
+     "start": 1.38,
+     "end": 1.45,
+     "text": "a"
+    },
+    {
+     "start": 1.45,
+     "end": 1.8199999999999998,
+     "text": "phone"
+    },
+    {
+     "start": 1.8199999999999998,
+     "end": 2.11,
+     "text": "held"
+    },
+    {
+     "start": 2.11,
+     "end": 2.67,
+     "text": "upright"
+    },
+    {
+     "start": 2.67,
+     "end": 3.06,
+     "text": "."
+    },
+    {
+     "start": 3.06,
+     "end": 3.31,
+     "text": "The"
+    },
+    {
+     "start": 3.31,
+     "end": 3.35,
+     "text": "file"
+    },
+    {
+     "start": 3.35,
+     "end": 3.56,
+     "text": "says"
+    },
+    {
+     "start": 3.56,
+     "end": 4.14,
+     "text": "landscape"
+    },
+    {
+     "start": 4.14,
+     "end": 4.43,
+     "text": "but"
+    },
+    {
+     "start": 4.43,
+     "end": 4.52,
+     "text": "the"
+    },
+    {
+     "start": 4.52,
+     "end": 4.98,
+     "text": "picture"
+    },
+    {
+     "start": 4.98,
+     "end": 5.15,
+     "text": "is"
+    },
+    {
+     "start": 5.15,
+     "end": 5.61,
+     "text": "portrait"
+    },
+    {
+     "start": 5.61,
+     "end": 5.86,
+     "text": "."
+    }
+   ]
+  }
+ }
+}

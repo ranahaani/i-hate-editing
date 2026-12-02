@@ -1,0 +1,172 @@
+{
+ "generated_by": "scripts/transcribe.py --lang en --model large-v3-turbo",
+ "model": "ggml-large-v3-turbo.bin",
+ "language": "en",
+ "sources": {
+  "take1.mp4": {
+   "granularity": "word",
+   "words": [
+    {
+     "start": 0.41,
+     "end": 0.49,
+     "text": "Today"
+    },
+    {
+     "start": 0.49,
+     "end": 0.51,
+     "text": "I"
+    },
+    {
+     "start": 0.51,
+     "end": 0.82,
+     "text": "will"
+    },
+    {
+     "start": 0.82,
+     "end": 1.15,
+     "text": "show"
+    },
+    {
+     "start": 1.15,
+     "end": 1.3900000000000001,
+     "text": "you"
+    },
+    {
+     "start": 1.3900000000000001,
+     "end": 1.63,
+     "text": "how"
+    },
+    {
+     "start": 1.63,
+     "end": 2.2800000000000002,
+     "text": "captions"
+    },
+    {
+     "start": 2.2800000000000002,
+     "end": 2.76,
+     "text": "work"
+    },
+    {
+     "start": 2.76,
+     "end": 2.76,
+     "text": "."
+    },
+    {
+     "start": 2.76,
+     "end": 3.17,
+     "text": "The"
+    },
+    {
+     "start": 3.17,
+     "end": 3.42,
+     "text": "secret"
+    },
+    {
+     "start": 3.42,
+     "end": 3.56,
+     "text": "is"
+    },
+    {
+     "start": 3.56,
+     "end": 3.85,
+     "text": "that"
+    },
+    {
+     "start": 3.85,
+     "end": 4.29,
+     "text": "every"
+    },
+    {
+     "start": 4.29,
+     "end": 4.76,
+     "text": "caption"
+    }
+   ]
+  },
+  "take2.mp4": {
+   "granularity": "word",
+   "words": [
+    {
+     "start": 0.0,
+     "end": 0.51,
+     "text": "The"
+    },
+    {
+     "start": 0.51,
+     "end": 0.68,
+     "text": "secret"
+    },
+    {
+     "start": 0.68,
+     "end": 0.77,
+     "text": "is"
+    },
+    {
+     "start": 0.77,
+     "end": 1.05,
+     "text": "that"
+    },
+    {
+     "start": 1.05,
+     "end": 1.4,
+     "text": "every"
+    },
+    {
+     "start": 1.4,
+     "end": 1.8900000000000001,
+     "text": "caption"
+    },
+    {
+     "start": 1.8900000000000001,
+     "end": 2.38,
+     "text": "follows"
+    },
+    {
+     "start": 2.38,
+     "end": 2.59,
+     "text": "the"
+    },
+    {
+     "start": 2.59,
+     "end": 3.0,
+     "text": "voice"
+    },
+    {
+     "start": 3.0,
+     "end": 3.0,
+     "text": "."
+    },
+    {
+     "start": 3.56,
+     "end": 3.56,
+     "text": "That"
+    },
+    {
+     "start": 3.56,
+     "end": 3.56,
+     "text": "is"
+    },
+    {
+     "start": 3.56,
+     "end": 4.04,
+     "text": "the"
+    },
+    {
+     "start": 4.04,
+     "end": 4.07,
+     "text": "whole"
+    },
+    {
+     "start": 4.07,
+     "end": 4.44,
+     "text": "trick"
+    },
+    {
+     "start": 4.44,
+     "end": 4.66,
+     "text": "."
+    }
+   ]
+  }
+ }
+}

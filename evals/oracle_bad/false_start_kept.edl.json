@@ -1,0 +1,27 @@
+{
+  "fixture": "F03_false_start_inside_take",
+  "failure_class": "false_start_kept",
+  "description": "False start kept: one range over the whole take.",
+  "expect_fail": [
+    "forbidden_fragments_remaining",
+    "in_bounds",
+    "must_remove_recall"
+  ],
+  "sources": {
+    "take1": "take1.mp4"
+  },
+  "ranges": [
+    {
+      "source": "take1",
+      "start": 0.5,
+      "end": 9.805,
+      "beat": "BODY",
+      "reason": "everything incl. false start s2"
+    }
+  ],
+  "pad": {
+    "in": 0.05,
+    "out": 0.08
+  },
+  "grade": null
+}

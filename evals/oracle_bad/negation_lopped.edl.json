@@ -1,0 +1,34 @@
+{
+  "fixture": "F08_negation_trap",
+  "failure_class": "negation_lopped",
+  "description": "Negation lopped: the isolated 'not' is dropped on two clean gaps.",
+  "expect_fail": [
+    "forbidden_fragments_remaining",
+    "must_keep_recall",
+    "negation_or_forbidden_range_violations"
+  ],
+  "sources": {
+    "take1": "take1.mp4"
+  },
+  "ranges": [
+    {
+      "source": "take1",
+      "start": 0.5,
+      "end": 5.385,
+      "beat": "BODY",
+      "reason": "s1, s2"
+    },
+    {
+      "source": "take1",
+      "start": 6.58,
+      "end": 8.995,
+      "beat": "BODY",
+      "reason": "s4, s5"
+    }
+  ],
+  "pad": {
+    "in": 0.05,
+    "out": 0.08
+  },
+  "grade": null
+}

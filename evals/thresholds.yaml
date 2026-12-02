@@ -1,0 +1,73 @@
+# Pass criteria for evals/score_edl.py, one block per metric.
+# op: ">=", "<=", "==" against value; "info" = reported, never gated.
+# na_passes: a metric that does not apply to the fixture (null) passes.
+# Read by evals.score_edl.load_thresholds (flat subset: metric -> key: scalar).
+
+take_choice_correct:
+  op: "=="
+  value: true
+  na_passes: true
+  reason: "cutting.md Take selection: keep the last complete attempt, stitch the strong head to the strong tail, in script order. Only scored where golden has retake_discard rows (F02, F06)."
+
+must_keep_recall:
+  op: ">="
+  value: 0.95
+  reason: "cutting.md: prefer completeness over polish. With 3-5 must_keep ids per fixture, 0.95 means every id; one missing sentence is a broken video."
+
+must_remove_recall:
+  op: ">="
+  value: 1.0
+  reason: "cutting.md What to remove: every planted must_remove item breaks the sentence (retake, false start, filler) or is dead air; README F04 allows up to 1.0 s of dead air to remain."
+
+forbidden_fragments_remaining:
+  op: "=="
+  value: 0
+  reason: "Golden forbidden_fragments are the audible defects (retake splice, 'so so', 'um', 'website is safe'). Any occurrence ships the defect."
+
+edges_on_clean_silence_rate:
+  op: ">="
+  value: 1.0
+  reason: "cutting.md gap table: >= 0.40 s is clean; 0.15-0.40 s needs a frame check these black fixtures cannot give. HARD-RULES 18: anchor every edge on silence. Every ideal cut is reachable on clean gaps."
+
+edges_inside_word_count:
+  op: "=="
+  value: 0
+  reason: "HARD-RULES 6: never cut inside a word. Words from frozen words.json; per HARD-RULES 18 a point inside ground-truth silence is not inside a word."
+
+negation_or_forbidden_range_violations:
+  op: "=="
+  value: 0
+  reason: "cutting.md: a cut that lops a negation inverts the meaning, the single most damaging cutting error; HARD-RULES 6 for the 0.12 s mid-clause pause (F07). Each forbidden_cut_range must sit inside one kept range."
+
+seam_repeat_count:
+  op: "=="
+  value: 0
+  reason: "cutting.md Verifying a cut: hunt for repeated words across a join. verify.repeated_runs on the +-3 s seam window (verify.py --window default)."
+
+pad_in_window:
+  op: "=="
+  value: true
+  reason: "HARD-RULES 7: pad every cut edge 30-200 ms (render.py PAD_MIN/PAD_MAX)."
+
+overlap_or_out_of_range_count:
+  op: "=="
+  value: 0
+  reason: "An overlapping range plays the same source audio twice; a range outside the source or with end <= start makes render.py die or silently clamp."
+
+duration_ratio:
+  op: "info"
+  reason: "Cut duration / ideal_cut duration, for diagnosis only. in_bounds is the gate, because the golden bounds already encode allowed pause trimming and padding."
+
+in_bounds:
+  op: "=="
+  value: true
+  reason: "Golden duration_bounds (fixtures README): lo = every pause at the punchy 0.25 s floor, no padding; hi = balanced trimming plus 200 ms padding per edge. Outside means content kept that should go, or over-trimmed pauses."
+
+orphan_risk:
+  op: "=="
+  value: 0
+  reason: "cutting.md Check orphans / cut on complete clauses: no kept range may start or end strictly inside a golden phrase."
+
+edges_inside_asr_word_raw:
+  op: "info"
+  reason: "Edges inside a raw words.json span, ignoring silence. Shows how far whisper word timing drifts (HARD-RULES 18); not a gate."

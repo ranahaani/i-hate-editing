@@ -1,0 +1,187 @@
+{
+ "generated_by": "scripts/transcribe.py --lang en --model large-v3-turbo",
+ "model": "ggml-large-v3-turbo.bin",
+ "language": "en",
+ "sources": {
+  "take1.mp4": {
+   "granularity": "word",
+   "words": [
+    {
+     "start": 0.0,
+     "end": 0.41,
+     "text": "Let"
+    },
+    {
+     "start": 0.41,
+     "end": 0.5,
+     "text": "me"
+    },
+    {
+     "start": 0.5,
+     "end": 0.74,
+     "text": "show"
+    },
+    {
+     "start": 0.74,
+     "end": 0.99,
+     "text": "you"
+    },
+    {
+     "start": 0.99,
+     "end": 1.24,
+     "text": "the"
+    },
+    {
+     "start": 1.24,
+     "end": 1.8900000000000001,
+     "text": "fastest"
+    },
+    {
+     "start": 1.8900000000000001,
+     "end": 2.07,
+     "text": "way"
+    },
+    {
+     "start": 2.07,
+     "end": 2.3,
+     "text": "to"
+    },
+    {
+     "start": 2.3,
+     "end": 2.48,
+     "text": "cut"
+    },
+    {
+     "start": 2.48,
+     "end": 2.56,
+     "text": "a"
+    },
+    {
+     "start": 2.56,
+     "end": 3.0,
+     "text": "video"
+    },
+    {
+     "start": 3.0,
+     "end": 3.7,
+     "text": "First"
+    },
+    {
+     "start": 3.7,
+     "end": 4.06,
+     "text": "you"
+    },
+    {
+     "start": 4.06,
+     "end": 4.59,
+     "text": "open"
+    },
+    {
+     "start": 4.59,
+     "end": 5.0,
+     "text": "the"
+    },
+    {
+     "start": 5.0,
+     "end": 5.0,
+     "text": "\""
+    },
+    {
+     "start": 5.0,
+     "end": 5.0,
+     "text": "uh"
+    },
+    {
+     "start": 5.0,
+     "end": 5.0,
+     "text": "\""
+    },
+    {
+     "start": 5.0,
+     "end": 5.5,
+     "text": "First"
+    },
+    {
+     "start": 5.5,
+     "end": 5.64,
+     "text": "you"
+    },
+    {
+     "start": 5.64,
+     "end": 5.96,
+     "text": "open"
+    },
+    {
+     "start": 5.96,
+     "end": 6.2,
+     "text": "the"
+    },
+    {
+     "start": 6.2,
+     "end": 7.0,
+     "text": "transcript"
+    },
+    {
+     "start": 7.0,
+     "end": 7.18,
+     "text": "and"
+    },
+    {
+     "start": 7.18,
+     "end": 7.42,
+     "text": "read"
+    },
+    {
+     "start": 7.42,
+     "end": 7.55,
+     "text": "it"
+    },
+    {
+     "start": 7.55,
+     "end": 7.72,
+     "text": "out"
+    },
+    {
+     "start": 7.72,
+     "end": 8.0,
+     "text": "loud"
+    },
+    {
+     "start": 8.0,
+     "end": 8.5,
+     "text": "Then"
+    },
+    {
+     "start": 8.5,
+     "end": 8.6,
+     "text": "you"
+    },
+    {
+     "start": 8.6,
+     "end": 8.86,
+     "text": "cut"
+    },
+    {
+     "start": 8.86,
+     "end": 9.03,
+     "text": "on"
+    },
+    {
+     "start": 9.03,
+     "end": 9.29,
+     "text": "the"
+    },
+    {
+     "start": 9.29,
+     "end": 9.55,
+     "text": "sil"
+    },
+    {
+     "start": 9.55,
+     "end": 10.0,
+     "text": "ences"
+    }
+   ]
+  }
+ }
+}

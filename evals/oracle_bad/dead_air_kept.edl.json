@@ -1,0 +1,40 @@
+{
+  "fixture": "F04_fillers_and_dead_air",
+  "failure_class": "dead_air_kept",
+  "description": "Dead air kept: about 2.1 s (padded) of the 3.0 s silence stays; both fillers are cut.",
+  "expect_fail": [
+    "in_bounds",
+    "must_remove_recall"
+  ],
+  "sources": {
+    "take1": "take1.mp4"
+  },
+  "ranges": [
+    {
+      "source": "take1",
+      "start": 0.5,
+      "end": 4.25,
+      "beat": "BODY",
+      "reason": "s1, p1, s2"
+    },
+    {
+      "source": "take1",
+      "start": 5.5,
+      "end": 7.5,
+      "beat": "BODY",
+      "reason": "dead air"
+    },
+    {
+      "source": "take1",
+      "start": 8.715,
+      "end": 11.77,
+      "beat": "BODY",
+      "reason": "s3, s4"
+    }
+  ],
+  "pad": {
+    "in": 0.05,
+    "out": 0.08
+  },
+  "grade": null
+}

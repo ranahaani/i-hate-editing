@@ -63,6 +63,6 @@ def golden_words(golden, source):
 
 def oracle_edl(name):
     """The committed oracle EDL with source paths made absolute."""
-    edl = json.loads((ORACLE_DIR / f"{name}.json").read_text())
+    edl = json.loads((ORACLE_DIR / f"{name}.edl.json").read_text())
     edl["sources"] = {k: str(media(name, v)) for k, v in edl["sources"].items()}
     return edl

@@ -1,0 +1,37 @@
+{
+  "fixture": "F02_retake_at_file_boundary",
+  "failure_class": "retake_kept",
+  "description": "Retake kept: take1's abandoned s2 stays in front of take2's full s3.",
+  "expect_fail": [
+    "forbidden_fragments_remaining",
+    "in_bounds",
+    "must_remove_recall",
+    "seam_repeat_count",
+    "take_choice_correct"
+  ],
+  "sources": {
+    "take1": "take1.mp4",
+    "take2": "take2.mp4"
+  },
+  "ranges": [
+    {
+      "source": "take1",
+      "start": 0.5,
+      "end": 4.76,
+      "beat": "BODY",
+      "reason": "s1 + abandoned s2"
+    },
+    {
+      "source": "take2",
+      "start": 0.5,
+      "end": 4.64,
+      "beat": "BODY",
+      "reason": "s3, s4"
+    }
+  ],
+  "pad": {
+    "in": 0.05,
+    "out": 0.08
+  },
+  "grade": null
+}

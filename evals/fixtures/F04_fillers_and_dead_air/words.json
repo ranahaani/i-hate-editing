@@ -1,0 +1,172 @@
+{
+ "generated_by": "scripts/transcribe.py --lang en --model large-v3-turbo",
+ "model": "ggml-large-v3-turbo.bin",
+ "language": "en",
+ "sources": {
+  "take1.mp4": {
+   "granularity": "word",
+   "words": [
+    {
+     "start": 0.0,
+     "end": 0.5,
+     "text": "Ed"
+    },
+    {
+     "start": 0.5,
+     "end": 0.6,
+     "text": "iting"
+    },
+    {
+     "start": 0.6,
+     "end": 0.77,
+     "text": "is"
+    },
+    {
+     "start": 0.77,
+     "end": 1.3,
+     "text": "mostly"
+    },
+    {
+     "start": 1.3,
+     "end": 2.21,
+     "text": "deleting"
+    },
+    {
+     "start": 2.21,
+     "end": 2.42,
+     "text": "."
+    },
+    {
+     "start": 2.42,
+     "end": 2.48,
+     "text": "The"
+    },
+    {
+     "start": 2.48,
+     "end": 2.71,
+     "text": "hard"
+    },
+    {
+     "start": 2.71,
+     "end": 3.0,
+     "text": "part"
+    },
+    {
+     "start": 3.0,
+     "end": 3.14,
+     "text": "is"
+    },
+    {
+     "start": 3.14,
+     "end": 3.65,
+     "text": "knowing"
+    },
+    {
+     "start": 3.65,
+     "end": 3.94,
+     "text": "what"
+    },
+    {
+     "start": 3.94,
+     "end": 4.08,
+     "text": "to"
+    },
+    {
+     "start": 4.08,
+     "end": 4.66,
+     "text": "delete"
+    },
+    {
+     "start": 4.66,
+     "end": 4.66,
+     "text": "."
+    },
+    {
+     "start": 4.66,
+     "end": 5.66,
+     "text": "Um"
+    },
+    {
+     "start": 5.66,
+     "end": 7.26,
+     "text": "..."
+    },
+    {
+     "start": 7.26,
+     "end": 7.86,
+     "text": "Ah"
+    },
+    {
+     "start": 7.86,
+     "end": 8.76,
+     "text": "."
+    },
+    {
+     "start": 8.76,
+     "end": 9.13,
+     "text": "Start"
+    },
+    {
+     "start": 9.13,
+     "end": 9.68,
+     "text": "with"
+    },
+    {
+     "start": 9.68,
+     "end": 9.74,
+     "text": "the"
+    },
+    {
+     "start": 9.74,
+     "end": 9.99,
+     "text": "long"
+    },
+    {
+     "start": 9.99,
+     "end": 10.16,
+     "text": "pa"
+    },
+    {
+     "start": 10.16,
+     "end": 10.49,
+     "text": "uses"
+    },
+    {
+     "start": 10.49,
+     "end": 10.7,
+     "text": "."
+    },
+    {
+     "start": 10.7,
+     "end": 11.02,
+     "text": "Then"
+    },
+    {
+     "start": 11.02,
+     "end": 11.22,
+     "text": "cut"
+    },
+    {
+     "start": 11.22,
+     "end": 11.44,
+     "text": "the"
+    },
+    {
+     "start": 11.44,
+     "end": 11.96,
+     "text": "fill"
+    },
+    {
+     "start": 11.96,
+     "end": 12.0,
+     "text": "ers"
+    },
+    {
+     "start": 12.0,
+     "end": 12.5,
+     "text": "."
+    }
+   ]
+  }
+ }
+}

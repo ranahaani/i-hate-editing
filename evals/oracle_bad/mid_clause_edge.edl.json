@@ -1,0 +1,33 @@
+{
+  "fixture": "F07_short_mid_clause_pause",
+  "failure_class": "mid_clause_edge",
+  "description": "Mid-clause edge: cut placed in the 0.12 s pause inside 'A pause this short / belongs'.",
+  "expect_fail": [
+    "edges_on_clean_silence_rate",
+    "negation_or_forbidden_range_violations"
+  ],
+  "sources": {
+    "take1": "take1.mp4"
+  },
+  "ranges": [
+    {
+      "source": "take1",
+      "start": 0.5,
+      "end": 3.535,
+      "beat": "BODY",
+      "reason": "s1, s2"
+    },
+    {
+      "source": "take1",
+      "start": 3.655,
+      "end": 7.05,
+      "beat": "BODY",
+      "reason": "s3, s4"
+    }
+  ],
+  "pad": {
+    "in": 0.05,
+    "out": 0.08
+  },
+  "grade": null
+}

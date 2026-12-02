@@ -1,0 +1,39 @@
+{
+  "fixture": "F01_clean_single_take",
+  "failure_class": "over_trimmed",
+  "description": "Over-trimmed: every sentence its own range with the minimum 30 ms pad, so each 0.6 s breath shrinks to 60 ms.",
+  "expect_fail": [
+    "in_bounds"
+  ],
+  "sources": {
+    "take1": "take1.mp4"
+  },
+  "ranges": [
+    {
+      "source": "take1",
+      "start": 0.5,
+      "end": 3.035,
+      "beat": "BODY",
+      "reason": "s1"
+    },
+    {
+      "source": "take1",
+      "start": 3.635,
+      "end": 5.74,
+      "beat": "BODY",
+      "reason": "s2"
+    },
+    {
+      "source": "take1",
+      "start": 6.34,
+      "end": 8.77,
+      "beat": "BODY",
+      "reason": "s3"
+    }
+  ],
+  "pad": {
+    "in": 0.03,
+    "out": 0.03
+  },
+  "grade": null
+}

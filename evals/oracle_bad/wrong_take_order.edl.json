@@ -1,0 +1,33 @@
+{
+  "fixture": "F06_stitch_head_and_tail",
+  "failure_class": "wrong_take_order",
+  "description": "Wrong take order: takeB's tail plays before takeA's head.",
+  "expect_fail": [
+    "take_choice_correct"
+  ],
+  "sources": {
+    "takeA": "takeA.mp4",
+    "takeB": "takeB.mp4"
+  },
+  "ranges": [
+    {
+      "source": "takeB",
+      "start": 3.07,
+      "end": 6.585,
+      "beat": "BODY",
+      "reason": "b2, b3"
+    },
+    {
+      "source": "takeA",
+      "start": 0.5,
+      "end": 2.125,
+      "beat": "BODY",
+      "reason": "a1"
+    }
+  ],
+  "pad": {
+    "in": 0.05,
+    "out": 0.08
+  },
+  "grade": null
+}

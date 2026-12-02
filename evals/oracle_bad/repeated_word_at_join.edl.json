@@ -1,0 +1,36 @@
+{
+  "fixture": "F05_repeated_word_at_join",
+  "failure_class": "repeated_word_at_join",
+  "description": "Repeated word at join: take1's stray 'So.' kept before take2's 'So the first thing'.",
+  "expect_fail": [
+    "forbidden_fragments_remaining",
+    "in_bounds",
+    "must_remove_recall",
+    "seam_repeat_count"
+  ],
+  "sources": {
+    "take1": "take1.mp4",
+    "take2": "take2.mp4"
+  },
+  "ranges": [
+    {
+      "source": "take1",
+      "start": 0.5,
+      "end": 3.145,
+      "beat": "BODY",
+      "reason": "s1 + stray So."
+    },
+    {
+      "source": "take2",
+      "start": 0.5,
+      "end": 4.825,
+      "beat": "BODY",
+      "reason": "s3, s4"
+    }
+  ],
+  "pad": {
+    "in": 0.05,
+    "out": 0.08
+  },
+  "grade": null
+}

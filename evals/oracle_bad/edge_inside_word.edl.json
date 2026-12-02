@@ -1,0 +1,28 @@
+{
+  "fixture": "F01_clean_single_take",
+  "failure_class": "edge_inside_word",
+  "description": "Edge inside a word: the range starts at 0.75 s, 0.25 s after s1's onset (0.50 s), inside its opening words.",
+  "expect_fail": [
+    "edges_inside_word_count",
+    "edges_on_clean_silence_rate",
+    "must_keep_recall",
+    "orphan_risk"
+  ],
+  "sources": {
+    "take1": "take1.mp4"
+  },
+  "ranges": [
+    {
+      "source": "take1",
+      "start": 0.75,
+      "end": 8.77,
+      "beat": "BODY",
+      "reason": "s1 (clipped), s2, s3"
+    }
+  ],
+  "pad": {
+    "in": 0.05,
+    "out": 0.08
+  },
+  "grade": null
+}

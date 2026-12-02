@@ -1,0 +1,132 @@
+{
+ "generated_by": "scripts/transcribe.py --lang en --model large-v3-turbo",
+ "model": "ggml-large-v3-turbo.bin",
+ "language": "en",
+ "sources": {
+  "take1.mp4": {
+   "granularity": "word",
+   "words": [
+    {
+     "start": 0.0,
+     "end": 0.49,
+     "text": "Here"
+    },
+    {
+     "start": 0.49,
+     "end": 0.5,
+     "text": "is"
+    },
+    {
+     "start": 0.5,
+     "end": 0.74,
+     "text": "the"
+    },
+    {
+     "start": 0.74,
+     "end": 1.07,
+     "text": "rule"
+    },
+    {
+     "start": 1.07,
+     "end": 1.4,
+     "text": "for"
+    },
+    {
+     "start": 1.4,
+     "end": 1.8199999999999998,
+     "text": "silence"
+    },
+    {
+     "start": 1.8199999999999998,
+     "end": 2.18,
+     "text": "."
+    },
+    {
+     "start": 2.18,
+     "end": 2.56,
+     "text": "A"
+    },
+    {
+     "start": 2.56,
+     "end": 2.73,
+     "text": "pause"
+    },
+    {
+     "start": 2.73,
+     "end": 3.05,
+     "text": "this"
+    },
+    {
+     "start": 3.05,
+     "end": 3.66,
+     "text": "short"
+    },
+    {
+     "start": 3.66,
+     "end": 3.92,
+     "text": "belongs"
+    },
+    {
+     "start": 3.92,
+     "end": 4.1,
+     "text": "to"
+    },
+    {
+     "start": 4.1,
+     "end": 4.2,
+     "text": "the"
+    },
+    {
+     "start": 4.2,
+     "end": 4.65,
+     "text": "sentence"
+    },
+    {
+     "start": 4.65,
+     "end": 4.84,
+     "text": "."
+    },
+    {
+     "start": 5.54,
+     "end": 5.54,
+     "text": "Cut"
+    },
+    {
+     "start": 5.54,
+     "end": 5.54,
+     "text": "ting"
+    },
+    {
+     "start": 5.54,
+     "end": 5.93,
+     "text": "it"
+    },
+    {
+     "start": 5.93,
+     "end": 6.04,
+     "text": "sounds"
+    },
+    {
+     "start": 6.04,
+     "end": 6.22,
+     "text": "like"
+    },
+    {
+     "start": 6.22,
+     "end": 6.37,
+     "text": "a"
+    },
+    {
+     "start": 6.37,
+     "end": 6.74,
+     "text": "glitch"
+    },
+    {
+     "start": 6.74,
+     "end": 6.98,
+     "text": "."
+    }
+   ]
+  }
+ }
+}
