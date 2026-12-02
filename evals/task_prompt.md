@@ -1,0 +1,1 @@
+/i-hate-editing Edit the takes in this folder following the i-hate-editing skill, steps 1 to 7 only (read state, inventory, transcribe, pack, plan the cut, write edl.json, render, verify). Stop after verify. Do not run enhance, captions, grade, capture, scenes, sfx or review. Write only inside ./studio. Language is English.

@@ -1,0 +1,180 @@
+{
+  "generated_utc": "2026-12-02T15:24:03+00:00",
+  "thresholds": "evals/thresholds.yaml",
+  "summary": {
+    "fixtures": 1,
+    "runs": 1,
+    "runs_passed": 1,
+    "fixtures_all_pass": 1,
+    "cost_usd": {
+      "total": 0.5546,
+      "mean_per_run": 0.5546,
+      "mean_per_fixture": 0.5546
+    },
+    "wall_clock_s": {
+      "p50": 121.788,
+      "p95": 121.788,
+      "mean": 121.788
+    }
+  },
+  "fixtures": {
+    "F02_retake_at_file_boundary": {
+      "runs": 1,
+      "passed": 1,
+      "pass_rate": 1.0,
+      "all_pass": true,
+      "metrics": {
+        "take_choice_correct": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "must_keep_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "must_remove_recall": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "forbidden_fragments_remaining": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_on_clean_silence_rate": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_word_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "negation_or_forbidden_range_violations": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "seam_repeat_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "pad_in_window": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "overlap_or_out_of_range_count": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "duration_ratio": {
+          "mean": 1.0935,
+          "min": 1.0935,
+          "max": 1.0935,
+          "n": 1,
+          "gated": false
+        },
+        "in_bounds": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0,
+          "n": 1,
+          "gated": true
+        },
+        "orphan_risk": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "n": 1,
+          "gated": true
+        },
+        "edges_inside_asr_word_raw": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "n": 1,
+          "gated": false
+        }
+      },
+      "cost_usd": {
+        "mean": 0.5546,
+        "total": 0.5546
+      },
+      "wall_clock_s": {
+        "mean": 121.788,
+        "p50": 121.788,
+        "p95": 121.788
+      },
+      "num_turns": {
+        "mean": 20.0,
+        "max": 20
+      },
+      "runs_detail": [
+        {
+          "run": "20261202T152109Z",
+          "recording": "evals/recordings/F02_retake_at_file_boundary/20261202T152109Z.json",
+          "pass": true,
+          "failing": [],
+          "metrics": {
+            "take_choice_correct": true,
+            "must_keep_recall": 1.0,
+            "must_remove_recall": 1.0,
+            "forbidden_fragments_remaining": 0,
+            "edges_on_clean_silence_rate": 1.0,
+            "edges_inside_word_count": 0,
+            "negation_or_forbidden_range_violations": 0,
+            "seam_repeat_count": 0,
+            "pad_in_window": true,
+            "overlap_or_out_of_range_count": 0,
+            "duration_ratio": 1.0935,
+            "in_bounds": true,
+            "orphan_risk": 0,
+            "edges_inside_asr_word_raw": 3
+          },
+          "total_cost_usd": 0.5545624,
+          "num_turns": 20,
+          "wall_clock_s": 121.788,
+          "result_subtype": "success",
+          "timed_out": false,
+          "agent_model": "claude-opus-5-5",
+          "cut_duration_s": 6.855,
+          "ground_truth_refs": [],
+          "real_skill_refs": [],
+          "stage_seconds": {
+            "transcribe": 7.192,
+            "pack": 7.192,
+            "render": 1.552,
+            "verify": 3.251
+          }
+        }
+      ]
+    }
+  }
+}

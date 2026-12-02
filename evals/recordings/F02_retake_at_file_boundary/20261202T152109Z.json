@@ -1,0 +1,278 @@
+{
+  "fixture": "F02_retake_at_file_boundary",
+  "run": "20261202T152109Z",
+  "started_utc": "20261202T152109Z",
+  "sandbox": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F02-cbdn69r_",
+  "edl": {
+    "sources": {
+      "take1": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F02-cbdn69r_/take1.mp4",
+      "take2": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F02-cbdn69r_/take2.mp4"
+    },
+    "ranges": [
+      {
+        "source": "take1",
+        "start": 0.5,
+        "end": 2.85,
+        "beat": "HOOK",
+        "reason": "Opening claim 'Today I will show you how captions work.' Speech 0.50-2.56 per silence map; out edge held into the 2.56-3.16 gap for the post-hook pause. Take1's following 'The secret is that every caption' trails off at file end and is retaken in full in take2."
+      },
+      {
+        "source": "take2",
+        "start": 0.47,
+        "end": 4.64,
+        "beat": "PAYOFF",
+        "reason": "Last complete attempt: 'The secret is that every caption follows the voice. That is the whole trick.' In edge in the 0-0.50 lead silence, out edge at the 4.64 tail silence. Internal 0.6s gap kept — a 0.2s trim inside one shot would read as a jump cut."
+      }
+    ],
+    "pad": {
+      "in": 0.05,
+      "out": 0.08
+    },
+    "grade": null
+  },
+  "takes_md_sha256": "1517e68d8956e46f404d0f3c53383ba36fc9e2ec0cbf3c190b9cc8d3e4d92413",
+  "verify_report": {
+    "video": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F02-cbdn69r_/studio/cut.mp4",
+    "duration": 6.85,
+    "predicted_duration": 6.833,
+    "drift": 0.022,
+    "seams": [
+      {
+        "seam": 0,
+        "at": 2.533,
+        "text": "Today I will show you how captions work . The secret is that every caption follows the voice .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -91.0,
+          "after_db": -8.4,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_000_2.53s.png"
+      }
+    ],
+    "problems": []
+  },
+  "cut_duration_s": 6.855,
+  "cut_transcript_words": "Today I will show you how captions work The The secret is that every caption follows the voice That is the whole trick",
+  "cut_transcript_asr": "Today I will show you how captions work The secret is that every caption follows the voice That is the whole trick",
+  "studio_files": [
+    "cut.mp4",
+    "edl.json",
+    "profile.yml",
+    "takes.md",
+    "taste.md",
+    "timeline.json",
+    "transcripts/take1.e8f20f60bee1.verbatim.json",
+    "transcripts/take2.168df3104f95.verbatim.json",
+    "verify/end.png",
+    "verify/pre_seam.png",
+    "verify/report.json",
+    "verify/seam_000_2.53s.png",
+    "verify/start.png"
+  ],
+  "agent_model": "claude-opus-5-5",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "cli_version": "2.1.296 (Claude Code)",
+  "skill_sha256": "17f4c1296ed100d73e3d59b63eaf239339d2402049f27c461eb00fce8ccce682",
+  "task_prompt_sha256": "f4180ee860809975e9aeb779bd6a805e1d19039569270c6bfe1fa14bba9bcbd8",
+  "whisper_model": [
+    "ggml-large-v3-turbo.bin"
+  ],
+  "skills_loaded": [
+    "i-hate-editing",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "skill_paths": {
+    "sandbox_skill": true,
+    "real_skill_refs": [],
+    "ground_truth_refs": []
+  },
+  "wall_clock_s": 121.788,
+  "timed_out": false,
+  "exit_code": null,
+  "result_subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.5545624,
+  "num_turns": 20,
+  "duration_ms": 121433,
+  "duration_api_ms": 95637,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 35732,
+    "cache_read_input_tokens": 395492,
+    "output_tokens": 9474,
+    "output_tokens_details": {
+      "thinking_tokens": 1737
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35732,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 939,
+        "cache_read_input_tokens": 38287,
+        "cache_creation_input_tokens": 762,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 762
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 9474,
+      "cacheReadInputTokens": 395492,
+      "cacheCreationInputTokens": 35732,
+      "webSearchRequests": 0,
+      "costUSD": 0.5545624,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1737,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_018WVCnzmuZ29pFe8gVPnf2z",
+      "tool_input": {
+        "command": "bash -c '\nM=~/.cache/hyperframes/whisper/models/ggml-large-v3-turbo.bin\nfor w in \"head0 0 0.6\" \"head1 2.53 0.6\" \"tail 4.6 2.25\"; do set -- $w; ffmpeg -v error -y -ss $2 -t $3 -i ../cut.mp4 -ar 16000 -ac 1 $1.wav; printf \"%s: \" $1; whisper-cli -m $M -l en -nt -np -f $1.wav 2>/dev/null | tr -d \"\\n\"; echo; rm -f $1.wav; done\necho \"-- RMS dB, 50ms windows across seam @2.53\"; for t in 2.38 2.43 2.48 2.53 2.58 2.63 2.68; do printf \"%s \" $t; ffmpeg -v error -ss $t -t 0.05 -i ../cut.mp4 -af astats=metadata=1:reset=0,ametadata=print:key=lavfi.astats.Overall.RMS_level -f null - 2>&1 | tail -1 | sed \"s/.*=//\"; done'; ls",
+        "timeout": 300000,
+        "description": "Re-run head/tail transcription and seam levels in bash"
+      }
+    }
+  ],
+  "final_message": "re the problem.\n\n**The cut** (`studio/cut.mp4`, 6.85s against a predicted 6.83s, 1080x1920 at 30fps):\n\n| # | Source | Kept (source s, padded) | Line |\n|---|---|---|---|\n| 1 | take1 | 0.45–2.93 | \"Today I will show you how captions work.\" |\n| 2 | take2 | 0.42–4.72 | \"The secret is that every caption follows the voice. That is the whole trick.\" |\n\n- **What I removed:** the end of take1, \"The secret is that every caption…\". It's an abandoned attempt: take1 stops mid-sentence and take2 starts the same line again and finishes it, so I kept the complete second version. That's about 2.3s of the 10.4s recorded, under a quarter.\n- **Cut points:** these come from the silence map, not the transcript's word timings. The transcript put the end of \"work\" at 2.76s, but the audio actually goes silent at 2.56s.\n- **Pause after the opening line:** about 0.5s of real silence is kept there on purpose, so the hook doesn't run straight into the rest.\n- **Pause inside take2:** the 0.6s gap between its two sentences stays. Trimming it would cause a visible jump within one shot, which only matters if the footage turns out to have a picture.\n\n**Verify results:**\n- **The join:** re-transcribed on its own, it reads clean, with no repeated words.\n- **Start of each block:** transcribed separately, they begin \"Today I will\" and \"The secret\", so no clipped false start.\n- **Ending:** the last window transcribes as \"the voice. That is the whole trick.\", so the final sentence is complete.\n- **Sound at the join:** completely silent through the cut, so it won't pop, and take2's speech comes in about 0.08s after it.\n- **Loudness:** -17.1 LUFS overall with a -5.2 dBFS peak. This is the raw voice before any enhancement.\n- **Frames** at the start, the join and the end are in `studio/verify/`. They're black, as explained above.\n\nThe next step would be presenting the cut for your approval (step 8).\n\nFiles are in `studio/`:\n- edl.json\n- cut.mp4\n- takes.md\n- timeline.json\n- profile.yml\n- transcripts/\n- verify/",
+  "stage_timings": {
+    "transcribe": {
+      "calls": [
+        {
+          "seconds": 7.192,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio --lang en take1.mp4 take2.mp4 2>&1 | tail -8 && python3 $S/pack.py --studio studio 2>&1 | tail -3 && cat studio/takes.md; for f in take1.mp4 take2.mp4; do echo \"== silences $f\"; python3 $S/silences.py $f; done; ls stud",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 7.192
+    },
+    "pack": {
+      "calls": [
+        {
+          "seconds": 7.192,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio --lang en take1.mp4 take2.mp4 2>&1 | tail -8 && python3 $S/pack.py --studio studio 2>&1 | tail -3 && cat studio/takes.md; for f in take1.mp4 take2.mp4; do echo \"== silences $f\"; python3 $S/silences.py $f; done; ls stud",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 7.192
+    },
+    "render": {
+      "calls": [
+        {
+          "seconds": 0.085,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F02-cbdn69r_/studio/transcripts && python3 -I -c \"\nimport json,glob\nfor f in sorted(glob.glob('*.json')):\n    d=json.load(open(f)); print('==',f, list(d.keys()) if isinstance(d,dict) else type(d))\n    ws=d.get('words') or [w for s in d.",
+          "is_error": false
+        },
+        {
+          "seconds": 0.052,
+          "command": "cd /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F02-cbdn69r_ && grep -nE \"pad|speed|\\\"zoom|edl\\.get|r\\.get|rng\\.get\" .claude/skills/i-hate-editing/scripts/render.py | sed -n '1,60p'",
+          "is_error": false
+        },
+        {
+          "seconds": 1.415,
+          "command": "python3 .claude/skills/i-hate-editing/scripts/render.py --studio studio 2>&1 | tail -15; ls studio studio/out",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 1.552
+    },
+    "verify": {
+      "calls": [
+        {
+          "seconds": 3.251,
+          "command": "python3 .claude/skills/i-hate-editing/scripts/verify.py --studio studio --frames 2>&1 | tail -40; ls studio/verify",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 3.251
+    }
+  },
+  "stderr_tail": null,
+  "limits": {
+    "max_turns": 60,
+    "timeout_s": 1800,
+    "max_budget_usd": 3.0,
+    "tools": "Bash,Read,Write,Edit",
+    "allowed": [
+      "Bash",
+      "Read",
+      "Write(./studio/**)",
+      "Edit(./studio/**)"
+    ],
+    "permission_mode": "dontAsk",
+    "setting_sources": "project"
+  },
+  "command": [
+    "/Users/abdullah/.nvm/versions/node/v22.23.1/bin/claude",
+    "-p",
+    "<evals/task_prompt.md>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Bash,Read,Write,Edit",
+    "--allowedTools",
+    "Bash",
+    "Read",
+    "Write(./studio/**)",
+    "Edit(./studio/**)",
+    "--disallowedTools",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/evals/**)",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/tests/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F02-cbdn69r_/.claude/skills/i-hate-editing/evals/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F02-cbdn69r_/.claude/skills/i-hate-editing/tests/**)",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-turns",
+    "60",
+    "--max-budget-usd",
+    "3.0"
+  ],
+  "recollected": true
+}
