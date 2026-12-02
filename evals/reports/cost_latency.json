@@ -1,0 +1,705 @@
+{
+  "generated_utc": "2026-12-02T20:55:21+00:00",
+  "source": "evals/recordings",
+  "meta": {
+    "run_dates_utc": [
+      "20261202T152109Z",
+      "20261202T202946Z"
+    ],
+    "agent_models": [
+      "claude-opus-5-5"
+    ],
+    "whisper_models": [
+      "ggml-large-v3-turbo.bin"
+    ],
+    "cli_versions": [
+      "2.1.296 (Claude Code)"
+    ],
+    "repeats_per_fixture": {
+      "min": 1,
+      "max": 1
+    }
+  },
+  "overall": {
+    "runs": 9,
+    "wall_clock_s": {
+      "n": 9,
+      "mean": 119.6926,
+      "p50": 121.788,
+      "p95": 152.135
+    },
+    "stage_s": {
+      "transcribe": {
+        "n": 9,
+        "mean": 4.1583,
+        "p50": 3.631,
+        "p95": 7.192
+      },
+      "render": {
+        "n": 9,
+        "mean": 2.2646,
+        "p50": 1.552,
+        "p95": 7.932
+      },
+      "verify": {
+        "n": 9,
+        "mean": 4.1203,
+        "p50": 3.402,
+        "p95": 7.438
+      }
+    },
+    "cost_usd": {
+      "mean_per_run": 0.5002,
+      "total": 4.5021
+    },
+    "num_turns": {
+      "mean": 17.0,
+      "max": 22
+    },
+    "tokens_mean_per_run": {
+      "input": 30.6667,
+      "cache_write": 33194.0,
+      "cache_read": 365257.7778,
+      "output": 8075.3333,
+      "thinking": 1835.5556
+    },
+    "cost_usd_per_full_eval": 4.5021
+  },
+  "judge": {
+    "present": false,
+    "entries": 0,
+    "total_usd": null,
+    "models": [],
+    "note": "no judge cost recorded in evals/judge_cache"
+  },
+  "captions": {
+    "present": false,
+    "total_usd": null,
+    "note": "not recorded: evals/task_prompt.md tells the agent not to run captions"
+  },
+  "fixtures": {
+    "F01_clean_single_take": {
+      "runs": 1,
+      "wall_clock_s": {
+        "n": 1,
+        "mean": 98.569,
+        "p50": 98.569,
+        "p95": 98.569
+      },
+      "stage_s": {
+        "transcribe": {
+          "n": 1,
+          "mean": 3.631,
+          "p50": 3.631,
+          "p95": 3.631
+        },
+        "render": {
+          "n": 1,
+          "mean": 1.539,
+          "p50": 1.539,
+          "p95": 1.539
+        },
+        "verify": {
+          "n": 1,
+          "mean": 3.402,
+          "p50": 3.402,
+          "p95": 3.402
+        }
+      },
+      "cost_usd": {
+        "mean_per_run": 0.4326,
+        "total": 0.4326
+      },
+      "num_turns": {
+        "mean": 14.0,
+        "max": 14
+      },
+      "tokens_mean_per_run": {
+        "input": 28.0,
+        "cache_write": 27745.0,
+        "cache_read": 307422.0,
+        "output": 7453.0,
+        "thinking": 1791.0
+      }
+    },
+    "F02_retake_at_file_boundary": {
+      "runs": 1,
+      "wall_clock_s": {
+        "n": 1,
+        "mean": 121.788,
+        "p50": 121.788,
+        "p95": 121.788
+      },
+      "stage_s": {
+        "transcribe": {
+          "n": 1,
+          "mean": 7.192,
+          "p50": 7.192,
+          "p95": 7.192
+        },
+        "render": {
+          "n": 1,
+          "mean": 1.552,
+          "p50": 1.552,
+          "p95": 1.552
+        },
+        "verify": {
+          "n": 1,
+          "mean": 3.251,
+          "p50": 3.251,
+          "p95": 3.251
+        }
+      },
+      "cost_usd": {
+        "mean_per_run": 0.5546,
+        "total": 0.5546
+      },
+      "num_turns": {
+        "mean": 20.0,
+        "max": 20
+      },
+      "tokens_mean_per_run": {
+        "input": 32.0,
+        "cache_write": 35732.0,
+        "cache_read": 395492.0,
+        "output": 9474.0,
+        "thinking": 1737.0
+      }
+    },
+    "F03_false_start_inside_take": {
+      "runs": 1,
+      "wall_clock_s": {
+        "n": 1,
+        "mean": 152.135,
+        "p50": 152.135,
+        "p95": 152.135
+      },
+      "stage_s": {
+        "transcribe": {
+          "n": 1,
+          "mean": 3.217,
+          "p50": 3.217,
+          "p95": 3.217
+        },
+        "render": {
+          "n": 1,
+          "mean": 2.146,
+          "p50": 2.146,
+          "p95": 2.146
+        },
+        "verify": {
+          "n": 1,
+          "mean": 6.335,
+          "p50": 6.335,
+          "p95": 6.335
+        }
+      },
+      "cost_usd": {
+        "mean_per_run": 0.5387,
+        "total": 0.5387
+      },
+      "num_turns": {
+        "mean": 19.0,
+        "max": 19
+      },
+      "tokens_mean_per_run": {
+        "input": 32.0,
+        "cache_write": 39123.0,
+        "cache_read": 377190.0,
+        "output": 7508.0,
+        "thinking": 1210.0
+      }
+    },
+    "F04_fillers_and_dead_air": {
+      "runs": 1,
+      "wall_clock_s": {
+        "n": 1,
+        "mean": 87.866,
+        "p50": 87.866,
+        "p95": 87.866
+      },
+      "stage_s": {
+        "transcribe": {
+          "n": 1,
+          "mean": 6.251,
+          "p50": 6.251,
+          "p95": 6.251
+        },
+        "render": {
+          "n": 1,
+          "mean": 1.464,
+          "p50": 1.464,
+          "p95": 1.464
+        },
+        "verify": {
+          "n": 1,
+          "mean": 2.87,
+          "p50": 2.87,
+          "p95": 2.87
+        }
+      },
+      "cost_usd": {
+        "mean_per_run": 0.4683,
+        "total": 0.4683
+      },
+      "num_turns": {
+        "mean": 12.0,
+        "max": 12
+      },
+      "tokens_mean_per_run": {
+        "input": 24.0,
+        "cache_write": 34573.0,
+        "cache_read": 272567.0,
+        "output": 6854.0,
+        "thinking": 2112.0
+      }
+    },
+    "F05_repeated_word_at_join": {
+      "runs": 1,
+      "wall_clock_s": {
+        "n": 1,
+        "mean": 110.946,
+        "p50": 110.946,
+        "p95": 110.946
+      },
+      "stage_s": {
+        "transcribe": {
+          "n": 1,
+          "mean": 4.699,
+          "p50": 4.699,
+          "p95": 4.699
+        },
+        "render": {
+          "n": 1,
+          "mean": 7.932,
+          "p50": 7.932,
+          "p95": 7.932
+        },
+        "verify": {
+          "n": 1,
+          "mean": 7.438,
+          "p50": 7.438,
+          "p95": 7.438
+        }
+      },
+      "cost_usd": {
+        "mean_per_run": 0.5032,
+        "total": 0.5032
+      },
+      "num_turns": {
+        "mean": 17.0,
+        "max": 17
+      },
+      "tokens_mean_per_run": {
+        "input": 34.0,
+        "cache_write": 32516.0,
+        "cache_read": 410234.0,
+        "output": 8046.0,
+        "thinking": 2275.0
+      }
+    },
+    "F06_stitch_head_and_tail": {
+      "runs": 1,
+      "wall_clock_s": {
+        "n": 1,
+        "mean": 125.696,
+        "p50": 125.696,
+        "p95": 125.696
+      },
+      "stage_s": {
+        "transcribe": {
+          "n": 1,
+          "mean": 3.871,
+          "p50": 3.871,
+          "p95": 3.871
+        },
+        "render": {
+          "n": 1,
+          "mean": 1.585,
+          "p50": 1.585,
+          "p95": 1.585
+        },
+        "verify": {
+          "n": 1,
+          "mean": 6.354,
+          "p50": 6.354,
+          "p95": 6.354
+        }
+      },
+      "cost_usd": {
+        "mean_per_run": 0.4798,
+        "total": 0.4798
+      },
+      "num_turns": {
+        "mean": 17.0,
+        "max": 17
+      },
+      "tokens_mean_per_run": {
+        "input": 30.0,
+        "cache_write": 31901.0,
+        "cache_read": 362100.0,
+        "output": 7603.0,
+        "thinking": 1660.0
+      }
+    },
+    "F07_short_mid_clause_pause": {
+      "runs": 1,
+      "wall_clock_s": {
+        "n": 1,
+        "mean": 135.723,
+        "p50": 135.723,
+        "p95": 135.723
+      },
+      "stage_s": {
+        "transcribe": {
+          "n": 1,
+          "mean": 2.652,
+          "p50": 2.652,
+          "p95": 2.652
+        },
+        "render": {
+          "n": 1,
+          "mean": 1.564,
+          "p50": 1.564,
+          "p95": 1.564
+        },
+        "verify": {
+          "n": 1,
+          "mean": 4.684,
+          "p50": 4.684,
+          "p95": 4.684
+        }
+      },
+      "cost_usd": {
+        "mean_per_run": 0.4579,
+        "total": 0.4579
+      },
+      "num_turns": {
+        "mean": 14.0,
+        "max": 14
+      },
+      "tokens_mean_per_run": {
+        "input": 26.0,
+        "cache_write": 31172.0,
+        "cache_read": 295523.0,
+        "output": 7465.0,
+        "thinking": 1827.0
+      }
+    },
+    "F08_negation_trap": {
+      "runs": 1,
+      "wall_clock_s": {
+        "n": 1,
+        "mean": 118.657,
+        "p50": 118.657,
+        "p95": 118.657
+      },
+      "stage_s": {
+        "transcribe": {
+          "n": 1,
+          "mean": 2.625,
+          "p50": 2.625,
+          "p95": 2.625
+        },
+        "render": {
+          "n": 1,
+          "mean": 1.444,
+          "p50": 1.444,
+          "p95": 1.444
+        },
+        "verify": {
+          "n": 1,
+          "mean": 2.578,
+          "p50": 2.578,
+          "p95": 2.578
+        }
+      },
+      "cost_usd": {
+        "mean_per_run": 0.5111,
+        "total": 0.5111
+      },
+      "num_turns": {
+        "mean": 18.0,
+        "max": 18
+      },
+      "tokens_mean_per_run": {
+        "input": 30.0,
+        "cache_write": 33103.0,
+        "cache_read": 381463.0,
+        "output": 8495.0,
+        "thinking": 2107.0
+      }
+    },
+    "F09_rotated_phone_footage": {
+      "runs": 1,
+      "wall_clock_s": {
+        "n": 1,
+        "mean": 125.853,
+        "p50": 125.853,
+        "p95": 125.853
+      },
+      "stage_s": {
+        "transcribe": {
+          "n": 1,
+          "mean": 3.287,
+          "p50": 3.287,
+          "p95": 3.287
+        },
+        "render": {
+          "n": 1,
+          "mean": 1.155,
+          "p50": 1.155,
+          "p95": 1.155
+        },
+        "verify": {
+          "n": 1,
+          "mean": 0.171,
+          "p50": 0.171,
+          "p95": 0.171
+        }
+      },
+      "cost_usd": {
+        "mean_per_run": 0.5559,
+        "total": 0.5559
+      },
+      "num_turns": {
+        "mean": 22.0,
+        "max": 22
+      },
+      "tokens_mean_per_run": {
+        "input": 40.0,
+        "cache_write": 32881.0,
+        "cache_read": 485329.0,
+        "output": 9780.0,
+        "thinking": 1801.0
+      }
+    }
+  },
+  "runs": [
+    {
+      "fixture": "F01_clean_single_take",
+      "run": "20261202T152936Z",
+      "started_utc": "20261202T152936Z",
+      "cost_usd": 0.4326164,
+      "num_turns": 14,
+      "wall_clock_s": 98.569,
+      "tokens": {
+        "input": 28,
+        "cache_write": 27745,
+        "cache_read": 307422,
+        "output": 7453,
+        "thinking": 1791
+      },
+      "stage_s": {
+        "transcribe": 3.631,
+        "render": 1.539,
+        "verify": 3.402
+      },
+      "agent_model": "claude-opus-5-5",
+      "whisper_model": [
+        "ggml-large-v3-turbo.bin"
+      ],
+      "cli_version": "2.1.296 (Claude Code)"
+    },
+    {
+      "fixture": "F02_retake_at_file_boundary",
+      "run": "20261202T152109Z",
+      "started_utc": "20261202T152109Z",
+      "cost_usd": 0.5545624,
+      "num_turns": 20,
+      "wall_clock_s": 121.788,
+      "tokens": {
+        "input": 32,
+        "cache_write": 35732,
+        "cache_read": 395492,
+        "output": 9474,
+        "thinking": 1737
+      },
+      "stage_s": {
+        "transcribe": 7.192,
+        "render": 1.552,
+        "verify": 3.251
+      },
+      "agent_model": "claude-opus-5-5",
+      "whisper_model": [
+        "ggml-large-v3-turbo.bin"
+      ],
+      "cli_version": "2.1.296 (Claude Code)"
+    },
+    {
+      "fixture": "F03_false_start_inside_take",
+      "run": "20261202T153118Z",
+      "started_utc": "20261202T153118Z",
+      "cost_usd": 0.53871,
+      "num_turns": 19,
+      "wall_clock_s": 152.135,
+      "tokens": {
+        "input": 32,
+        "cache_write": 39123,
+        "cache_read": 377190,
+        "output": 7508,
+        "thinking": 1210
+      },
+      "stage_s": {
+        "transcribe": 3.217,
+        "render": 2.146,
+        "verify": 6.335
+      },
+      "agent_model": "claude-opus-5-5",
+      "whisper_model": [
+        "ggml-large-v3-turbo.bin"
+      ],
+      "cli_version": "2.1.296 (Claude Code)"
+    },
+    {
+      "fixture": "F04_fillers_and_dead_air",
+      "run": "20261202T201954Z",
+      "started_utc": "20261202T201954Z",
+      "cost_usd": 0.46827340000000006,
+      "num_turns": 12,
+      "wall_clock_s": 87.866,
+      "tokens": {
+        "input": 24,
+        "cache_write": 34573,
+        "cache_read": 272567,
+        "output": 6854,
+        "thinking": 2112
+      },
+      "stage_s": {
+        "transcribe": 6.251,
+        "render": 1.464,
+        "verify": 2.87
+      },
+      "agent_model": "claude-opus-5-5",
+      "whisper_model": [
+        "ggml-large-v3-turbo.bin"
+      ],
+      "cli_version": "2.1.296 (Claude Code)"
+    },
+    {
+      "fixture": "F05_repeated_word_at_join",
+      "run": "20261202T202125Z",
+      "started_utc": "20261202T202125Z",
+      "cost_usd": 0.5032308,
+      "num_turns": 17,
+      "wall_clock_s": 110.946,
+      "tokens": {
+        "input": 34,
+        "cache_write": 32516,
+        "cache_read": 410234,
+        "output": 8046,
+        "thinking": 2275
+      },
+      "stage_s": {
+        "transcribe": 4.699,
+        "render": 7.932,
+        "verify": 7.438
+      },
+      "agent_model": "claude-opus-5-5",
+      "whisper_model": [
+        "ggml-large-v3-turbo.bin"
+      ],
+      "cli_version": "2.1.296 (Claude Code)"
+    },
+    {
+      "fixture": "F06_stitch_head_and_tail",
+      "run": "20261202T202319Z",
+      "started_utc": "20261202T202319Z",
+      "cost_usd": 0.47980800000000007,
+      "num_turns": 17,
+      "wall_clock_s": 125.696,
+      "tokens": {
+        "input": 30,
+        "cache_write": 31901,
+        "cache_read": 362100,
+        "output": 7603,
+        "thinking": 1660
+      },
+      "stage_s": {
+        "transcribe": 3.871,
+        "render": 1.585,
+        "verify": 6.354
+      },
+      "agent_model": "claude-opus-5-5",
+      "whisper_model": [
+        "ggml-large-v3-turbo.bin"
+      ],
+      "cli_version": "2.1.296 (Claude Code)"
+    },
+    {
+      "fixture": "F07_short_mid_clause_pause",
+      "run": "20261202T202527Z",
+      "started_utc": "20261202T202527Z",
+      "cost_usd": 0.4578846000000001,
+      "num_turns": 14,
+      "wall_clock_s": 135.723,
+      "tokens": {
+        "input": 26,
+        "cache_write": 31172,
+        "cache_read": 295523,
+        "output": 7465,
+        "thinking": 1827
+      },
+      "stage_s": {
+        "transcribe": 2.652,
+        "render": 1.564,
+        "verify": 4.684
+      },
+      "agent_model": "claude-opus-5-5",
+      "whisper_model": [
+        "ggml-large-v3-turbo.bin"
+      ],
+      "cli_version": "2.1.296 (Claude Code)"
+    },
+    {
+      "fixture": "F08_negation_trap",
+      "run": "20261202T202745Z",
+      "started_utc": "20261202T202745Z",
+      "cost_usd": 0.5111365999999999,
+      "num_turns": 18,
+      "wall_clock_s": 118.657,
+      "tokens": {
+        "input": 30,
+        "cache_write": 33103,
+        "cache_read": 381463,
+        "output": 8495,
+        "thinking": 2107
+      },
+      "stage_s": {
+        "transcribe": 2.625,
+        "render": 1.444,
+        "verify": 2.578
+      },
+      "agent_model": "claude-opus-5-5",
+      "whisper_model": [
+        "ggml-large-v3-turbo.bin"
+      ],
+      "cli_version": "2.1.296 (Claude Code)"
+    },
+    {
+      "fixture": "F09_rotated_phone_footage",
+      "run": "20261202T202946Z",
+      "started_utc": "20261202T202946Z",
+      "cost_usd": 0.5558738,
+      "num_turns": 22,
+      "wall_clock_s": 125.853,
+      "tokens": {
+        "input": 40,
+        "cache_write": 32881,
+        "cache_read": 485329,
+        "output": 9780,
+        "thinking": 1801
+      },
+      "stage_s": {
+        "transcribe": 3.287,
+        "render": 1.155,
+        "verify": 0.171
+      },
+      "agent_model": "claude-opus-5-5",
+      "whisper_model": [
+        "ggml-large-v3-turbo.bin"
+      ],
+      "cli_version": "2.1.296 (Claude Code)"
+    }
+  ]
+}
