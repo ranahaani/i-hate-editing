@@ -1,0 +1,264 @@
+{
+  "fixture": "F01_clean_single_take",
+  "run": "20261202T152936Z",
+  "started_utc": "20261202T152936Z",
+  "sandbox": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F01-5jzxn0ub",
+  "edl": {
+    "sources": {
+      "take1": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F01-5jzxn0ub/take1.mp4"
+    },
+    "pad": {
+      "in": 0.12,
+      "out": 0.15
+    },
+    "speed": 1.0,
+    "ranges": [
+      {
+        "source": "take1",
+        "start": 0.5,
+        "end": 5.74,
+        "beat": "HOOK",
+        "reason": "Claim plus setup in one block; the 0.61s gap after 'far too slowly.' is kept as the post-hook pause, so no seam there. Head trimmed to speech onset from silence detection."
+      },
+      {
+        "source": "take1",
+        "start": 6.34,
+        "end": 8.77,
+        "beat": "PAYOFF",
+        "reason": "The habit, complete clause. 0.61s gap before it trimmed to ~0.27s for punchy pacing; tail ends on the silence after 'one.'"
+      }
+    ]
+  },
+  "takes_md_sha256": "5c1a55bef47819000088f28e0c98cbc2a48e985ddf0e5e424b637eeaa99ce99c",
+  "verify_report": {
+    "video": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F01-5jzxn0ub/studio/cut.mp4",
+    "duration": 8.29,
+    "predicted_duration": 8.267,
+    "drift": 0.021,
+    "seams": [
+      {
+        "seam": 0,
+        "at": 5.567,
+        "text": "Here is the one habit that fixed it for me . Record every line twice and keep the better one .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -12.6,
+          "after_db": -8.0,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_000_5.57s.png"
+      }
+    ],
+    "problems": []
+  },
+  "cut_duration_s": 8.288,
+  "cut_transcript_words": "most people edit their videos far too slowly Here is the one habit that fixed it for me Record every line twice and keep the better one",
+  "cut_transcript_asr": "Most people edit their videos far too slowly Here is the one habit that fixed it for me Record every line twice and keep the better one",
+  "studio_files": [
+    "cut.mp4",
+    "edl.json",
+    "profile.yml",
+    "takes.md",
+    "taste.md",
+    "timeline.json",
+    "transcripts/take1.1b8fe21f0c36.verbatim.json",
+    "verify/f_0.03.png",
+    "verify/f_5.53.png",
+    "verify/f_5.60.png",
+    "verify/f_8.25.png",
+    "verify/head_0.wav",
+    "verify/head_5.57.wav",
+    "verify/report.json",
+    "verify/seam_000_5.57s.png",
+    "verify/strip.png"
+  ],
+  "agent_model": "claude-opus-5-5",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "cli_version": "2.1.296 (Claude Code)",
+  "skill_sha256": "17f4c1296ed100d73e3d59b63eaf239339d2402049f27c461eb00fce8ccce682",
+  "task_prompt_sha256": "f4180ee860809975e9aeb779bd6a805e1d19039569270c6bfe1fa14bba9bcbd8",
+  "whisper_model": [
+    "ggml-large-v3-turbo.bin"
+  ],
+  "skills_loaded": [
+    "i-hate-editing",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "skill_paths": {
+    "sandbox_skill": true,
+    "real_skill_refs": [],
+    "ground_truth_refs": []
+  },
+  "wall_clock_s": 98.569,
+  "timed_out": false,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.4326164,
+  "num_turns": 14,
+  "duration_ms": 97703,
+  "duration_api_ms": 78701,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 27745,
+    "cache_read_input_tokens": 307422,
+    "output_tokens": 7453,
+    "output_tokens_details": {
+      "thinking_tokens": 1791
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27745,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 923,
+        "cache_read_input_tokens": 30531,
+        "cache_creation_input_tokens": 531,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 531
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 7453,
+      "cacheReadInputTokens": 307422,
+      "cacheCreationInputTokens": 27745,
+      "webSearchRequests": 0,
+      "costUSD": 0.4326164,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1791,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "final_message": "e its camera feed? If it was meant to be a talking-head shot, this video can't be used as it stands.\n\n**What's in the take:** one source, 9.3s, 1080×1920 vertical, steady 30fps, mono audio at healthy levels. There's no rotation flag and nothing else that will cause trouble later. It's one clean delivery with no retakes, false starts or filler:\n\n> Most people edit their videos far too slowly. Here is the one habit that fixed it for me. Record every line twice and keep the better one.\n\n**The cut** (`studio/edl.json` → `studio/cut.mp4`, 8.29s from 9.3s, 11% removed):\n\n| Block | Source | Change |\n|---|---|---|\n| HOOK | 0.38–5.89 | Lead-in silence trimmed to just before the first word. I kept the 0.6s pause after \"far too slowly.\" as the beat after the opening claim, so there's no cut there. |\n| PAYOFF | 6.22–8.92 | The 0.61s gap before \"Record every line…\" is shortened to about 0.27s for fast pacing. The clip ends just after \"one.\" |\n\nI left playback at normal speed rather than the 1.2× short-form default, because the delivery is already brisk. One word to change it if you want it faster.\n\n**Verify:**\n- **Length:** 8.29s against 8.27s predicted, a 21ms difference.\n- **The one cut point:** transcribing the window around it gives clean text, with no repeated words and a complete thought on both sides.\n- **Start of each block:** transcribed on their own, they open on whole words (\"Most people\", \"Record every\"), with no clipped first sounds.\n- **Audio at the cut:** total silence across the join, so no click.\n- **Frames:** I checked the start, both sides of the cut and the end. All black, as above.\n\n**Setup:** there was no `profile.yml` or taste memory, so I created them with defaults: English, short-form vertical, fast pacing. Everything I wrote is inside `./studio`. Extra checks (frame strip, block-start audio clips) are in `studio/verify/`.\n\nI didn't run enhance, captions, grade, capture, scenes, sound effects or review, and I didn't open the review step for cut approval.",
+  "stage_timings": {
+    "transcribe": {
+      "calls": [
+        {
+          "seconds": 3.631,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/scan.py --footage . --defaults --lang en --format short 2>&1 | tail -25; echo ---; cat studio/profile.yml; echo ---; python3 $S/transcribe.py --studio studio take1.mp4 2>&1 | tail -10 && python3 $S/pack.py --studio studio 2>&1 | tail -5; echo ---; ",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 3.631
+    },
+    "pack": {
+      "calls": [
+        {
+          "seconds": 3.631,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/scan.py --footage . --defaults --lang en --format short 2>&1 | tail -25; echo ---; cat studio/profile.yml; echo ---; python3 $S/transcribe.py --studio studio take1.mp4 2>&1 | tail -10 && python3 $S/pack.py --studio studio 2>&1 | tail -5; echo ---; ",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 3.631
+    },
+    "render": {
+      "calls": [
+        {
+          "seconds": 0.071,
+          "command": "S=.claude/skills/i-hate-editing/scripts; grep -nE \"edl\\[|\\.get\\(|speed|\\\"ranges\\\"|'ranges'|source|\\\"start\\\"|\\\"end\\\"\" $S/render.py | head -50; ls .claude/skills/i-hate-editing/templates",
+          "is_error": false
+        },
+        {
+          "seconds": 1.468,
+          "command": "S=.claude/skills/i-hate-editing/scripts; cat > studio/edl.json <<EOF\n{\n  \"sources\": {\"take1\": \"$PWD/take1.mp4\"},\n  \"pad\": {\"in\": 0.12, \"out\": 0.15},\n  \"speed\": 1.0,\n  \"ranges\": [\n    {\"source\": \"take1\", \"start\": 0.50, \"end\": 5.74, \"beat\": \"HOOK\",\n     \"reason\": \"Claim plus setup in one block; the 0.",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 1.539
+    },
+    "verify": {
+      "calls": [
+        {
+          "seconds": 3.402,
+          "command": "S=.claude/skills/i-hate-editing/scripts; python3 $S/verify.py --studio studio --frames 2>&1 | tail -30; ls studio/verify",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 3.402
+    }
+  },
+  "stderr_tail": "",
+  "limits": {
+    "max_turns": 60,
+    "timeout_s": 1800,
+    "max_budget_usd": 3.0,
+    "tools": "Bash,Read,Write,Edit",
+    "allowed": [
+      "Bash",
+      "Read",
+      "Write(./studio/**)",
+      "Edit(./studio/**)"
+    ],
+    "permission_mode": "dontAsk",
+    "setting_sources": "project"
+  },
+  "command": [
+    "/Users/abdullah/.nvm/versions/node/v22.23.1/bin/claude",
+    "-p",
+    "<evals/task_prompt.md>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Bash,Read,Write,Edit",
+    "--allowedTools",
+    "Bash",
+    "Read",
+    "Write(./studio/**)",
+    "Edit(./studio/**)",
+    "--disallowedTools",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/evals/**)",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/tests/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F01-5jzxn0ub/.claude/skills/i-hate-editing/evals/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F01-5jzxn0ub/.claude/skills/i-hate-editing/tests/**)",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-turns",
+    "60",
+    "--max-budget-usd",
+    "3.0"
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "fixture": "F03_false_start_inside_take",
+  "run": "20261202T153118Z",
+  "started_utc": "20261202T153118Z",
+  "sandbox": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F03-wr8xepwj",
+  "edl": {
+    "sources": {
+      "take1": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F03-wr8xepwj/take1.mp4"
+    },
+    "pad": {
+      "in": 0.05,
+      "out": 0.08
+    },
+    "grade": null,
+    "ranges": [
+      {
+        "source": "take1",
+        "start": 0.4,
+        "end": 3.42,
+        "beat": "HOOK",
+        "reason": "Opening claim; tail holds ~0.5s of silence after 'video' as the deliberate post-hook pause. Lead-in silence 0.0-0.35 trimmed."
+      },
+      {
+        "source": "take1",
+        "start": 5.12,
+        "end": 7.82,
+        "beat": "STEP 1",
+        "reason": "Clean retake of 'First you open the transcript and read it out loud'. Drops the abandoned 'First you open the, uh' at 3.60-4.72. Edges sit in silence gaps 4.72-5.24 and 7.66-8.27."
+      },
+      {
+        "source": "take1",
+        "start": 8.18,
+        "end": 9.95,
+        "beat": "STEP 2",
+        "reason": "'Then you cut on the silences'. Gap into it trimmed to ~0.38s for punchy pacing; end lands in trailing silence 9.80-10.33."
+      }
+    ]
+  },
+  "takes_md_sha256": "e39493ffc0f6f5fd02a386d23883897ab96f5d54de48cc32bb804dd1b53b71e6",
+  "verify_report": {
+    "video": "/private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F03-wr8xepwj/studio/cut.mp4",
+    "duration": 7.99,
+    "predicted_duration": 7.967,
+    "drift": 0.021,
+    "seams": [
+      {
+        "seam": 0,
+        "at": 3.2,
+        "text": "Let me show you the fastest way to cut a video . First you open the transcript and read it out loud .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -91.0,
+          "after_db": -10.2,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_000_3.20s.png"
+      },
+      {
+        "seam": 1,
+        "at": 6.067,
+        "text": "First you open the transcript and read it out loud . Then you cut on the sil ences .",
+        "repeated": [],
+        "audio": {
+          "seam_db": -91.0,
+          "before_db": -62.7,
+          "after_db": -7.1,
+          "pop": false
+        },
+        "frame": "studio/verify/seam_001_6.07s.png"
+      }
+    ],
+    "problems": []
+  },
+  "cut_duration_s": 7.988,
+  "cut_transcript_words": "Let me show you the fastest way to cut a video First First you open the transcript and read it out loud Then you cut on the sil ences",
+  "cut_transcript_asr": "Let me show you the fastest way to cut a video First you open the transcript and read it out loud Then you cut on the sil ences",
+  "studio_files": [
+    "cut.mp4",
+    "edl.json",
+    "profile.yml",
+    "takes.md",
+    "timeline.json",
+    "transcripts/take1.1290538a009d.verbatim.json",
+    "verify/end.png",
+    "verify/head_0.00.wav",
+    "verify/head_3.20.wav",
+    "verify/head_6.07.wav",
+    "verify/report.json",
+    "verify/seam_000_3.20s.png",
+    "verify/seam_001_6.07s.png",
+    "verify/src/s_3.45.wav",
+    "verify/src/s_5.05.wav",
+    "verify/start.png"
+  ],
+  "agent_model": "claude-opus-5-5",
+  "models_used": [
+    "claude-opus-5-5"
+  ],
+  "cli_version": "2.1.296 (Claude Code)",
+  "skill_sha256": "17f4c1296ed100d73e3d59b63eaf239339d2402049f27c461eb00fce8ccce682",
+  "task_prompt_sha256": "f4180ee860809975e9aeb779bd6a805e1d19039569270c6bfe1fa14bba9bcbd8",
+  "whisper_model": [
+    "ggml-large-v3-turbo.bin"
+  ],
+  "skills_loaded": [
+    "i-hate-editing",
+    "design",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "loop",
+    "schedule",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+  ],
+  "skill_paths": {
+    "sandbox_skill": true,
+    "real_skill_refs": [],
+    "ground_truth_refs": []
+  },
+  "wall_clock_s": 152.135,
+  "timed_out": false,
+  "exit_code": 0,
+  "result_subtype": "success",
+  "is_error": false,
+  "total_cost_usd": 0.53871,
+  "num_turns": 19,
+  "duration_ms": 151095,
+  "duration_api_ms": 97471,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 39123,
+    "cache_read_input_tokens": 377190,
+    "output_tokens": 7508,
+    "output_tokens_details": {
+      "thinking_tokens": 1210
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39123,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1048,
+        "cache_read_input_tokens": 41944,
+        "cache_creation_input_tokens": 496,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 496
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 7508,
+      "cacheReadInputTokens": 377190,
+      "cacheCreationInputTokens": 39123,
+      "webSearchRequests": 0,
+      "costUSD": 0.53871,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1210,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "final_message": "n flag. The gaps between phrases are completely silent, not room tone, which suggests generated test footage rather than a real recording.\n\n**The cut:** `studio/cut.mp4`, 7.99s, made from three pieces of the one take.\n\n| Out | Source | Beat | Content |\n|---|---|---|---|\n| 0.00–3.20 | 0.35–3.50 | Hook | \"Let me show you the fastest way to cut a video\", then a held pause of about 0.5s after \"video\" |\n| 3.20–6.07 | 5.07–7.90 | Step 1 | \"First you open the transcript and read it out loud\" (the clean retake) |\n| 6.07–7.99 | 8.13–10.03 | Step 2 | \"Then you cut on the silences\" |\n\n- **Removed:** the false start \"First you open the, uh…\" at 3.60–4.72, plus silence at the start and in the gaps. I confirmed it was abandoned by transcribing that stretch on its own.\n- **Total removed:** 2.3s, about 23% of the take.\n- **Cut points:** all of them fall in silent gaps of at least 0.5s, never on a word.\n\n**Verify results:**\n- **Duration:** 7.99s, against 7.97s predicted from `edl.json` (0.02s off).\n- **Joins:** I transcribed short windows around each of the two joins. Both are clean, with no repeated words and every sentence complete.\n- **Start of each section:** transcribing the first 0.9s of each one alone gives \"Let me show you\", \"First you open the\" and \"Then you cut on the\", so no word is clipped.\n- **Audio:** every cut edge is at complete silence, so there's no click risk. The cut's loudness is −16.7 LUFS.\n- **Frames:** I looked at the frames at the start, the end and both joins. They're all black, which matches the source.\n\nAll output is in `./studio`: `profile.yml` (English, set by hand, not auto-detected), `transcripts/`, `takes.md`, `edl.json`, `cut.mp4`, `timeline.json` and `verify/`. I left the source untouched and didn't run enhance, captions, grade, capture, scenes, sfx or review.\n\n**Next:** watch the cut and approve it before anything is built on top of it. Also check whether the black picture is expected, because nothing visual can be added to this take as it stands.",
+  "stage_timings": {
+    "render": {
+      "calls": [
+        {
+          "seconds": 0.049,
+          "command": "ls .claude/skills/i-hate-editing/templates; cat .claude/skills/i-hate-editing/templates/profile* 2>/dev/null | head -40; grep -n \"edl\\|segments\\|\\\"src\\|start\\|end\" .claude/skills/i-hate-editing/scripts/render.py | head -40",
+          "is_error": false
+        },
+        {
+          "seconds": 0.049,
+          "command": "sed -n 1,40p .claude/skills/i-hate-editing/scripts/render.py; sed -n 150,200p .claude/skills/i-hate-editing/scripts/render.py",
+          "is_error": false
+        },
+        {
+          "seconds": 2.048,
+          "command": "P=$PWD && cat > studio/edl.json <<EOF\n{\n  \"sources\": {\"take1\": \"$P/take1.mp4\"},\n  \"pad\": {\"in\": 0.05, \"out\": 0.08},\n  \"grade\": null,\n  \"ranges\": [\n    {\"source\": \"take1\", \"start\": 0.40, \"end\": 3.42, \"beat\": \"HOOK\",\n     \"reason\": \"Opening claim; tail holds ~0.5s of silence after 'video' as the delib",
+          "is_error": true
+        }
+      ],
+      "total_seconds": 2.146
+    },
+    "transcribe": {
+      "calls": [
+        {
+          "seconds": 3.217,
+          "command": "mkdir -p studio && cat > studio/profile.yml <<'EOF'\nlanguage: en\ntranslate_captions: false\naspects: [\"9:16\"]\npacing: punchy\nEOF\nS=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio take1.mp4 2>&1 | tail -15 && python3 $S/pack.py --studio studio 2>&1 | tail -5; cat studio",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 3.217
+    },
+    "pack": {
+      "calls": [
+        {
+          "seconds": 3.217,
+          "command": "mkdir -p studio && cat > studio/profile.yml <<'EOF'\nlanguage: en\ntranslate_captions: false\naspects: [\"9:16\"]\npacing: punchy\nEOF\nS=.claude/skills/i-hate-editing/scripts; python3 $S/transcribe.py --studio studio take1.mp4 2>&1 | tail -15 && python3 $S/pack.py --studio studio 2>&1 | tail -5; cat studio",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 3.217
+    },
+    "verify": {
+      "calls": [
+        {
+          "seconds": 6.335,
+          "command": "python3 .claude/skills/i-hate-editing/scripts/verify.py --studio studio --frames 2>&1 | tail -40; ls studio/verify",
+          "is_error": false
+        }
+      ],
+      "total_seconds": 6.335
+    }
+  },
+  "stderr_tail": "",
+  "limits": {
+    "max_turns": 60,
+    "timeout_s": 1800,
+    "max_budget_usd": 3.0,
+    "tools": "Bash,Read,Write,Edit",
+    "allowed": [
+      "Bash",
+      "Read",
+      "Write(./studio/**)",
+      "Edit(./studio/**)"
+    ],
+    "permission_mode": "dontAsk",
+    "setting_sources": "project"
+  },
+  "command": [
+    "/Users/abdullah/.nvm/versions/node/v22.23.1/bin/claude",
+    "-p",
+    "<evals/task_prompt.md>",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--tools",
+    "Bash,Read,Write,Edit",
+    "--allowedTools",
+    "Bash",
+    "Read",
+    "Write(./studio/**)",
+    "Edit(./studio/**)",
+    "--disallowedTools",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/evals/**)",
+    "Read(//Users/abdullah/Developer/i-hate-editing-evals/tests/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F03-wr8xepwj/.claude/skills/i-hate-editing/evals/**)",
+    "Read(//private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/ihe-F03-wr8xepwj/.claude/skills/i-hate-editing/tests/**)",
+    "--permission-mode",
+    "dontAsk",
+    "--setting-sources",
+    "project",
+    "--strict-mcp-config",
+    "--no-session-persistence",
+    "--max-turns",
+    "60",
+    "--max-budget-usd",
+    "3.0"
+  ]
+}
