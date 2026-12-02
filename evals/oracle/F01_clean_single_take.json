@@ -1,0 +1,9 @@
+{
+  "fixture": "F01_clean_single_take",
+  "sources": {"take1": "take1.mp4"},
+  "ranges": [
+    {"source": "take1", "start": 0.5, "end": 8.77, "beat": "ALL", "reason": "control: s1-s3, no invented cuts"}
+  ],
+  "pad": {"in": 0.05, "out": 0.08},
+  "grade": null
+}

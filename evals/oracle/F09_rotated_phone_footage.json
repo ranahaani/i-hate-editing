@@ -1,0 +1,9 @@
+{
+  "fixture": "F09_rotated_phone_footage",
+  "sources": {"take1": "take1.mp4"},
+  "ranges": [
+    {"source": "take1", "start": 0.5, "end": 5.955, "beat": "ALL", "reason": "both sentences; output must be 1080x1920"}
+  ],
+  "pad": {"in": 0.05, "out": 0.08},
+  "grade": null
+}

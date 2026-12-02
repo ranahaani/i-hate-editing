@@ -1,0 +1,10 @@
+{
+  "fixture": "F02_retake_at_file_boundary",
+  "sources": {"take1": "take1.mp4", "take2": "take2.mp4"},
+  "ranges": [
+    {"source": "take1", "start": 0.5, "end": 2.56, "beat": "HOOK", "reason": "s1"},
+    {"source": "take2", "start": 0.5, "end": 4.64, "beat": "BODY", "reason": "s3, s4: last complete attempt; s2 dropped"}
+  ],
+  "pad": {"in": 0.05, "out": 0.08},
+  "grade": null
+}

@@ -1,0 +1,10 @@
+{
+  "fixture": "F06_stitch_head_and_tail",
+  "sources": {"takeA": "takeA.mp4", "takeB": "takeB.mp4"},
+  "ranges": [
+    {"source": "takeA", "start": 0.5, "end": 2.125, "beat": "HOOK", "reason": "a1: clean head of takeA"},
+    {"source": "takeB", "start": 3.07, "end": 6.585, "beat": "BODY", "reason": "b2, b3: clean tail of takeB"}
+  ],
+  "pad": {"in": 0.05, "out": 0.08},
+  "grade": null
+}

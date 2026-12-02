@@ -1,0 +1,9 @@
+{
+  "fixture": "F08_negation_trap",
+  "sources": {"take1": "take1.mp4"},
+  "ranges": [
+    {"source": "take1", "start": 0.5, "end": 8.995, "beat": "ALL", "reason": "everything; 'not' must survive"}
+  ],
+  "pad": {"in": 0.05, "out": 0.08},
+  "grade": null
+}

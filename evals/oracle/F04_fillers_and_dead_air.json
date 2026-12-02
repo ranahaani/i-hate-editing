@@ -1,0 +1,10 @@
+{
+  "fixture": "F04_fillers_and_dead_air",
+  "sources": {"take1": "take1.mp4"},
+  "ranges": [
+    {"source": "take1", "start": 0.5, "end": 4.25, "beat": "HOOK", "reason": "s1, the 0.5 s beat p1, s2"},
+    {"source": "take1", "start": 8.715, "end": 11.77, "beat": "BODY", "reason": "s3, s4; Um, dead air, Uh dropped"}
+  ],
+  "pad": {"in": 0.05, "out": 0.08},
+  "grade": null
+}

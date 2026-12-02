@@ -1,0 +1,10 @@
+{
+  "fixture": "F05_repeated_word_at_join",
+  "sources": {"take1": "take1.mp4", "take2": "take2.mp4"},
+  "ranges": [
+    {"source": "take1", "start": 0.5, "end": 2.125, "beat": "HOOK", "reason": "s1; stray So. dropped"},
+    {"source": "take2", "start": 0.5, "end": 4.825, "beat": "BODY", "reason": "s3, s4"}
+  ],
+  "pad": {"in": 0.05, "out": 0.08},
+  "grade": null
+}

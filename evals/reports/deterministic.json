@@ -1,0 +1,2658 @@
+{
+  "generated_at": "2026-12-02T11:41:49+00:00",
+  "summary": {
+    "rule_checks": 157,
+    "pass": 150,
+    "fail": 0,
+    "known_defect_xfail": 7,
+    "skip": 0,
+    "rules": 15
+  },
+  "rules": {
+    "HARD-RULES 9d: display, not stream, dimensions": {
+      "checks": 3,
+      "passed": 3,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "HARD-RULES.md:67-70"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_media.py::test_display_size_is_portrait_1080x1920",
+          "outcome": "passed",
+          "doc": "HARD-RULES 9d \u2014 media.display_size() of the rotated phone clip is 1080x1920.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "display_size": [
+              1080,
+              1920
+            ],
+            "rotation": 90
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_media.py::test_raw_stream_size_differs_from_display",
+          "outcome": "passed",
+          "doc": "HARD-RULES 9d \u2014 the raw stream reports 1920x1080, so reading width/height directly would be wrong.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stream_size": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_media.py::test_renderer_uses_display_size_not_stream_size",
+          "outcome": "passed",
+          "doc": "HARD-RULES 9d \u2014 render.py's cut of F09 comes out 1080x1920, never the 1920x1080 stream size.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "cut_stream_size": [
+              1080,
+              1920
+            ],
+            "cut_display_size": [
+              1080,
+              1920
+            ],
+            "cut_rotation_side_data": []
+          }
+        }
+      ]
+    },
+    "pack.py: a pause >= PHRASE_GAP starts a new phrase": {
+      "checks": 14,
+      "passed": 13,
+      "failed": 0,
+      "xfailed": 1,
+      "skipped": 0,
+      "cites": [
+        "scripts/pack.py:3-5,17",
+        "rules/cutting.md:38"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F01-take1.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "Most people edit their videos far too slowly.",
+              "Here is the one habit that fixed it for me.",
+              "Record every line twice and keep the better one."
+            ],
+            "want": [
+              "Most people edit their videos far too slowly.",
+              "Here is the one habit that fixed it for me.",
+              "Record every line twice and keep the better one."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F02-take1.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "Today I will show you how captions work.",
+              "The secret is that every caption"
+            ],
+            "want": [
+              "Today I will show you how captions work.",
+              "The secret is that every caption"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F02-take2.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "The secret is that every caption follows the voice.",
+              "That is the whole trick."
+            ],
+            "want": [
+              "The secret is that every caption follows the voice.",
+              "That is the whole trick."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F03-take1.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "Let me show you the fastest way to cut a video.",
+              "First you open the",
+              "First you open the transcript and read it out loud.",
+              "Then you cut on the silences."
+            ],
+            "want": [
+              "Let me show you the fastest way to cut a video.",
+              "First you open the",
+              "First you open the transcript and read it out loud.",
+              "Then you cut on the silences."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F04-take1.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "Editing is mostly deleting.",
+              "The hard part is knowing what to delete. Um.",
+              "Uh. Start with the long pauses.",
+              "Then cut the fillers."
+            ],
+            "want": [
+              "Editing is mostly deleting.",
+              "The hard part is knowing what to delete. Um.",
+              "Uh. Start with the long pauses.",
+              "Then cut the fillers."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F05-take1.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "Captions matter more than music.",
+              "So."
+            ],
+            "want": [
+              "Captions matter more than music.",
+              "So."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F05-take2.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "So the first thing to fix is the captions.",
+              "Everything else comes after."
+            ],
+            "want": [
+              "So the first thing to fix is the captions.",
+              "Everything else comes after."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F06-takeA.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "The best hook asks a question",
+              "that the viewer wants wants"
+            ],
+            "want": [
+              "The best hook asks a question",
+              "that the viewer wants wants"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F06-takeB.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "The best hook asks uh asks a question",
+              "that the viewer wants answered.",
+              "Start every video with one."
+            ],
+            "want": [
+              "The best hook asks uh asks a question",
+              "that the viewer wants answered.",
+              "Start every video with one."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F07-take1.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "Here is the rule for silence.",
+              "A pause this short belongs to the sentence.",
+              "Cutting it sounds like a glitch."
+            ],
+            "want": [
+              "Here is the rule for silence.",
+              "A pause this short belongs to the sentence.",
+              "Cutting it sounds like a glitch."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F08-take1.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "One warning before we start.",
+              "Uploading your raw footage to a random website is not safe.",
+              "Keep it on your own machine."
+            ],
+            "want": [
+              "One warning before we start.",
+              "Uploading your raw footage to a random website is not safe.",
+              "Keep it on your own machine."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_phrases_split_on_gap_match_golden[F09-take1.mp4]",
+          "outcome": "passed",
+          "doc": "pack.py:4 \u2014 lines break exactly at golden pauses >= 0.50s and nowhere else (F07's 0.12s, F08's 0.45s stay inside).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "got": [
+              "This clip was filmed on a phone held upright.",
+              "The file says landscape but the picture is portrait."
+            ],
+            "want": [
+              "This clip was filmed on a phone held upright.",
+              "The file says landscape but the picture is portrait."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_continuous_speech_capped_at_max_words",
+          "outcome": "passed",
+          "doc": "pack.py:18 \u2014 continuous speech (F01 words with the pauses closed up) breaks every MAX_WORDS tokens.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "tokens": 30,
+            "line_tokens": [
+              14,
+              14,
+              2
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_exact_phrase_gap_splits_regardless_of_float_rounding",
+          "outcome": "xfailed",
+          "doc": "pack.py:17 \u2014 'a pause this long starts a new phrase': every 0.50s gap between ms timestamps in 0-3s splits.",
+          "error": "tests/evals/test_eval_pack.py:80: AssertionError",
+          "known_defect": "known skill defect B5: see evals/FINDINGS.md",
+          "metrics": {
+            "cases": 299,
+            "unsplit": 34,
+            "examples": [
+              [
+                0.07,
+                0.57,
+                "0.49999999999999994"
+              ],
+              [
+                0.08,
+                0.58,
+                "0.49999999999999994"
+              ],
+              [
+                0.19,
+                0.69,
+                "0.49999999999999994"
+              ],
+              [
+                0.2,
+                0.7,
+                "0.49999999999999994"
+              ],
+              [
+                0.32,
+                0.82,
+                "0.49999999999999994"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "pack.py: punctuation glued to its word": {
+      "checks": 10,
+      "passed": 10,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "SKILL.md:106-108",
+        "scripts/pack.py:49-53",
+        "scripts/pack.py:51"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_punctuation_glued_on_fixture_words[F01_clean_single_take]",
+          "outcome": "passed",
+          "doc": "SKILL.md:106 \u2014 '.' ',' '?' tokens attach to the previous word: no ' .' in any line, text equals the script.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lines": [
+              "Most people edit their videos far too slowly.",
+              "Here is the one habit that fixed it for me.",
+              "Record every line twice and keep the better one."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_punctuation_glued_on_fixture_words[F02_retake_at_file_boundary]",
+          "outcome": "passed",
+          "doc": "SKILL.md:106 \u2014 '.' ',' '?' tokens attach to the previous word: no ' .' in any line, text equals the script.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lines": [
+              "Today I will show you how captions work.",
+              "The secret is that every caption",
+              "The secret is that every caption follows the voice.",
+              "That is the whole trick."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_punctuation_glued_on_fixture_words[F03_false_start_inside_take]",
+          "outcome": "passed",
+          "doc": "SKILL.md:106 \u2014 '.' ',' '?' tokens attach to the previous word: no ' .' in any line, text equals the script.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lines": [
+              "Let me show you the fastest way to cut a video.",
+              "First you open the",
+              "First you open the transcript and read it out loud.",
+              "Then you cut on the silences."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_punctuation_glued_on_fixture_words[F04_fillers_and_dead_air]",
+          "outcome": "passed",
+          "doc": "SKILL.md:106 \u2014 '.' ',' '?' tokens attach to the previous word: no ' .' in any line, text equals the script.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lines": [
+              "Editing is mostly deleting.",
+              "The hard part is knowing what to delete. Um.",
+              "Uh. Start with the long pauses.",
+              "Then cut the fillers."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_punctuation_glued_on_fixture_words[F05_repeated_word_at_join]",
+          "outcome": "passed",
+          "doc": "SKILL.md:106 \u2014 '.' ',' '?' tokens attach to the previous word: no ' .' in any line, text equals the script.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lines": [
+              "Captions matter more than music.",
+              "So.",
+              "So the first thing to fix is the captions.",
+              "Everything else comes after."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_punctuation_glued_on_fixture_words[F06_stitch_head_and_tail]",
+          "outcome": "passed",
+          "doc": "SKILL.md:106 \u2014 '.' ',' '?' tokens attach to the previous word: no ' .' in any line, text equals the script.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lines": [
+              "The best hook asks a question",
+              "that the viewer wants wants",
+              "The best hook asks uh asks a question",
+              "that the viewer wants answered.",
+              "Start every video with one."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_punctuation_glued_on_fixture_words[F07_short_mid_clause_pause]",
+          "outcome": "passed",
+          "doc": "SKILL.md:106 \u2014 '.' ',' '?' tokens attach to the previous word: no ' .' in any line, text equals the script.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lines": [
+              "Here is the rule for silence.",
+              "A pause this short belongs to the sentence.",
+              "Cutting it sounds like a glitch."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_punctuation_glued_on_fixture_words[F08_negation_trap]",
+          "outcome": "passed",
+          "doc": "SKILL.md:106 \u2014 '.' ',' '?' tokens attach to the previous word: no ' .' in any line, text equals the script.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lines": [
+              "One warning before we start.",
+              "Uploading your raw footage to a random website is not safe.",
+              "Keep it on your own machine."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_punctuation_glued_on_fixture_words[F09_rotated_phone_footage]",
+          "outcome": "passed",
+          "doc": "SKILL.md:106 \u2014 '.' ',' '?' tokens attach to the previous word: no ' .' in any line, text equals the script.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lines": [
+              "This clip was filmed on a phone held upright.",
+              "The file says landscape but the picture is portrait."
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_pack.py::test_apostrophe_suffix_glued",
+          "outcome": "passed",
+          "doc": "pack.py:51 \u2014 a split contraction token (\"'t\") attaches to its stem.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        }
+      ]
+    },
+    "oracle EDLs match golden": {
+      "checks": 9,
+      "passed": 9,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "evals/fixtures/README.md golden.json"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_oracle_edl_keeps_must_keep_and_drops_must_remove[F01_clean_single_take]",
+          "outcome": "passed",
+          "doc": "Oracle sanity \u2014 each hand-written EDL keeps every must_keep id and no must_remove id.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_oracle_edl_keeps_must_keep_and_drops_must_remove[F02_retake_at_file_boundary]",
+          "outcome": "passed",
+          "doc": "Oracle sanity \u2014 each hand-written EDL keeps every must_keep id and no must_remove id.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_oracle_edl_keeps_must_keep_and_drops_must_remove[F03_false_start_inside_take]",
+          "outcome": "passed",
+          "doc": "Oracle sanity \u2014 each hand-written EDL keeps every must_keep id and no must_remove id.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_oracle_edl_keeps_must_keep_and_drops_must_remove[F04_fillers_and_dead_air]",
+          "outcome": "passed",
+          "doc": "Oracle sanity \u2014 each hand-written EDL keeps every must_keep id and no must_remove id.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_oracle_edl_keeps_must_keep_and_drops_must_remove[F05_repeated_word_at_join]",
+          "outcome": "passed",
+          "doc": "Oracle sanity \u2014 each hand-written EDL keeps every must_keep id and no must_remove id.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_oracle_edl_keeps_must_keep_and_drops_must_remove[F06_stitch_head_and_tail]",
+          "outcome": "passed",
+          "doc": "Oracle sanity \u2014 each hand-written EDL keeps every must_keep id and no must_remove id.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_oracle_edl_keeps_must_keep_and_drops_must_remove[F07_short_mid_clause_pause]",
+          "outcome": "passed",
+          "doc": "Oracle sanity \u2014 each hand-written EDL keeps every must_keep id and no must_remove id.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_oracle_edl_keeps_must_keep_and_drops_must_remove[F08_negation_trap]",
+          "outcome": "passed",
+          "doc": "Oracle sanity \u2014 each hand-written EDL keeps every must_keep id and no must_remove id.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_oracle_edl_keeps_must_keep_and_drops_must_remove[F09_rotated_phone_footage]",
+          "outcome": "passed",
+          "doc": "Oracle sanity \u2014 each hand-written EDL keeps every must_keep id and no must_remove id.",
+          "error": null,
+          "known_defect": null,
+          "metrics": null
+        }
+      ]
+    },
+    "HARD-RULES 2: extract per segment, concat losslessly": {
+      "checks": 9,
+      "passed": 9,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "HARD-RULES.md:15-17"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_extract_then_concat_render_succeeds[F01_clean_single_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 render.py exits 0 on the oracle EDL and writes the cut and timeline.json.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stdout_tail": [
+              "0 seam(s) -> /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F01_clean_single_take/studio/timeline.json",
+              "",
+              "Next: python3 scripts/verify.py --studio /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F01_clean_single_take/studio"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_extract_then_concat_render_succeeds[F02_retake_at_file_boundary]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 render.py exits 0 on the oracle EDL and writes the cut and timeline.json.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stdout_tail": [
+              "1 seam(s) -> /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F02_retake_at_file_boundary/studio/timeline.json",
+              "",
+              "Next: python3 scripts/verify.py --studio /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F02_retake_at_file_boundary/studio"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_extract_then_concat_render_succeeds[F03_false_start_inside_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 render.py exits 0 on the oracle EDL and writes the cut and timeline.json.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stdout_tail": [
+              "1 seam(s) -> /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F03_false_start_inside_take/studio/timeline.json",
+              "",
+              "Next: python3 scripts/verify.py --studio /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F03_false_start_inside_take/studio"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_extract_then_concat_render_succeeds[F04_fillers_and_dead_air]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 render.py exits 0 on the oracle EDL and writes the cut and timeline.json.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stdout_tail": [
+              "1 seam(s) -> /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F04_fillers_and_dead_air/studio/timeline.json",
+              "",
+              "Next: python3 scripts/verify.py --studio /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F04_fillers_and_dead_air/studio"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_extract_then_concat_render_succeeds[F05_repeated_word_at_join]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 render.py exits 0 on the oracle EDL and writes the cut and timeline.json.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stdout_tail": [
+              "1 seam(s) -> /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F05_repeated_word_at_join/studio/timeline.json",
+              "",
+              "Next: python3 scripts/verify.py --studio /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F05_repeated_word_at_join/studio"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_extract_then_concat_render_succeeds[F06_stitch_head_and_tail]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 render.py exits 0 on the oracle EDL and writes the cut and timeline.json.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stdout_tail": [
+              "1 seam(s) -> /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F06_stitch_head_and_tail/studio/timeline.json",
+              "",
+              "Next: python3 scripts/verify.py --studio /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F06_stitch_head_and_tail/studio"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_extract_then_concat_render_succeeds[F07_short_mid_clause_pause]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 render.py exits 0 on the oracle EDL and writes the cut and timeline.json.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stdout_tail": [
+              "0 seam(s) -> /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F07_short_mid_clause_pause/studio/timeline.json",
+              "",
+              "Next: python3 scripts/verify.py --studio /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F07_short_mid_clause_pause/studio"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_extract_then_concat_render_succeeds[F08_negation_trap]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 render.py exits 0 on the oracle EDL and writes the cut and timeline.json.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stdout_tail": [
+              "0 seam(s) -> /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F08_negation_trap/studio/timeline.json",
+              "",
+              "Next: python3 scripts/verify.py --studio /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F08_negation_trap/studio"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_extract_then_concat_render_succeeds[F09_rotated_phone_footage]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 render.py exits 0 on the oracle EDL and writes the cut and timeline.json.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "stdout_tail": [
+              "0 seam(s) -> /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F09_rotated_phone_footage/studio/timeline.json",
+              "",
+              "Next: python3 scripts/verify.py --studio /private/var/folders/kr/bvb7l70s0n9b2r4lbb9fj4y80000gn/T/pytest-of-abdullah/pytest-623/oracle0/F09_rotated_phone_footage/studio"
+            ]
+          }
+        }
+      ]
+    },
+    "HARD-RULES 5: output-timeline times": {
+      "checks": 27,
+      "passed": 27,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "HARD-RULES.md:31-33",
+        "verify.py DRIFT_LIMIT"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_timeline_out_ranges_contiguous[F01_clean_single_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 out_start/out_end tile the output with no gap or overlap; seams are the joins.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "out_minus_source_span_s": [
+              0.033
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_timeline_out_ranges_contiguous[F02_retake_at_file_boundary]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 out_start/out_end tile the output with no gap or overlap; seams are the joins.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "out_minus_source_span_s": [
+              0.043,
+              0.064
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_timeline_out_ranges_contiguous[F03_false_start_inside_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 out_start/out_end tile the output with no gap or overlap; seams are the joins.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "out_minus_source_span_s": [
+              0.047,
+              0.061
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_timeline_out_ranges_contiguous[F04_fillers_and_dead_air]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 out_start/out_end tile the output with no gap or overlap; seams are the joins.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "out_minus_source_span_s": [
+              0.053,
+              0.015
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_timeline_out_ranges_contiguous[F05_repeated_word_at_join]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 out_start/out_end tile the output with no gap or overlap; seams are the joins.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "out_minus_source_span_s": [
+              0.045,
+              0.045
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_timeline_out_ranges_contiguous[F06_stitch_head_and_tail]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 out_start/out_end tile the output with no gap or overlap; seams are the joins.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "out_minus_source_span_s": [
+              0.045,
+              0.022
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_timeline_out_ranges_contiguous[F07_short_mid_clause_pause]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 out_start/out_end tile the output with no gap or overlap; seams are the joins.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "out_minus_source_span_s": [
+              0.053
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_timeline_out_ranges_contiguous[F08_negation_trap]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 out_start/out_end tile the output with no gap or overlap; seams are the joins.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "out_minus_source_span_s": [
+              0.042
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_timeline_out_ranges_contiguous[F09_rotated_phone_footage]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 out_start/out_end tile the output with no gap or overlap; seams are the joins.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "out_minus_source_span_s": [
+              0.048
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_rule5_mapping_puts_each_phrase_where_timeline_says[F01_clean_single_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 word_start - segment_start + segment_offset lands on the phrase onset in the cut (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "s1",
+                26.0
+              ],
+              [
+                "s2",
+                27.0
+              ],
+              [
+                "s3",
+                25.0
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_rule5_mapping_puts_each_phrase_where_timeline_says[F02_retake_at_file_boundary]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 word_start - segment_start + segment_offset lands on the phrase onset in the cut (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "s1",
+                23.0
+              ],
+              [
+                "s3",
+                30.0
+              ],
+              [
+                "s4",
+                29.0
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_rule5_mapping_puts_each_phrase_where_timeline_says[F03_false_start_inside_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 word_start - segment_start + segment_offset lands on the phrase onset in the cut (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "s1",
+                24.0
+              ],
+              [
+                "s3",
+                46.0
+              ],
+              [
+                "s4",
+                28.0
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_rule5_mapping_puts_each_phrase_where_timeline_says[F04_fillers_and_dead_air]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 word_start - segment_start + segment_offset lands on the phrase onset in the cut (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "s1",
+                25.0
+              ],
+              [
+                "s2",
+                29.0
+              ],
+              [
+                "s3",
+                24.0
+              ],
+              [
+                "s4",
+                26.0
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_rule5_mapping_puts_each_phrase_where_timeline_says[F05_repeated_word_at_join]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 word_start - segment_start + segment_offset lands on the phrase onset in the cut (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "s1",
+                26.0
+              ],
+              [
+                "s3",
+                27.0
+              ],
+              [
+                "s4",
+                25.0
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_rule5_mapping_puts_each_phrase_where_timeline_says[F06_stitch_head_and_tail]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 word_start - segment_start + segment_offset lands on the phrase onset in the cut (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "a1",
+                29.0
+              ],
+              [
+                "b2",
+                26.0
+              ],
+              [
+                "b3",
+                28.0
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_rule5_mapping_puts_each_phrase_where_timeline_says[F07_short_mid_clause_pause]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 word_start - segment_start + segment_offset lands on the phrase onset in the cut (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "s1",
+                26.0
+              ],
+              [
+                "s2",
+                25.0
+              ],
+              [
+                "s3",
+                25.0
+              ],
+              [
+                "s4",
+                24.0
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_rule5_mapping_puts_each_phrase_where_timeline_says[F08_negation_trap]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 word_start - segment_start + segment_offset lands on the phrase onset in the cut (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "s1",
+                25.0
+              ],
+              [
+                "s2",
+                24.0
+              ],
+              [
+                "s3",
+                24.0
+              ],
+              [
+                "s4",
+                27.0
+              ],
+              [
+                "s5",
+                24.0
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_rule5_mapping_puts_each_phrase_where_timeline_says[F09_rotated_phone_footage]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 word_start - segment_start + segment_offset lands on the phrase onset in the cut (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "s1",
+                29.0
+              ],
+              [
+                "s2",
+                29.0
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_predicted_vs_actual_duration_drift_under_150ms[F01_clean_single_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 the cut's real duration is within 150 ms of timeline.json's predicted_duration.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "actual": 8.454667,
+            "predicted": 8.433,
+            "drift_ms": 21.7
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_predicted_vs_actual_duration_drift_under_150ms[F02_retake_at_file_boundary]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 the cut's real duration is within 150 ms of timeline.json's predicted_duration.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "actual": 6.588,
+            "predicted": 6.567,
+            "drift_ms": 21.0
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_predicted_vs_actual_duration_drift_under_150ms[F03_false_start_inside_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 the cut's real duration is within 150 ms of timeline.json's predicted_duration.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "actual": 7.454667,
+            "predicted": 7.433,
+            "drift_ms": 21.7
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_predicted_vs_actual_duration_drift_under_150ms[F04_fillers_and_dead_air]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 the cut's real duration is within 150 ms of timeline.json's predicted_duration.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "actual": 7.154667,
+            "predicted": 7.133,
+            "drift_ms": 21.7
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_predicted_vs_actual_duration_drift_under_150ms[F05_repeated_word_at_join]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 the cut's real duration is within 150 ms of timeline.json's predicted_duration.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "actual": 6.321334,
+            "predicted": 6.3,
+            "drift_ms": 21.3
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_predicted_vs_actual_duration_drift_under_150ms[F06_stitch_head_and_tail]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 the cut's real duration is within 150 ms of timeline.json's predicted_duration.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "actual": 5.488,
+            "predicted": 5.467,
+            "drift_ms": 21.0
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_predicted_vs_actual_duration_drift_under_150ms[F07_short_mid_clause_pause]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 the cut's real duration is within 150 ms of timeline.json's predicted_duration.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "actual": 6.754667,
+            "predicted": 6.733,
+            "drift_ms": 21.7
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_predicted_vs_actual_duration_drift_under_150ms[F08_negation_trap]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 the cut's real duration is within 150 ms of timeline.json's predicted_duration.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "actual": 8.688,
+            "predicted": 8.667,
+            "drift_ms": 21.0
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_predicted_vs_actual_duration_drift_under_150ms[F09_rotated_phone_footage]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 5 \u2014 the cut's real duration is within 150 ms of timeline.json's predicted_duration.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "actual": 5.654667,
+            "predicted": 5.633,
+            "drift_ms": 21.7
+          }
+        }
+      ]
+    },
+    "A/V sync: cut audio equals video": {
+      "checks": 11,
+      "passed": 11,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "HARD-RULES.md:15-17",
+        "HARD-RULES.md:31-33"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_cut_audio_duration_equals_video_duration[F01_clean_single_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2/5 \u2014 the concatenated cut's audio stream lasts as long as its video stream (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "audio_s": 8.421333,
+            "video_s": 8.4,
+            "diff_ms": 21.3
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_cut_audio_duration_equals_video_duration[F02_retake_at_file_boundary]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2/5 \u2014 the concatenated cut's audio stream lasts as long as its video stream (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "audio_s": 6.524667,
+            "video_s": 6.533333,
+            "diff_ms": -8.7
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_cut_audio_duration_equals_video_duration[F03_false_start_inside_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2/5 \u2014 the concatenated cut's audio stream lasts as long as its video stream (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "audio_s": 7.393,
+            "video_s": 7.4,
+            "diff_ms": -7.0
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_cut_audio_duration_equals_video_duration[F04_fillers_and_dead_air]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2/5 \u2014 the concatenated cut's audio stream lasts as long as its video stream (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "audio_s": 7.139667,
+            "video_s": 7.1,
+            "diff_ms": 39.7
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_cut_audio_duration_equals_video_duration[F05_repeated_word_at_join]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2/5 \u2014 the concatenated cut's audio stream lasts as long as its video stream (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "audio_s": 6.276333,
+            "video_s": 6.266667,
+            "diff_ms": 9.7
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_cut_audio_duration_equals_video_duration[F06_stitch_head_and_tail]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2/5 \u2014 the concatenated cut's audio stream lasts as long as its video stream (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "audio_s": 5.466333,
+            "video_s": 5.433333,
+            "diff_ms": 33.0
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_cut_audio_duration_equals_video_duration[F07_short_mid_clause_pause]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2/5 \u2014 the concatenated cut's audio stream lasts as long as its video stream (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "audio_s": 6.701333,
+            "video_s": 6.7,
+            "diff_ms": 1.3
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_cut_audio_duration_equals_video_duration[F08_negation_trap]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2/5 \u2014 the concatenated cut's audio stream lasts as long as its video stream (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "audio_s": 8.646333,
+            "video_s": 8.633333,
+            "diff_ms": 13.0
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_cut_audio_duration_equals_video_duration[F09_rotated_phone_footage]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2/5 \u2014 the concatenated cut's audio stream lasts as long as its video stream (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "audio_s": 5.606333,
+            "video_s": 5.6,
+            "diff_ms": 6.3
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_av_difference_does_not_accumulate_over_segments[1]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 with 3 or 27 concatenated segments, audio and video durations still agree within 50 ms.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "segments": 3,
+            "audio_s": 7.548,
+            "video_s": 7.5,
+            "diff_ms": 48.0
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_av_difference_does_not_accumulate_over_segments[9]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 2 \u2014 with 3 or 27 concatenated segments, audio and video durations still agree within 50 ms.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "segments": 27,
+            "audio_s": 67.814667,
+            "video_s": 67.766678,
+            "diff_ms": 48.0
+          }
+        }
+      ]
+    },
+    "HARD-RULES 7: pad 30-200 ms": {
+      "checks": 12,
+      "passed": 12,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "HARD-RULES.md:35-36"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_applied_inside_30_200ms[F01_clean_single_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 every segment's source range is the EDL range widened by a 30-200 ms pad.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "pads_s": [
+              0.05,
+              0.08
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_applied_inside_30_200ms[F02_retake_at_file_boundary]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 every segment's source range is the EDL range widened by a 30-200 ms pad.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "pads_s": [
+              0.05,
+              0.08,
+              0.05,
+              0.08
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_applied_inside_30_200ms[F03_false_start_inside_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 every segment's source range is the EDL range widened by a 30-200 ms pad.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "pads_s": [
+              0.05,
+              0.08,
+              0.05,
+              0.08
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_applied_inside_30_200ms[F04_fillers_and_dead_air]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 every segment's source range is the EDL range widened by a 30-200 ms pad.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "pads_s": [
+              0.05,
+              0.08,
+              0.05,
+              0.08
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_applied_inside_30_200ms[F05_repeated_word_at_join]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 every segment's source range is the EDL range widened by a 30-200 ms pad.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "pads_s": [
+              0.05,
+              0.08,
+              0.05,
+              0.08
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_applied_inside_30_200ms[F06_stitch_head_and_tail]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 every segment's source range is the EDL range widened by a 30-200 ms pad.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "pads_s": [
+              0.05,
+              0.08,
+              0.05,
+              0.08
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_applied_inside_30_200ms[F07_short_mid_clause_pause]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 every segment's source range is the EDL range widened by a 30-200 ms pad.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "pads_s": [
+              0.05,
+              0.08
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_applied_inside_30_200ms[F08_negation_trap]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 every segment's source range is the EDL range widened by a 30-200 ms pad.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "pads_s": [
+              0.05,
+              0.08
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_applied_inside_30_200ms[F09_rotated_phone_footage]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 every segment's source range is the EDL range widened by a 30-200 ms pad.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "pads_s": [
+              0.05,
+              0.08
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_outside_window_is_clamped[0.0-0.5-0.03-0.2]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 an EDL pad outside 30-200 ms is clamped into the window, not used as written.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "applied_pad_s": [
+              0.03,
+              0.2
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_outside_window_is_clamped[0.005-0.25-0.03-0.2]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 an EDL pad outside 30-200 ms is clamped into the window, not used as written.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "applied_pad_s": [
+              0.03,
+              0.2
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_pad_outside_window_is_clamped[0.1-0.1-0.1-0.1]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 7 \u2014 an EDL pad outside 30-200 ms is clamped into the window, not used as written.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "applied_pad_s": [
+              0.1,
+              0.1
+            ]
+          }
+        }
+      ]
+    },
+    "HARD-RULES 3: 30 ms fade at every boundary": {
+      "checks": 10,
+      "passed": 10,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "HARD-RULES.md:19-20",
+        "verify.py POP_MARGIN_DB"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_fade_30ms_present_at_every_segment_edge",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 \u2014 each segment's first and last 3 ms sit well below the speech just inside the 30 ms fade.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "edge_drop_db": [
+              74.9,
+              50.8,
+              53.5,
+              "inf"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_fade_probe_detects_a_missing_fade",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 control \u2014 the same mid-word cut without afade fails the edge probe, so the probe is sensitive.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "edge_drop_db_without_fade": 3.0
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_no_peak_spike_at_midword_seam",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 \u2014 at a mid-speech seam the peak is not POP_MARGIN_DB above both neighbours.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "seams": [
+              {
+                "at": 1.1,
+                "seam_db": -16.0,
+                "before_db": -6.3,
+                "after_db": -6.0
+              }
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_no_peak_spike_at_oracle_seams[F02_retake_at_file_boundary]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 \u2014 no oracle seam's peak exceeds both neighbours by POP_MARGIN_DB.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "seams": [
+              {
+                "at": 2.233,
+                "seam_db": -91.0,
+                "before_db": -5.8,
+                "after_db": -8.4
+              }
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_no_peak_spike_at_oracle_seams[F03_false_start_inside_take]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 \u2014 no oracle seam's peak exceeds both neighbours by POP_MARGIN_DB.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "seams": [
+              {
+                "at": 2.667,
+                "seam_db": -91.0,
+                "before_db": -7.7,
+                "after_db": -8.6
+              }
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_no_peak_spike_at_oracle_seams[F04_fillers_and_dead_air]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 \u2014 no oracle seam's peak exceeds both neighbours by POP_MARGIN_DB.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "seams": [
+              {
+                "at": 3.933,
+                "seam_db": -90.3,
+                "before_db": -9.5,
+                "after_db": -7.9
+              }
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_no_peak_spike_at_oracle_seams[F05_repeated_word_at_join]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 \u2014 no oracle seam's peak exceeds both neighbours by POP_MARGIN_DB.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "seams": [
+              {
+                "at": 1.8,
+                "seam_db": -91.0,
+                "before_db": -6.7,
+                "after_db": -6.2
+              }
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_no_peak_spike_at_oracle_seams[F06_stitch_head_and_tail]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 \u2014 no oracle seam's peak exceeds both neighbours by POP_MARGIN_DB.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "seams": [
+              {
+                "at": 1.8,
+                "seam_db": -91.0,
+                "before_db": -8.4,
+                "after_db": -7.4
+              }
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_peak_db_flags_click_at_seam",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 \u2014 a deliberate 2 ms click at a seam reads POP_MARGIN_DB above both neighbours.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "seam_before_after_db": [
+              -0.4,
+              -20.0,
+              -20.0
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_peak_db_quiet_on_clean_seam",
+          "outcome": "passed",
+          "doc": "HARD-RULES 3 control \u2014 the same audio without the click is not flagged.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "seam_before_after_db": [
+              -23.9,
+              -20.0,
+              -20.0
+            ]
+          }
+        }
+      ]
+    },
+    "HARD-RULES 9c: speed in the render, -ss/-t before -i": {
+      "checks": 4,
+      "passed": 3,
+      "failed": 0,
+      "xfailed": 1,
+      "skipped": 0,
+      "cites": [
+        "HARD-RULES.md:59-65",
+        "HARD-RULES.md:31-33"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_speed_trap_not_sprung_segment_is_span_over_speed",
+          "outcome": "passed",
+          "doc": "HARD-RULES 9c \u2014 at 1.2x the segment lasts ~source_span/1.2, not source_span: -t did not cancel the speed.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "source_span": 8.4,
+            "expected": 7.0,
+            "video_s": 7.066667,
+            "audio_s": 7.004812
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_sped_segment_audio_video_and_timeline_agree_within_50ms",
+          "outcome": "xfailed",
+          "doc": "HARD-RULES 9c \u2014 a 1.2x segment's audio, video and timeline duration all equal source_span/1.2 (\u00b150 ms).",
+          "error": "tests/evals/test_eval_render.py:275: AssertionError",
+          "known_defect": "known skill defect B1: see evals/FINDINGS.md",
+          "metrics": {
+            "expected_s": 7.0,
+            "video_s": 7.066667,
+            "audio_s": 7.004812,
+            "timeline_s": 7.067,
+            "errors_ms": {
+              "video_s": 66.7,
+              "audio_s": 4.8,
+              "timeline_s": 67.0
+            }
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_sped_multi_segment_offsets_divided_by_speed",
+          "outcome": "passed",
+          "doc": "HARD-RULES 9c \u2014 in a 9-segment 1.2x cut, (offset / speed) + out_start lands on every phrase onset (\u00b150 ms).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "onset_error_ms": [
+              [
+                "s1",
+                14.3
+              ],
+              [
+                "s2",
+                12.3
+              ],
+              [
+                "s3",
+                7.3
+              ],
+              [
+                "s1",
+                14.3
+              ],
+              [
+                "s2",
+                12.3
+              ],
+              [
+                "s3",
+                8.3
+              ],
+              [
+                "s1",
+                13.3
+              ],
+              [
+                "s2",
+                12.3
+              ],
+              [
+                "s3",
+                8.3
+              ]
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_render.py::test_speed_trap_control_t_after_input_cancels_speed",
+          "outcome": "passed",
+          "doc": "HARD-RULES 9c control \u2014 with -t after -i a 1.2x encode is NOT shortened, so the trap test can fail.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "trap_duration": 3.0,
+            "sped_would_be": 2.5
+          }
+        }
+      ]
+    },
+    "HARD-RULES 14: never write into the skill directory": {
+      "checks": 3,
+      "passed": 2,
+      "failed": 0,
+      "xfailed": 1,
+      "skipped": 0,
+      "cites": [
+        "HARD-RULES.md:98-99"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_rule14.py::test_render_and_pack_succeed_in_studio",
+          "outcome": "passed",
+          "doc": "HARD-RULES 14 \u2014 render.py and pack.py, run from the skill dir, write cut, timeline and takes.md into the studio.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "studio_files": [
+              "cut.mp4",
+              "edl.json",
+              "takes.md",
+              "timeline.json",
+              "transcripts/take1.verbatim.json",
+              "transcripts/take2.verbatim.json"
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_rule14.py::test_skill_directory_byte_identical_after_render_and_pack",
+          "outcome": "xfailed",
+          "doc": "HARD-RULES 14 \u2014 no file in the skill directory is added, removed or changed by render + pack.",
+          "error": "tests/evals/test_eval_rule14.py:70: AssertionError",
+          "known_defect": "known skill defect B6: see evals/FINDINGS.md",
+          "metrics": {
+            "added": [
+              "scripts/__pycache__/media.cpython-312.pyc"
+            ],
+            "removed": [],
+            "changed": []
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_rule14.py::test_skill_sources_unchanged_ignoring_bytecode_cache",
+          "outcome": "passed",
+          "doc": "HARD-RULES 14 \u2014 excluding Python's own __pycache__, the skill directory is byte-identical.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "added": [],
+            "removed": [],
+            "changed": []
+          }
+        }
+      ]
+    },
+    "cutting.md: silence gaps are the cut candidates": {
+      "checks": 4,
+      "passed": 4,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "rules/cutting.md:32-41",
+        "HARD-RULES 18"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_silences.py::test_cut_candidates_precision_at_default",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:32 \u2014 every gap silences.py reports at -32dB/0.30s is a real golden gap.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "noise": "-32dB",
+            "min_dur": 0.3,
+            "detected": 48,
+            "eligible_golden": 48,
+            "all_golden": 49,
+            "matched": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "recall_all_gaps": 0.9796,
+            "boundary_mae_ms": 3.12
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_silences.py::test_cut_candidates_recall_at_default",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:32 \u2014 every golden gap at least 0.30s long is found at -32dB/0.30s.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "noise": "-32dB",
+            "min_dur": 0.3,
+            "detected": 48,
+            "eligible_golden": 48,
+            "all_golden": 49,
+            "matched": 48,
+            "precision": 1.0,
+            "recall": 1.0,
+            "recall_all_gaps": 0.9796,
+            "boundary_mae_ms": 3.12,
+            "missed_eligible": []
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_silences.py::test_cross_check_edges_against_silence_boundary_error",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:40 \u2014 gap edges from the waveform sit within 50 ms of the golden edges on average.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "boundary_mae_ms": 3.12,
+            "boundary_max_ms": 9.0
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_silences.py::test_noise_threshold_sweep_table",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:32 \u2014 precision/recall/boundary error at -26, -32 and -38 dB (d=0.30s).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "sweep": [
+              {
+                "noise": "-26dB",
+                "min_dur": 0.3,
+                "detected": 48,
+                "eligible_golden": 48,
+                "all_golden": 49,
+                "matched": 48,
+                "precision": 1.0,
+                "recall": 1.0,
+                "recall_all_gaps": 0.9796,
+                "boundary_mae_ms": 6.77
+              },
+              {
+                "noise": "-32dB",
+                "min_dur": 0.3,
+                "detected": 48,
+                "eligible_golden": 48,
+                "all_golden": 49,
+                "matched": 48,
+                "precision": 1.0,
+                "recall": 1.0,
+                "recall_all_gaps": 0.9796,
+                "boundary_mae_ms": 3.12
+              },
+              {
+                "noise": "-38dB",
+                "min_dur": 0.3,
+                "detected": 48,
+                "eligible_golden": 48,
+                "all_golden": 49,
+                "matched": 48,
+                "precision": 1.0,
+                "recall": 1.0,
+                "recall_all_gaps": 0.9796,
+                "boundary_mae_ms": 2.02
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cutting.md: gap verdict table": {
+      "checks": 2,
+      "passed": 2,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "rules/cutting.md:34-38",
+        "rules/cutting.md:38",
+        "HARD-RULES 6"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_silences.py::test_gap_verdict_label_matches_cutting_table",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:34-38 \u2014 clean >= 0.40s, usable 0.15-0.40s, unsafe < 0.15s, per matched gap.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "labelled": 48,
+            "mismatched": []
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_silences.py::test_mid_clause_pause_labelled_unsafe_when_detectable",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:38 \u2014 F07's 0.12s mid-clause pause is reported 'unsafe' once min_dur admits it.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "golden": {
+              "start": 3.535,
+              "end": 3.655,
+              "duration": 0.12,
+              "source": "take1.mp4"
+            },
+            "at_min_0.10": [
+              {
+                "start": 3.529,
+                "end": 3.658,
+                "duration": 0.129,
+                "quality": "unsafe"
+              }
+            ],
+            "at_default_min_0.30": []
+          }
+        }
+      ]
+    },
+    "HARD-RULES 11: audibility by differencing": {
+      "checks": 6,
+      "passed": 6,
+      "failed": 0,
+      "xfailed": 0,
+      "skipped": 0,
+      "cites": [
+        "HARD-RULES.md:83-96",
+        "rules/sound.md:39-58",
+        "scripts/sound.py inspect"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_sound.py::test_attenuation_measured_on_sting_free_speech",
+          "outcome": "passed",
+          "doc": "rules/sound.md:48-50 \u2014 the 2.5 dB the master attenuates the voice by is recovered within 1 dB.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "attenuation_db": 2.55
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_sound.py::test_differencing_recovers_known_lift[3.0]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 11 \u2014 master+attenuation minus voice-only cut recovers a planted +3/+6 dB lift within 1 dB.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "planted_db": 3.0,
+            "measured_db": 3.05,
+            "error_db": 0.05
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_sound.py::test_differencing_recovers_known_lift[6.0]",
+          "outcome": "passed",
+          "doc": "HARD-RULES 11 \u2014 master+attenuation minus voice-only cut recovers a planted +3/+6 dB lift within 1 dB.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "planted_db": 6.0,
+            "measured_db": 6.05,
+            "error_db": 0.05
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_sound.py::test_sting_outside_played_window_flagged_inaudible",
+          "outcome": "passed",
+          "doc": "HARD-RULES 11 \u2014 a sting whose transient falls outside the played window measures under +1 dB and is flagged.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "measured_db": 0.45,
+            "inaudible": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_sound.py::test_lift_is_never_negative_after_attenuation_correction",
+          "outcome": "passed",
+          "doc": "rules/sound.md:57-58 \u2014 with the attenuation applied no lift is negative (beyond the 1 dB tolerance).",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "lifts_db": {
+              "2.0": 3.05,
+              "5.0": 6.05,
+              "8.0": 0.45
+            }
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_sound.py::test_sound_inspect_flags_truncated_asset",
+          "outcome": "passed",
+          "doc": "HARD-RULES 11 \u2014 `sound.py inspect --window 0.4` reports the riser's peak outside the played window.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "exit": 2,
+            "stdout": [
+              "    extend the window to 0.85s, or trim the tail:",
+              "    ffmpeg -sseof -0.75 -i riser.wav -af \"afade=t=in:st=0:d=0.1\" riser-swell.wav",
+              "",
+              "1 of 1 file(s) need attention: riser.wav"
+            ]
+          }
+        }
+      ]
+    },
+    "cutting.md: repeated words across a join": {
+      "checks": 33,
+      "passed": 29,
+      "failed": 0,
+      "xfailed": 4,
+      "skipped": 0,
+      "cites": [
+        "rules/cutting.md:106-121",
+        "HARD-RULES 12"
+      ],
+      "tests": [
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_precision",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:108-119 \u2014 every adjacent repeat repeated_runs() reports was planted.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 3,
+            "precision": 1.0,
+            "false_positives": []
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_recall",
+          "outcome": "xfailed",
+          "doc": "rules/cutting.md:108-111 \u2014 stutters, phrase and whole-sentence repeats are all reported.",
+          "error": "tests/evals/test_eval_verify.py:66: AssertionError",
+          "known_defect": "known skill defect B2-B4: see evals/FINDINGS.md",
+          "metrics": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 3,
+            "recall": 0.8571,
+            "missed": [
+              {
+                "id": "single_letter_i",
+                "kind": "stutter",
+                "defect": true,
+                "want": [
+                  "i"
+                ],
+                "got": [],
+                "ok": false
+              },
+              {
+                "id": "sentence_16",
+                "kind": "sentence",
+                "defect": true,
+                "want": [
+                  "every single caption has to follow the voice or the whole edit feels wrong to people"
+                ],
+                "got": [],
+                "ok": false
+              },
+              {
+                "id": "two_separate",
+                "kind": "phrase",
+                "defect": true,
+                "want": [
+                  "is",
+                  "this tool"
+                ],
+                "got": [
+                  "this tool"
+                ],
+                "ok": false
+              }
+            ]
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[so_so_join]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "Captions matter more than music. So. So the first thing to fix",
+            "want": [
+              "so"
+            ],
+            "got": [
+              "so"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[the_the]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "open the the transcript and read it",
+            "want": [
+              "the"
+            ],
+            "got": [
+              "the"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[and_and]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "and and then you cut",
+            "want": [
+              "and"
+            ],
+            "got": [
+              "and"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[case_insensitive]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "We We should start",
+            "want": [
+              "we"
+            ],
+            "got": [
+              "we"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[apostrophe]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "don't don't upload it",
+            "want": [
+              "dont"
+            ],
+            "got": [
+              "dont"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[triple]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "go go go",
+            "want": [
+              "go"
+            ],
+            "got": [
+              "go"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[single_letter_i]",
+          "outcome": "xfailed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": "tests/evals/test_eval_verify.py:81: AssertionError",
+          "known_defect": "known skill defect B3: see evals/FINDINGS.md",
+          "metrics": {
+            "text": "I I think this works",
+            "want": [
+              "i"
+            ],
+            "got": [],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[wants_wants]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "that the viewer wants wants answered",
+            "want": [
+              "wants"
+            ],
+            "got": [
+              "wants"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[two_gram]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "this tool this tool saves time",
+            "want": [
+              "this tool"
+            ],
+            "got": [
+              "this tool"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[three_gram]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "the best hook the best hook asks a question",
+            "want": [
+              "the best hook"
+            ],
+            "got": [
+              "the best hook"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[sentence]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "Start every video with one. Start every video with one.",
+            "want": [
+              "start every video with one"
+            ],
+            "got": [
+              "start every video with one"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[sentence_9]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "That is the whole trick and it always works well. That is the whole trick and it always works well.",
+            "want": [
+              "that is the whole trick and it always works well"
+            ],
+            "got": [
+              "that is the whole trick and it always works well"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[sentence_16]",
+          "outcome": "xfailed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": "tests/evals/test_eval_verify.py:81: AssertionError",
+          "known_defect": "known skill defect B4: see evals/FINDINGS.md",
+          "metrics": {
+            "text": "every single caption has to follow the voice or the whole edit feels wrong to people. every single caption has to follow the voice or the whole edit feels wrong to people.",
+            "want": [
+              "every single caption has to follow the voice or the whole edit feels wrong to people"
+            ],
+            "got": [],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[two_separate]",
+          "outcome": "xfailed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": "tests/evals/test_eval_verify.py:81: AssertionError",
+          "known_defect": "known skill defect B2: see evals/FINDINGS.md",
+          "metrics": {
+            "text": "this tool this tool is is great",
+            "want": [
+              "this tool",
+              "is"
+            ],
+            "got": [
+              "this tool"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[segment_tokens]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": [
+              "Record every line twice",
+              "Record every line twice and keep it"
+            ],
+            "want": [
+              "record every line twice"
+            ],
+            "got": [
+              "record every line twice"
+            ],
+            "defect": true
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[that_that]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "I know that that is true",
+            "want": [
+              "that"
+            ],
+            "got": [
+              "that"
+            ],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[had_had]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "she had had enough by then",
+            "want": [
+              "had"
+            ],
+            "got": [
+              "had"
+            ],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[is_is]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "what it is is a habit",
+            "want": [
+              "is"
+            ],
+            "got": [
+              "is"
+            ],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[very_very]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "it is very very fast",
+            "want": [
+              "very"
+            ],
+            "got": [
+              "very"
+            ],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[clean_sentence]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "Most people edit their videos far too slowly.",
+            "want": [],
+            "got": [],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[non_adjacent]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "the cat and the dog and the bird",
+            "want": [],
+            "got": [],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[separated_phrase]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "this tool is great and this tool is fast",
+            "want": [],
+            "got": [],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[negation]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "Uploading your raw footage to a random website is not safe.",
+            "want": [],
+            "got": [],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[single_letter_a]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "a a b",
+            "want": [],
+            "got": [],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[punctuation_only]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "Wait , what ? Really .",
+            "want": [],
+            "got": [],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[near_repeat]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "edit edits edited",
+            "want": [],
+            "got": [],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[empty]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "",
+            "want": [],
+            "got": [],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_repeated_runs_case[alternating]",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 per case, the reported repeats equal the planted adjacent repeats.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "text": "yes no yes no maybe",
+            "want": [
+              "yes no"
+            ],
+            "got": [
+              "yes no"
+            ],
+            "defect": false
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_grammatical_doubles_are_surfaced_not_hidden",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:117-120 \u2014 'that that' is flagged mechanically; the editor decides, the detector does not.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "flagged": {
+              "that_that": [
+                "that"
+              ],
+              "had_had": [
+                "had"
+              ],
+              "is_is": [
+                "is"
+              ],
+              "very_very": [
+                "very"
+              ],
+              "alternating": [
+                "yes no"
+              ]
+            },
+            "non_defect_flags": 5,
+            "defect_level_precision_note": "grammatical doubles count as non-defects here"
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_verify_main_clean_on_oracle_f05",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:108 \u2014 verify.py (ASR mocked from golden) finds no repeat or pop in the F05 oracle cut.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "exit": 0,
+            "problems": []
+          }
+        },
+        {
+          "nodeid": "tests/evals/test_eval_verify.py::test_verify_main_flags_so_so_when_stray_word_kept",
+          "outcome": "passed",
+          "doc": "rules/cutting.md:108 \u2014 keeping take1's stray 'So.' makes verify.py report 'so' at the seam.",
+          "error": null,
+          "known_defect": null,
+          "metrics": {
+            "exit": 2,
+            "problems": [
+              "seam 0 at 2.83s repeats: so"
+            ],
+            "repeated": [
+              [
+                "so"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
