@@ -9,10 +9,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7.0"]
+dev = ["pytest>=7.0", "opencv-python-headless>=4.8"]
 
 [tool.uv]
 package = false
+
+# Scripts run from scripts/, nothing is packaged; this lets
+# `pip install -e ".[dev]"` install the dependencies only.
+[tool.setuptools]
+packages = []
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

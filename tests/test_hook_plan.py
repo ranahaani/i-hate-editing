@@ -12,6 +12,11 @@ sys.path.insert(0, str(ROOT / "templates" / "hook"))
 import headline  # noqa: E402
 import hook_plan as hp  # noqa: E402
 
+needs_font = pytest.mark.skipif(
+    not headline.DEFAULT_FONT_FILE.exists(),
+    reason=f"needs the hook font at {headline.DEFAULT_FONT_FILE}",
+)
+
 MANIFEST = {"entities": {"anthropic": {"file": "anthropic.png", "stands_for": "Anthropic / Claude",
                                        "registered_by": "user", "licence": "unknown", "use": "chip"}}}
 OK = {"ok": True, "failed": [], "metrics": {"sharpness": 500}}
@@ -210,12 +215,14 @@ def zone(name, h, y=100, w=864, tier="safe"):
             "intrudes_header": tier == "header"}
 
 
+@needs_font
 def test_min_cap_is_about_110_and_font_follows_cap_height():
     m = headline.font_metrics()
     assert headline.cap_height_px(160, m) == pytest.approx(110, abs=1)
     assert hp.MIN_CAP_PX == 110 and hp.ACCEPT_CAP_PX < hp.MIN_CAP_PX
 
 
+@needs_font
 def test_largest_font_is_the_boundary_of_fit():
     z = {"x": 54, "y": 100, "w": 864, "h": 313}
     lines, claim = ["LIMIT", "HIT NOW"], 0
@@ -227,6 +234,7 @@ def test_largest_font_is_the_boundary_of_fit():
     assert w2 > aw * headline.FIT_SLACK or h2 > ah
 
 
+@needs_font
 def test_taller_zone_gets_the_larger_type_and_a_cramped_one_gets_none():
     big = hp.search_design(hp.headline_candidates("x", override="LIMIT HIT NOW"),
                            [zone("above", 239)], frozenset(), headline.font_metrics())[0]
@@ -236,6 +244,7 @@ def test_taller_zone_gets_the_larger_type_and_a_cramped_one_gets_none():
     assert none is None and trace[-1]["best_seen"]["cap_px"] < hp.ACCEPT_CAP_PX
 
 
+@needs_font
 def test_next_zone_is_tried_when_the_first_cannot_hold_the_minimum():
     cands = hp.headline_candidates("x", override="LIMIT HIT NOW")
     d, trace = hp.search_design(cands, [zone("above", 173), zone("above_header", 313, tier="header")],
@@ -244,6 +253,7 @@ def test_next_zone_is_tried_when_the_first_cannot_hold_the_minimum():
     assert trace[0]["result"] == "rejected" and trace[0]["zone"] == "above"
 
 
+@needs_font
 def test_reflow_to_fewer_words_when_four_words_cannot_reach_the_minimum():
     cands = hp.headline_candidates("Imagine you hit your Claude limit mid-work and your session is gone",
                                    frozenset({"claude"}))
@@ -256,12 +266,14 @@ def test_reflow_to_fewer_words_when_four_words_cannot_reach_the_minimum():
                             thresholds=(hp.ACCEPT_CAP_PX,))[0] is None
 
 
+@needs_font
 def test_min_floor_is_enforced_never_returns_small_type():
     cands = hp.headline_candidates("x", override="SESSION IS GONE")
     d, _ = hp.search_design(cands, [zone("z", 120)], frozenset(), headline.font_metrics())
     assert d is None or d["cap_px"] >= hp.ACCEPT_CAP_PX
 
 
+@needs_font
 def test_tighten_recomputes_the_font_on_the_final_box():
     m = headline.font_metrics()
     d, _ = hp.search_design(hp.headline_candidates("x", override="LIMIT HIT NOW"),
@@ -284,6 +296,7 @@ def test_union_box():
 
 # ------------------------------------------- entrance geometry (headline.py)
 
+@needs_font
 def test_entrance_never_crosses_the_mark_and_overshoot_is_clamped(tmp_path):
     svg = tmp_path / "m.svg"
     svg.write_text("<svg xmlns='http://www.w3.org/2000/svg'/>")
@@ -297,6 +310,7 @@ def test_entrance_never_crosses_the_mark_and_overshoot_is_clamped(tmp_path):
     assert frag["mark"]["diameter"] == 120
 
 
+@needs_font
 def test_font_metrics_read_real_widths():
     m = headline.font_metrics()
     assert m.cap_em == pytest.approx(0.688)

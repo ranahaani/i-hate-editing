@@ -9,6 +9,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "templates" / "hook
 
 import headline  # noqa: E402
 
+needs_font = pytest.mark.skipif(
+    not headline.DEFAULT_FONT_FILE.exists(),
+    reason=f"needs the hook font at {headline.DEFAULT_FONT_FILE}",
+)
+
 ZONE = {"x": 54, "y": 288, "w": 864, "h": 166}
 FACE = {"x": 389, "y": 695, "w": 452, "h": 575}
 SHATTER_ZONE = {"x": 90, "y": 1300, "w": 900, "h": 230}
@@ -157,6 +162,7 @@ def test_hold_shorter_than_the_dwell_floor_is_refused():
     headline.validate_timing(0.1, 3.2)
 
 
+@needs_font
 def test_mark_is_sized_from_the_cap_height_and_never_under_a_readable_face():
     cap = headline.cap_height_px(150)
     assert headline.mark_for_font(150) == round(cap * headline.MARK_CAP_RATIO)
@@ -193,6 +199,7 @@ def test_build_refuses_without_an_assets_dir(tmp_path):
                        {"mode": "logo", "src": str(svg)}, 0.08, 3.2, ZONE)
 
 
+@needs_font
 def test_build_returns_the_shatter_shape_and_track_50(tmp_path):
     svg = tmp_path / "m.svg"
     svg.write_text("<svg xmlns='http://www.w3.org/2000/svg'/>")

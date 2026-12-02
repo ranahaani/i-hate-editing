@@ -9,6 +9,7 @@ studio/
 *.mp3
 .env
 .venv/
+*.egg-info/
 
 # per-user assets: face photos with uncleared licences, and the icon fetch cache
 # (index.json stores absolute local paths)
