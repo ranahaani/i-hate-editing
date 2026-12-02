@@ -1,6 +1,7 @@
 """Score every agent recording and write evals/reports/agent_latest.json.
 
     python -m evals.score_run [--out evals/reports/agent_latest.json]
+    python -m evals.score_run --replay   # CI: re-score committed recordings -> agent_replay.json
 
 For each evals/recordings/<fixture>/<run>.json: score_edl.score on the EDL the
 agent wrote, pass/fail per metric against thresholds.yaml, then per fixture
@@ -20,6 +21,7 @@ from evals.score_edl import METRICS, failing, load_thresholds, score
 
 RECORDINGS = G.ROOT / "evals" / "recordings"
 REPORT = G.ROOT / "evals" / "reports" / "agent_latest.json"
+REPLAY_REPORT = G.ROOT / "evals" / "reports" / "agent_replay.json"
 
 
 def recordings(root=RECORDINGS):
@@ -70,6 +72,8 @@ def run_row(path, rec, scored):
             "wall_clock_s": rec.get("wall_clock_s"), "result_subtype": rec.get("result_subtype"),
             "timed_out": rec.get("timed_out"), "agent_model": rec.get("agent_model"),
             "cut_duration_s": rec.get("cut_duration_s"),
+            "skill_sha256": rec.get("skill_sha256"),
+            "task_prompt_sha256": rec.get("task_prompt_sha256"),
             "ground_truth_refs": (rec.get("skill_paths") or {}).get("ground_truth_refs"),
             "real_skill_refs": (rec.get("skill_paths") or {}).get("real_skill_refs"),
             "stage_seconds": {k: v["total_seconds"] for k, v in (rec.get("stage_timings") or {}).items()}}
@@ -127,8 +131,13 @@ def build(paths, thresholds):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--recordings", type=Path, default=RECORDINGS)
-    ap.add_argument("--out", type=Path, default=REPORT)
+    ap.add_argument("--out", type=Path, default=None,
+                    help=f"default {REPORT.name}, or {REPLAY_REPORT.name} with --replay")
+    ap.add_argument("--replay", action="store_true",
+                    help="CI mode: score the committed recordings only (this module never calls the "
+                         "agent) and leave the committed agent_latest.json untouched")
     args = ap.parse_args(argv)
+    args.out = args.out or (REPLAY_REPORT if args.replay else REPORT)
     paths = recordings(args.recordings)
     if not paths:
         print(f"no recordings under {args.recordings}", file=sys.stderr)

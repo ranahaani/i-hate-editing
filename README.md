@@ -291,6 +291,56 @@ Agent instructions: [`SKILL.md`](./SKILL.md). Threat model: [`SECURITY.md`](./SE
 - Proof capture needs Chromium. Skip it if face + captions is enough.
 - First Whisper download is roughly 0.5–3 GB, depending on language and hardware.
 
+## Evals
+
+CI (`.github/workflows/evals.yml`) runs on every change to `scripts/`, `rules/`,
+`SKILL.md`, `HARD-RULES.md`, `evals/` or `tests/`.
+
+**What is measured**
+
+| Layer | How | Pass criteria |
+|---|---|---|
+| Deterministic | `pytest tests/evals`: the scripts run on synthetic fixtures with known word timings (`evals/fixtures/`). Covers HARD-RULES 2, 3, 5, 7, 9c, 9d, 11, 14, A/V sync, and the cutting.md gap and seam checks. Report: `evals/reports/deterministic.json` | No failed or skipped check. Known skill defects are strict `xfail`s, listed in `evals/FINDINGS.md` |
+| Agent cut | The full skill run headless by Claude Code on fixtures F01-F09; the EDL it writes is scored against golden cuts (take choice, must-keep and must-remove recall, forbidden fragments, edges on silence, negation traps, seam repeats, padding, duration bounds) | Every gated metric in `evals/thresholds.yaml`, for every recorded run |
+| Freshness | Each recording stores `skill_sha256` (SKILL.md, HARD-RULES.md, rules/*.md) and `task_prompt_sha256` | Both match the current text |
+
+`python -m evals.gate` combines the three and writes a Markdown table to the job summary.
+
+**What is NOT measured**
+
+- Visual quality: framing, grade, caption look, motion. Fixtures are black frames.
+- Remotion scenes and HyperFrames compositions.
+- Adobe Podcast Enhance (needs a signed-in browser).
+- Image generation (`gen_image.py`).
+- Hooks, sound placement, proof capture, thumbnails and post copy.
+
+**The replay limit.** CI never calls the agent. It re-scores the committed
+recordings in `evals/recordings/` with `python -m evals.score_run --replay`. A
+green gate means "the last recorded runs, made with exactly this skill text,
+met the thresholds". It does not show that a new run would pass: the agent is
+not deterministic and each fixture currently has one recorded run. Changes to
+`scripts/` are covered by the deterministic layer only, because the recordings
+store the EDL, not a re-run of the scripts. Any edit to SKILL.md, HARD-RULES.md,
+`rules/*.md` or `evals/task_prompt.md` fails the gate with
+`skill text changed: re-record ...` until the runs are re-recorded.
+
+**Re-record** (uses your Claude Code login; about $0.43-0.56 per fixture per
+run in the recorded runs, see `evals/reports/agent_latest.json`):
+
+```bash
+uv sync --extra dev
+for f in F01 F02 F03 F04 F05 F06 F07 F08 F09; do
+  uv run python -m evals.run_agent $f --max-budget-usd 3
+done
+uv run python -m evals.score_run          # updates evals/reports/agent_latest.json
+uv run pytest tests/evals && uv run python -m evals.score_run --replay && uv run python -m evals.gate
+```
+
+Delete the stale recordings in `evals/recordings/<fixture>/` before committing,
+or the gate fails on them. The `eval judge` job re-scores cached judge results
+in `evals/judge_cache/` when the judge secret exists. On fork PRs it prints
+`judge skipped: no secrets` and claims nothing.
+
 ## Contributing
 
 Best PR is a rule: what failed, what it cost, what you will never do again. Add

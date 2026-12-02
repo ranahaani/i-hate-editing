@@ -1,0 +1,86 @@
+name: Evals
+on:
+  pull_request:
+    paths: &eval_paths
+      - "scripts/**"
+      - "rules/**"
+      - "SKILL.md"
+      - "HARD-RULES.md"
+      - "evals/**"
+      - "tests/**"
+      - ".github/workflows/evals.yml"
+  push:
+    paths: *eval_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: eval gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependencies (uv.lock)
+        run: uv sync --extra dev --frozen --python "$(command -v python)"
+      - name: Deterministic evals
+        run: uv run --no-sync pytest tests/evals -rs
+      - name: Replay agent recordings (no agent call)
+        run: uv run --no-sync python -m evals.score_run --replay
+      - name: Gate
+        run: uv run --no-sync python -m evals.gate --markdown "$GITHUB_STEP_SUMMARY"
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: eval-reports
+          path: evals/reports/
+          if-no-files-found: warn
+
+  judge:
+    name: eval judge
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check for judge secret
+        id: secret
+        env:
+          JUDGE_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$JUDGE_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "judge skipped: no secrets"
+            echo "judge skipped: no secrets (fork PR or secret not set). This is not a pass." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.secret.outputs.present == 'true'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - if: steps.secret.outputs.present == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - if: steps.secret.outputs.present == 'true'
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+      - name: Install dependencies (uv.lock)
+        if: steps.secret.outputs.present == 'true'
+        run: uv sync --extra dev --frozen --python "$(command -v python)"
+      - name: Re-score cached judge results (no judge call)
+        if: steps.secret.outputs.present == 'true'
+        run: uv run --no-sync python -m evals.gate --judge --markdown "$GITHUB_STEP_SUMMARY"

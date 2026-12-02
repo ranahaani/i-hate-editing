@@ -16,3 +16,6 @@ studio/
 # (index.json stores absolute local paths)
 assets/people/
 assets/icons/
+
+# CI replay output of python -m evals.score_run --replay
+evals/reports/agent_replay.json
