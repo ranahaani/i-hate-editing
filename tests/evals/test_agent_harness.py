@@ -54,3 +54,14 @@ def test_skill_hash_is_stable_and_sandbox_hides_answers(tmp_path, monkeypatch):
     names = sorted(p.name for p in box.iterdir())
     assert names == [".claude", "take1.mp4", "take2.mp4"]
     assert (box / ".claude" / "skills" / "i-hate-editing").resolve() == G.ROOT
+
+
+def test_score_record_fails_errored_or_nonzero_runs():
+    from evals import score_run as SR
+    th = {"must_keep_recall": {"min": 1.0}}
+    base = {"fixture": "F02_retake_at_file_boundary", "edl": {"ranges": []}}
+    for extra in ({"is_error": True}, {"exit_code": 1}, {"timed_out": True}):
+        out = SR.score_record({**base, **extra}, th)
+        assert out["pass"] is False and out["failing"] == ["run_failed"], extra
+    assert SR.run_failed({**base, "exit_code": None, "is_error": False}) is False
+    assert SR.run_failed({**base, "exit_code": 0, "is_error": False}) is False

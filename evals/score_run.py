@@ -42,7 +42,19 @@ def as_number(v):
     return float(v) if isinstance(v, (bool, int, float)) else None
 
 
+def run_failed(rec):
+    """Infrastructure/agent failure that must never be scored as a pass.
+
+    exit_code may be None for --recollect records (documented); anything else
+    non-zero, is_error true or a timeout is a failed run (e.g. session limit).
+    """
+    return bool(rec.get("is_error")) or bool(rec.get("timed_out")) \
+        or rec.get("exit_code") not in (None, 0)
+
+
 def score_record(rec, thresholds):
+    if run_failed(rec):
+        return {"metrics": None, "failing": ["run_failed"], "pass": False}
     if not rec.get("edl"):
         return {"metrics": None, "failing": sorted(thresholds), "pass": False}
     metrics = score(rec["edl"], G.FIXTURE_DIR / rec["fixture"])
