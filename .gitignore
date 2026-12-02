@@ -4,6 +4,7 @@ __pycache__/
 studio/
 *.mp4
 !docs/reels/*.mp4
+!evals/fixtures/*/*.mp4
 *.mov
 *.wav
 *.mp3

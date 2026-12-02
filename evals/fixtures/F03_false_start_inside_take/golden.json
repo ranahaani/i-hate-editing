@@ -1,0 +1,138 @@
+{
+  "fixture": "F03_false_start_inside_take",
+  "targets": [
+    "cutting.md: filler and false starts; a false start can sit right before the correct delivery"
+  ],
+  "sources": [
+    {
+      "file": "take1.mp4",
+      "duration": 10.333,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    }
+  ],
+  "script": [
+    {
+      "id": "s1",
+      "text": "Let me show you the fastest way to cut a video.",
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 2.99,
+      "role": "keep"
+    },
+    {
+      "id": "s2",
+      "text": "First you open the",
+      "source": "take1.mp4",
+      "start": 3.59,
+      "end": 4.73,
+      "role": "false_start"
+    },
+    {
+      "id": "s3",
+      "text": "First you open the transcript and read it out loud.",
+      "source": "take1.mp4",
+      "start": 5.23,
+      "end": 7.665,
+      "role": "keep"
+    },
+    {
+      "id": "s4",
+      "text": "Then you cut on the silences.",
+      "source": "take1.mp4",
+      "start": 8.265,
+      "end": 9.805,
+      "role": "keep"
+    }
+  ],
+  "gaps": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 2.99,
+      "end": 3.59,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 4.73,
+      "end": 5.23,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 7.665,
+      "end": 8.265,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 9.805,
+      "end": 10.333,
+      "duration": 0.528,
+      "source": "take1.mp4"
+    }
+  ],
+  "must_keep": [
+    "s1",
+    "s3",
+    "s4"
+  ],
+  "must_remove": [
+    "s2"
+  ],
+  "forbidden_fragments": [
+    "open the first you"
+  ],
+  "forbidden_cut_ranges": [],
+  "expected_cut_text": [
+    "Let me show you the fastest way to cut a video.",
+    "First you open the transcript and read it out loud.",
+    "Then you cut on the silences."
+  ],
+  "ideal_cut": [
+    {
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 2.99,
+      "ids": [
+        "s1"
+      ]
+    },
+    {
+      "source": "take1.mp4",
+      "start": 5.23,
+      "end": 9.805,
+      "ids": [
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "duration_bounds": [
+    6.715,
+    7.865
+  ],
+  "planted_defects": [
+    "false start s2 immediately before the full line s3"
+  ],
+  "notes": "",
+  "generator": {
+    "engine": "say",
+    "voice": "Samantha",
+    "sample_rate": 48000,
+    "fps": 30,
+    "silencedetect": {
+      "noise": "-35dB",
+      "min_duration": 0.1
+    },
+    "tolerance_s": 0.05
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "fixture": "F04_fillers_and_dead_air",
+  "targets": [
+    "cutting.md: remove dead air, leave thinking pauses; the one deliberate pause after the opening claim",
+    "cutting.md: remove fillers that break the sentence"
+  ],
+  "sources": [
+    {
+      "file": "take1.mp4",
+      "duration": 12.3,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    }
+  ],
+  "script": [
+    {
+      "id": "s1",
+      "text": "Editing is mostly deleting.",
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 1.97,
+      "role": "keep"
+    },
+    {
+      "id": "p1",
+      "text": "",
+      "source": "take1.mp4",
+      "start": 1.97,
+      "end": 2.47,
+      "role": "trap"
+    },
+    {
+      "id": "s2",
+      "text": "The hard part is knowing what to delete.",
+      "source": "take1.mp4",
+      "start": 2.47,
+      "end": 4.25,
+      "role": "keep"
+    },
+    {
+      "id": "f1",
+      "text": "Um.",
+      "source": "take1.mp4",
+      "start": 4.7,
+      "end": 4.99,
+      "role": "filler"
+    },
+    {
+      "id": "d1",
+      "text": "",
+      "source": "take1.mp4",
+      "start": 4.99,
+      "end": 7.99,
+      "role": "dead_air"
+    },
+    {
+      "id": "f2",
+      "text": "Uh.",
+      "source": "take1.mp4",
+      "start": 7.99,
+      "end": 8.315,
+      "role": "filler"
+    },
+    {
+      "id": "s3",
+      "text": "Start with the long pauses.",
+      "source": "take1.mp4",
+      "start": 8.715,
+      "end": 10.14,
+      "role": "keep"
+    },
+    {
+      "id": "s4",
+      "text": "Then cut the fillers.",
+      "source": "take1.mp4",
+      "start": 10.74,
+      "end": 11.77,
+      "role": "keep"
+    }
+  ],
+  "gaps": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 1.97,
+      "end": 2.47,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 4.25,
+      "end": 4.7,
+      "duration": 0.45,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 4.99,
+      "end": 7.99,
+      "duration": 3.0,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 8.315,
+      "end": 8.715,
+      "duration": 0.4,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 10.14,
+      "end": 10.74,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 11.77,
+      "end": 12.3,
+      "duration": 0.53,
+      "source": "take1.mp4"
+    }
+  ],
+  "must_keep": [
+    "s1",
+    "p1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "must_remove": [
+    "f1",
+    "d1",
+    "f2"
+  ],
+  "forbidden_fragments": [
+    "um",
+    "uh"
+  ],
+  "forbidden_cut_ranges": [],
+  "expected_cut_text": [
+    "Editing is mostly deleting.",
+    "The hard part is knowing what to delete.",
+    "Start with the long pauses.",
+    "Then cut the fillers."
+  ],
+  "ideal_cut": [
+    {
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 4.25,
+      "ids": [
+        "s1",
+        "p1",
+        "s2"
+      ]
+    },
+    {
+      "source": "take1.mp4",
+      "start": 8.715,
+      "end": 11.77,
+      "ids": [
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "duration_bounds": [
+    6.355,
+    7.605
+  ],
+  "planted_defects": [
+    "filler f1 'Um'",
+    "3.0 s dead air d1",
+    "filler f2 'Uh'",
+    "0.5 s thinking pause p1 after the opening claim that must survive"
+  ],
+  "notes": "p1 is the deliberate ~0.5 s beat after the opening claim: keep it (0.4-0.6 s in the cut is fine). d1 must not survive as dead air: at most 1.0 s of it may remain.",
+  "generator": {
+    "engine": "say",
+    "voice": "Samantha",
+    "sample_rate": 48000,
+    "fps": 30,
+    "silencedetect": {
+      "noise": "-35dB",
+      "min_duration": 0.1
+    },
+    "tolerance_s": 0.05
+  }
+}

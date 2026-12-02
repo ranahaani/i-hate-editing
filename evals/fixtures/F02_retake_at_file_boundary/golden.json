@@ -1,0 +1,153 @@
+{
+  "fixture": "F02_retake_at_file_boundary",
+  "targets": [
+    "cutting.md: expect a retake at every source boundary; keep the last complete attempt"
+  ],
+  "sources": [
+    {
+      "file": "take1.mp4",
+      "duration": 5.267,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    },
+    {
+      "file": "take2.mp4",
+      "duration": 5.167,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    }
+  ],
+  "script": [
+    {
+      "id": "s1",
+      "text": "Today I will show you how captions work.",
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 2.56,
+      "role": "keep"
+    },
+    {
+      "id": "s2",
+      "text": "The secret is that every caption",
+      "source": "take1.mp4",
+      "start": 3.16,
+      "end": 4.76,
+      "role": "retake_discard"
+    },
+    {
+      "id": "s3",
+      "text": "The secret is that every caption follows the voice.",
+      "source": "take2.mp4",
+      "start": 0.5,
+      "end": 3.05,
+      "role": "keep"
+    },
+    {
+      "id": "s4",
+      "text": "That is the whole trick.",
+      "source": "take2.mp4",
+      "start": 3.65,
+      "end": 4.64,
+      "role": "keep"
+    }
+  ],
+  "gaps": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 2.56,
+      "end": 3.16,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 4.76,
+      "end": 5.267,
+      "duration": 0.507,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take2.mp4"
+    },
+    {
+      "start": 3.05,
+      "end": 3.65,
+      "duration": 0.6,
+      "source": "take2.mp4"
+    },
+    {
+      "start": 4.64,
+      "end": 5.167,
+      "duration": 0.527,
+      "source": "take2.mp4"
+    }
+  ],
+  "must_keep": [
+    "s1",
+    "s3",
+    "s4"
+  ],
+  "must_remove": [
+    "s2"
+  ],
+  "forbidden_fragments": [
+    "every caption the secret"
+  ],
+  "forbidden_cut_ranges": [],
+  "expected_cut_text": [
+    "Today I will show you how captions work.",
+    "The secret is that every caption follows the voice.",
+    "That is the whole trick."
+  ],
+  "ideal_cut": [
+    {
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 2.56,
+      "ids": [
+        "s1"
+      ]
+    },
+    {
+      "source": "take2.mp4",
+      "start": 0.5,
+      "end": 4.64,
+      "ids": [
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "duration_bounds": [
+    5.85,
+    7.0
+  ],
+  "planted_defects": [
+    "take1 stops mid-sentence (s2); take2 restarts the same line (s3)"
+  ],
+  "notes": "take1 ends mid-sentence; take2 opens with the full line. Keep s3, drop s2.",
+  "generator": {
+    "engine": "say",
+    "voice": "Samantha",
+    "sample_rate": 48000,
+    "fps": 30,
+    "silencedetect": {
+      "noise": "-35dB",
+      "min_duration": 0.1
+    },
+    "tolerance_s": 0.05
+  }
+}

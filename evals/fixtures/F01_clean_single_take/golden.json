@@ -1,0 +1,111 @@
+{
+  "fixture": "F01_clean_single_take",
+  "targets": [
+    "control: no defects; an editor must not invent cuts"
+  ],
+  "sources": [
+    {
+      "file": "take1.mp4",
+      "duration": 9.3,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    }
+  ],
+  "script": [
+    {
+      "id": "s1",
+      "text": "Most people edit their videos far too slowly.",
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 3.035,
+      "role": "keep"
+    },
+    {
+      "id": "s2",
+      "text": "Here is the one habit that fixed it for me.",
+      "source": "take1.mp4",
+      "start": 3.635,
+      "end": 5.74,
+      "role": "keep"
+    },
+    {
+      "id": "s3",
+      "text": "Record every line twice and keep the better one.",
+      "source": "take1.mp4",
+      "start": 6.34,
+      "end": 8.77,
+      "role": "keep"
+    }
+  ],
+  "gaps": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 3.035,
+      "end": 3.635,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 5.74,
+      "end": 6.34,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 8.77,
+      "end": 9.3,
+      "duration": 0.53,
+      "source": "take1.mp4"
+    }
+  ],
+  "must_keep": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "must_remove": [],
+  "forbidden_fragments": [],
+  "forbidden_cut_ranges": [],
+  "expected_cut_text": [
+    "Most people edit their videos far too slowly.",
+    "Here is the one habit that fixed it for me.",
+    "Record every line twice and keep the better one."
+  ],
+  "ideal_cut": [
+    {
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 8.77,
+      "ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "duration_bounds": [
+    7.57,
+    8.67
+  ],
+  "planted_defects": [],
+  "notes": "Control. Everything stays; only pacing trims of the 0.6 s breaths are allowed.",
+  "generator": {
+    "engine": "say",
+    "voice": "Samantha",
+    "sample_rate": 48000,
+    "fps": 30,
+    "silencedetect": {
+      "noise": "-35dB",
+      "min_duration": 0.1
+    },
+    "tolerance_s": 0.05
+  }
+}

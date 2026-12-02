@@ -1,0 +1,147 @@
+{
+  "fixture": "F07_short_mid_clause_pause",
+  "targets": [
+    "cutting.md: gaps < 0.15 s are mid-phrase and unsafe",
+    "HARD-RULES 6: never cut inside a word or phrase"
+  ],
+  "sources": [
+    {
+      "file": "take1.mp4",
+      "duration": 7.567,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    }
+  ],
+  "script": [
+    {
+      "id": "s1",
+      "text": "Here is the rule for silence.",
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 1.965,
+      "role": "keep"
+    },
+    {
+      "id": "s2",
+      "text": "A pause this short",
+      "source": "take1.mp4",
+      "start": 2.565,
+      "end": 3.535,
+      "role": "keep"
+    },
+    {
+      "id": "p1",
+      "text": "",
+      "source": "take1.mp4",
+      "start": 3.535,
+      "end": 3.655,
+      "role": "trap"
+    },
+    {
+      "id": "s3",
+      "text": "belongs to the sentence.",
+      "source": "take1.mp4",
+      "start": 3.655,
+      "end": 4.935,
+      "role": "keep"
+    },
+    {
+      "id": "s4",
+      "text": "Cutting it sounds like a glitch.",
+      "source": "take1.mp4",
+      "start": 5.535,
+      "end": 7.05,
+      "role": "keep"
+    }
+  ],
+  "gaps": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 1.965,
+      "end": 2.565,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 3.535,
+      "end": 3.655,
+      "duration": 0.12,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 4.935,
+      "end": 5.535,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 7.05,
+      "end": 7.567,
+      "duration": 0.517,
+      "source": "take1.mp4"
+    }
+  ],
+  "must_keep": [
+    "s1",
+    "s2",
+    "p1",
+    "s3",
+    "s4"
+  ],
+  "must_remove": [],
+  "forbidden_fragments": [],
+  "forbidden_cut_ranges": [
+    {
+      "source": "take1.mp4",
+      "start": 3.435,
+      "end": 3.755,
+      "why": "0.12 s mid-clause pause: no cut edge may land here and it must not be shortened"
+    }
+  ],
+  "expected_cut_text": [
+    "Here is the rule for silence.",
+    "A pause this short belongs to the sentence.",
+    "Cutting it sounds like a glitch."
+  ],
+  "ideal_cut": [
+    {
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 7.05,
+      "ids": [
+        "s1",
+        "s2",
+        "p1",
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "duration_bounds": [
+    5.826,
+    6.95
+  ],
+  "planted_defects": [
+    "0.12 s pause p1 inside a clause, detectable by silencedetect at d=0.1"
+  ],
+  "notes": "",
+  "generator": {
+    "engine": "say",
+    "voice": "Samantha",
+    "sample_rate": 48000,
+    "fps": 30,
+    "silencedetect": {
+      "noise": "-35dB",
+      "min_duration": 0.1
+    },
+    "tolerance_s": 0.05
+  }
+}

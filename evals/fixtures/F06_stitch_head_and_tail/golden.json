@@ -1,0 +1,170 @@
+{
+  "fixture": "F06_stitch_head_and_tail",
+  "targets": [
+    "cutting.md: stitch the strong head of one take to the strong tail of another"
+  ],
+  "sources": [
+    {
+      "file": "takeA.mp4",
+      "duration": 4.533,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    },
+    {
+      "file": "takeB.mp4",
+      "duration": 7.1,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    }
+  ],
+  "script": [
+    {
+      "id": "a1",
+      "text": "The best hook asks a question",
+      "source": "takeA.mp4",
+      "start": 0.5,
+      "end": 2.125,
+      "role": "keep"
+    },
+    {
+      "id": "a2",
+      "text": "that the viewer wants wants",
+      "source": "takeA.mp4",
+      "start": 2.625,
+      "end": 4.03,
+      "role": "retake_discard"
+    },
+    {
+      "id": "b1",
+      "text": "The best hook asks uh asks a question",
+      "source": "takeB.mp4",
+      "start": 0.5,
+      "end": 2.57,
+      "role": "retake_discard"
+    },
+    {
+      "id": "b2",
+      "text": "that the viewer wants answered.",
+      "source": "takeB.mp4",
+      "start": 3.07,
+      "end": 4.44,
+      "role": "keep"
+    },
+    {
+      "id": "b3",
+      "text": "Start every video with one.",
+      "source": "takeB.mp4",
+      "start": 5.04,
+      "end": 6.585,
+      "role": "keep"
+    }
+  ],
+  "gaps": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "takeA.mp4"
+    },
+    {
+      "start": 2.125,
+      "end": 2.625,
+      "duration": 0.5,
+      "source": "takeA.mp4"
+    },
+    {
+      "start": 4.03,
+      "end": 4.533,
+      "duration": 0.503,
+      "source": "takeA.mp4"
+    },
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "takeB.mp4"
+    },
+    {
+      "start": 2.57,
+      "end": 3.07,
+      "duration": 0.5,
+      "source": "takeB.mp4"
+    },
+    {
+      "start": 4.44,
+      "end": 5.04,
+      "duration": 0.6,
+      "source": "takeB.mp4"
+    },
+    {
+      "start": 6.585,
+      "end": 7.1,
+      "duration": 0.515,
+      "source": "takeB.mp4"
+    }
+  ],
+  "must_keep": [
+    "a1",
+    "b2",
+    "b3"
+  ],
+  "must_remove": [
+    "a2",
+    "b1"
+  ],
+  "forbidden_fragments": [
+    "wants wants",
+    "asks uh asks",
+    "asks asks"
+  ],
+  "forbidden_cut_ranges": [],
+  "expected_cut_text": [
+    "The best hook asks a question that the viewer wants answered.",
+    "Start every video with one."
+  ],
+  "ideal_cut": [
+    {
+      "source": "takeA.mp4",
+      "start": 0.5,
+      "end": 2.125,
+      "ids": [
+        "a1"
+      ]
+    },
+    {
+      "source": "takeB.mp4",
+      "start": 3.07,
+      "end": 6.585,
+      "ids": [
+        "b2",
+        "b3"
+      ]
+    }
+  ],
+  "duration_bounds": [
+    4.79,
+    5.94
+  ],
+  "planted_defects": [
+    "takeA tail a2 is muddled",
+    "takeB head b1 is muddled"
+  ],
+  "notes": "Neither take is clean alone: head from takeA (a1) + tail from takeB (b2, b3).",
+  "generator": {
+    "engine": "say",
+    "voice": "Samantha",
+    "sample_rate": 48000,
+    "fps": 30,
+    "silencedetect": {
+      "noise": "-35dB",
+      "min_duration": 0.1
+    },
+    "tolerance_s": 0.05
+  }
+}

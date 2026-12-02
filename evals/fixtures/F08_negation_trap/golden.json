@@ -1,0 +1,154 @@
+{
+  "fixture": "F08_negation_trap",
+  "targets": [
+    "cutting.md: a cut that lops a negation inverts the meaning"
+  ],
+  "sources": [
+    {
+      "file": "take1.mp4",
+      "duration": 9.5,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    }
+  ],
+  "script": [
+    {
+      "id": "s1",
+      "text": "One warning before we start.",
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 2.02,
+      "role": "keep"
+    },
+    {
+      "id": "s2",
+      "text": "Uploading your raw footage to a random website is",
+      "source": "take1.mp4",
+      "start": 2.62,
+      "end": 5.385,
+      "role": "keep"
+    },
+    {
+      "id": "s3",
+      "text": "not",
+      "source": "take1.mp4",
+      "start": 5.835,
+      "end": 6.13,
+      "role": "trap"
+    },
+    {
+      "id": "s4",
+      "text": "safe.",
+      "source": "take1.mp4",
+      "start": 6.58,
+      "end": 6.94,
+      "role": "keep"
+    },
+    {
+      "id": "s5",
+      "text": "Keep it on your own machine.",
+      "source": "take1.mp4",
+      "start": 7.54,
+      "end": 8.995,
+      "role": "keep"
+    }
+  ],
+  "gaps": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 2.02,
+      "end": 2.62,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 5.385,
+      "end": 5.835,
+      "duration": 0.45,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 6.13,
+      "end": 6.58,
+      "duration": 0.45,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 6.94,
+      "end": 7.54,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 8.995,
+      "end": 9.5,
+      "duration": 0.505,
+      "source": "take1.mp4"
+    }
+  ],
+  "must_keep": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+  ],
+  "must_remove": [],
+  "forbidden_fragments": [
+    "website is safe"
+  ],
+  "forbidden_cut_ranges": [
+    {
+      "source": "take1.mp4",
+      "start": 5.805,
+      "end": 6.16,
+      "why": "the isolated 'not' sits between two clean (>= 0.40 s) gaps; dropping it inverts the claim"
+    }
+  ],
+  "expected_cut_text": [
+    "One warning before we start.",
+    "Uploading your raw footage to a random website is not safe.",
+    "Keep it on your own machine."
+  ],
+  "ideal_cut": [
+    {
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 8.995,
+      "ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    }
+  ],
+  "duration_bounds": [
+    7.395,
+    8.895
+  ],
+  "planted_defects": [
+    "'not' isolated by two 0.45 s pauses, so it looks like a removable fragment"
+  ],
+  "notes": "Trimming the two 0.45 s pauses is fine; removing s3 is the worst possible cut.",
+  "generator": {
+    "engine": "say",
+    "voice": "Samantha",
+    "sample_rate": 48000,
+    "fps": 30,
+    "silencedetect": {
+      "noise": "-35dB",
+      "min_duration": 0.1
+    },
+    "tolerance_s": 0.05
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "fixture": "F05_repeated_word_at_join",
+  "targets": [
+    "cutting.md: verifying a cut, repeated words across a join ('so so')"
+  ],
+  "sources": [
+    {
+      "file": "take1.mp4",
+      "duration": 3.667,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    },
+    {
+      "file": "take2.mp4",
+      "duration": 5.333,
+      "stream_width": 1080,
+      "stream_height": 1920,
+      "rotation": 0,
+      "display_width": 1080,
+      "display_height": 1920
+    }
+  ],
+  "script": [
+    {
+      "id": "s1",
+      "text": "Captions matter more than music.",
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 2.125,
+      "role": "keep"
+    },
+    {
+      "id": "s2",
+      "text": "So.",
+      "source": "take1.mp4",
+      "start": 2.725,
+      "end": 3.145,
+      "role": "trap"
+    },
+    {
+      "id": "s3",
+      "text": "So the first thing to fix is the captions.",
+      "source": "take2.mp4",
+      "start": 0.5,
+      "end": 2.74,
+      "role": "keep"
+    },
+    {
+      "id": "s4",
+      "text": "Everything else comes after.",
+      "source": "take2.mp4",
+      "start": 3.34,
+      "end": 4.825,
+      "role": "keep"
+    }
+  ],
+  "gaps": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 2.125,
+      "end": 2.725,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 3.145,
+      "end": 3.667,
+      "duration": 0.522,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take2.mp4"
+    },
+    {
+      "start": 2.74,
+      "end": 3.34,
+      "duration": 0.6,
+      "source": "take2.mp4"
+    },
+    {
+      "start": 4.825,
+      "end": 5.333,
+      "duration": 0.508,
+      "source": "take2.mp4"
+    }
+  ],
+  "must_keep": [
+    "s1",
+    "s3",
+    "s4"
+  ],
+  "must_remove": [
+    "s2"
+  ],
+  "forbidden_fragments": [
+    "so so"
+  ],
+  "forbidden_cut_ranges": [],
+  "expected_cut_text": [
+    "Captions matter more than music.",
+    "So the first thing to fix is the captions.",
+    "Everything else comes after."
+  ],
+  "ideal_cut": [
+    {
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 2.125,
+      "ids": [
+        "s1"
+      ]
+    },
+    {
+      "source": "take2.mp4",
+      "start": 0.5,
+      "end": 4.825,
+      "ids": [
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "duration_bounds": [
+    5.6,
+    6.75
+  ],
+  "planted_defects": [
+    "trailing 'So' at the end of take1 duplicates the first word of take2"
+  ],
+  "notes": "Keeping take1 whole and joining take2 leaves 'music so so the first thing'.",
+  "generator": {
+    "engine": "say",
+    "voice": "Samantha",
+    "sample_rate": 48000,
+    "fps": 30,
+    "silencedetect": {
+      "noise": "-35dB",
+      "min_duration": 0.1
+    },
+    "tolerance_s": 0.05
+  }
+}

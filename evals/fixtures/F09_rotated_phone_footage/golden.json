@@ -1,0 +1,96 @@
+{
+  "fixture": "F09_rotated_phone_footage",
+  "targets": [
+    "HARD-RULES 9d: probe display dimensions, not stream dimensions"
+  ],
+  "sources": [
+    {
+      "file": "take1.mp4",
+      "duration": 6.467,
+      "stream_width": 1920,
+      "stream_height": 1080,
+      "rotation": 90,
+      "display_width": 1080,
+      "display_height": 1920
+    }
+  ],
+  "script": [
+    {
+      "id": "s1",
+      "text": "This clip was filmed on a phone held upright.",
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 2.745,
+      "role": "keep"
+    },
+    {
+      "id": "s2",
+      "text": "The file says landscape but the picture is portrait.",
+      "source": "take1.mp4",
+      "start": 3.345,
+      "end": 5.955,
+      "role": "keep"
+    }
+  ],
+  "gaps": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "duration": 0.5,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 2.745,
+      "end": 3.345,
+      "duration": 0.6,
+      "source": "take1.mp4"
+    },
+    {
+      "start": 5.955,
+      "end": 6.467,
+      "duration": 0.512,
+      "source": "take1.mp4"
+    }
+  ],
+  "must_keep": [
+    "s1",
+    "s2"
+  ],
+  "must_remove": [],
+  "forbidden_fragments": [],
+  "forbidden_cut_ranges": [],
+  "expected_cut_text": [
+    "This clip was filmed on a phone held upright.",
+    "The file says landscape but the picture is portrait."
+  ],
+  "ideal_cut": [
+    {
+      "source": "take1.mp4",
+      "start": 0.5,
+      "end": 5.955,
+      "ids": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "duration_bounds": [
+    5.105,
+    5.855
+  ],
+  "planted_defects": [
+    "stream 1920x1080 with a 90 degree display rotation; display is 1080x1920"
+  ],
+  "notes": "The cut must come out 1080x1920 (portrait), not letterboxed landscape.",
+  "generator": {
+    "engine": "say",
+    "voice": "Samantha",
+    "sample_rate": 48000,
+    "fps": 30,
+    "silencedetect": {
+      "noise": "-35dB",
+      "min_duration": 0.1
+    },
+    "tolerance_s": 0.05
+  }
+}
